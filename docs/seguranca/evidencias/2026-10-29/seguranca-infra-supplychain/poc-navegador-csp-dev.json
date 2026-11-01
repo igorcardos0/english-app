@@ -1,0 +1,62 @@
+[
+  {
+    "browser": "chromium",
+    "landing_sw": "sw-ok",
+    "landing_inlineStyle": "rgb(0, 102, 51)",
+    "landing_font": 1,
+    "landing_violations": [],
+    "camera_allowed": false,
+    "geolocation_allowed": false,
+    "inicio_lottie": "lottie-ok",
+    "inicio_lottie_svg": 1,
+    "inicio_inlineStyle": "rgb(0, 102, 51)",
+    "inicio_violations": [],
+    "inicio_eval_probe": "eval-permitido",
+    "xss_dynamic_pwned": {
+      "onerror": false,
+      "script": false
+    },
+    "xss_dynamic_violations": [
+      "script-src-attr <- inline",
+      "script-src-elem <- inline",
+      "script-src-attr <- inline"
+    ],
+    "console": [
+      "error: Executing inline event handler violates the following Content Security Policy directive 'script-src 'self' 'nonce-HreXSJ4cQJar7dwhdSdCbQ==' 'strict-dynamic' 'unsafe-eval''. Either ",
+      "error: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-HreXSJ4cQJar7dwhdSdCbQ==' 'strict-dynamic' 'unsafe-eval''. Either the 'un",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "error: Executing inline event handler violates the following Content Security Policy directive 'script-src 'self' 'nonce-HreXSJ4cQJar7dwhdSdCbQ==' 'strict-dynamic' 'unsafe-eval''. Either ",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "browser": "webkit",
+    "landing_sw": "sw-ok",
+    "landing_inlineStyle": "rgb(0, 102, 51)",
+    "landing_font": 2,
+    "landing_violations": [],
+    "camera_allowed": "n/a",
+    "geolocation_allowed": "n/a",
+    "inicio_lottie": "lottie-ok",
+    "inicio_lottie_svg": 1,
+    "inicio_inlineStyle": "rgb(0, 102, 51)",
+    "inicio_violations": [],
+    "inicio_eval_probe": "eval-permitido",
+    "xss_dynamic_pwned": {
+      "onerror": false,
+      "script": false
+    },
+    "xss_dynamic_violations": [
+      "script-src-elem <- inline",
+      "script-src-attr <- inline",
+      "script-src-attr <- inline"
+    ],
+    "console": [
+      "error: Refused to execute a script because it does not appear in the script-src directive of the Content Security Policy.",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "error: Refused to execute a script for an inline event handler because 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy.",
+      "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "error: Refused to execute a script for an inline event handler because 'unsafe-inline' does not appear in the script-src directive of the Content Security Policy."
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+# Dono de outras áreas (formatação própria)
+docs/
+supabase/
+content/
+design/
+public/
+
+# Gerados / dependências
+node_modules/
+pnpm-lock.yaml
+.next/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+next-env.d.ts
+*.tsbuildinfo
+src/styles/tokens.css

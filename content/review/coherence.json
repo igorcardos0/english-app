@@ -1,0 +1,5402 @@
+{
+  "s:l1-s01-x1": {
+    "hash": "074b1de200b2cc655e2f751254ca65aed9c0941a0a38a91f5a2e716baa10e360",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s01-x2": {
+    "hash": "465e2d15c38da4d9a8abb34fefe4257167d6b06fe986b28b232715086add496c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s01-x3": {
+    "hash": "58533be2477dc4d01bcb71f809d172037d0ba30e3d5abd674c279695447471c3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s01-x4": {
+    "hash": "a2691f9aade57fc0e78b1ec12079fb83e01c32f82e9b42e2eb1bb7faa1975da8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s01-x5": {
+    "hash": "be5b301480e62b36582a52291f6ecdf330e0d44d5a945503e370b232301a5806",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s02-x1": {
+    "hash": "4baeda312b87bc06ffe210e48a14de0ea259bed19041ed8bfe0b5cf59924f080",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s02-x2": {
+    "hash": "3d3a853095c16ea57820b51c859a193f62e2f5207547bf0444985fba95c51c6f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s02-x3": {
+    "hash": "cab0da4fa97f7fb1b957fab1e0d5fe54eadfbb664841a363842dbf15c79dafd4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s02-x4": {
+    "hash": "ca33e17a965c2dfdf7708a566f771055e2b480f9ab05b41856244bfe98fac1f5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s02-x5": {
+    "hash": "39a4f769edb2c62581a2d376dfaa127dec6cd0ba0844361b901e6691b03e23fb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s03-x1": {
+    "hash": "f756a0c88bc20ff8b64e8f07b7f7715517b7d5671a04aced51001098c46615f1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s03-x2": {
+    "hash": "c91b21216872f9fc4cc0ab96ace82892b9f5e7c25994e2b4848bed361f8eb16b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s03-x3": {
+    "hash": "db07469c5c93be5e2b914a32125dbfdbb1ef68bf57a615140d60250ee0470b30",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s03-x4": {
+    "hash": "860b008d2d8df576488732570ebd91eb8c8d9955d57c284eeb7f19bbfb6f191a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s03-x5": {
+    "hash": "79dc97b470fb44bf46c823894c3c13f57855150382b1c2a7e19bb6a7ce65e708",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s04-x1": {
+    "hash": "5cd621db961b1b880f0ec0b94b0e1862db551cbf1a153f9ecb9125e2c08e2bff",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s04-x2": {
+    "hash": "67ab4ffdd35f75a830f39ba7898aab2509152351f02dd1b29c482e1210bbe47a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s04-x3": {
+    "hash": "bce6fd50415da20fdbf555978834c5ea3b1565445950c623e1f98301f396ae27",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s04-x4": {
+    "hash": "2280c2987d774c85d678ac7fa6ab9952aed73fb62c1503130f776f546f937a89",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s04-x5": {
+    "hash": "add3f1b1018ac6d91ea0fc714c9763f110202c66f7cee39bfd06dae00fe0e6a7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s05-x1": {
+    "hash": "9d6439a2489b876781156b75071304482d23e6117570e3166628a0acf4f6d570",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s05-x2": {
+    "hash": "332ce1cb555fe1995e87769670f457ad9288dd925506d33ed1967fa4ec4395c4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s05-x3": {
+    "hash": "5f67e9c809d7f912d197610d8a2be79cdf5c164f3648b0827bf28c7025587124",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s05-x4": {
+    "hash": "74e28c61def4e53c6dc67bd2ca90925ae11568c558ec7ba6e538ae35b803ea77",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s05-x5": {
+    "hash": "835351f75d9ca4c1e05ca0502577dc9a108c18cdf97390b6505345810654ed99",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s06-x1": {
+    "hash": "f93c413f82f58e7143b085560305a53d208845dc53aa20ee70224c9947a34726",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s06-x2": {
+    "hash": "a65d2c36ac3904f4a0a4b1e3158b238ac6b610dfa8ca2437adeafd58b0f8fcf2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s06-x3": {
+    "hash": "810f1cb2d97ffa7fd8c61771c7f099dc4f812259dc26cf212966d817cf620932",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s06-x4": {
+    "hash": "14810822bfec9135c779310c33417ad0b529bb9be3f75dcfd17a10befec204e4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s06-x5": {
+    "hash": "d2676559b11a2e477d618e67ff079b20237f8a3a495ffe473c03db0a77609164",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s07-x1": {
+    "hash": "2da3f356621b2a695e221bbeba31c61dac2e240beb933a8f836c02d55d25acb4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s07-x2": {
+    "hash": "d156f2cbb3172660695594c70b178d258000a0065a9e73fa69a7c558883f5108",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s07-x3": {
+    "hash": "0c5b45f085e7e3030e1b20897b48fe02f2fe11f3318b18208986b762cb624185",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s07-x4": {
+    "hash": "d53138c67e929bc1c2d00f5528448121c6d6909846db1f7ca0b6a6faf68068ef",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s07-x5": {
+    "hash": "39dc372bbcc757c3578bb26374048ae538f8c04b0dcc3902d9b986ae078ce932",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s08-x1": {
+    "hash": "ce1552aefb43af8fba0901702652b183194cd36882b82a34b2731de56ba31e44",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s08-x2": {
+    "hash": "1af1585f66016b30d614fcec022c966f9d2f40d617122ee04ee53c1b4e53d08c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s08-x3": {
+    "hash": "5a47ce39f56cfd2ff38553387ac439328c759ec1f151380d1112099fc059b80e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s08-x4": {
+    "hash": "e11a62bc41c3a4367a67b05980dad47bf4a031f8529e15cc6eaf1c53b653b3ce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s08-x5": {
+    "hash": "30f9f48258e6760b41621cb69e1d6f76378f2a6c00e88ed0293d44be2e681320",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s09-x1": {
+    "hash": "6c2a22ba5d0aa49ceb7aa403cb8528f526fecd4e9687e7eb01dd706b2d929da7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s09-x2": {
+    "hash": "667f593e6947c6c2d82dae3f3292c96997f65accd0a5c4fd150990006bec8fd0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s09-x3": {
+    "hash": "1b0f6b3e2c60289e828c13c47b7a9ef32db3afa753e8a6f0f893a851220cbb2c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s09-x4": {
+    "hash": "a0f2d921000284d825fb1ad279937f144a5abde57af9280bc9b4de0a1d814917",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s09-x5": {
+    "hash": "c713555764ad0751efcbd910f2bc7ca249e6ec00a6d826e96fd3d4958c07ac26",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s10-x1": {
+    "hash": "9f7f7f058c26e09859bb0985673d75c93699f0031552c6835cba64c3b3050699",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s10-x2": {
+    "hash": "3d7c8e154da121859ead8c2ae33254f8f74fb93b863d8db4d22592e5f163d44f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s10-x3": {
+    "hash": "d4e884e09fcfd8d18366d211cdaec9eee1604c1b95933e123904032ed4b976b0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s10-x4": {
+    "hash": "ce1d1b211396346ed024c3330bc21d83fe36d0ca49a1402500c4c7c0938c3200",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s10-x5": {
+    "hash": "c901a40fad6aa989b9b116e0eb2321f64a87af83b15245de67bb4d1d93f54f2e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s11-x1": {
+    "hash": "b910d897c2372ba34c943f8ba7dea7b5205464dc36df4bedb680c5862da39aa8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s11-x2": {
+    "hash": "91cf6b1e7126eae55e3d0fcb4071718171c92e76e8bbf453faa71f3242c720c3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s11-x3": {
+    "hash": "fa822c02c134b9aa4bf3c6ad0df1b4580b7bf6a8dad49a70313ff2257959acf1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s11-x4": {
+    "hash": "30c1ea53998218f6a30b3f75137f41c02603a0eb30bd65b34c1f570c6bd9a308",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s11-x5": {
+    "hash": "740ea2e05a58a2afc59bc31e0d48f9c47d125bafb000d9d699e0e8a9f2d9eba3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s12-x1": {
+    "hash": "1eaecb8602174881379064e2d97ec79dc91728be4fe61e70008df7e8ce40b595",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s12-x2": {
+    "hash": "32b24974d7b409f016b5e85f33f5632fa3aa6b55d9c001cd6cb6cf6258262f6b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s12-x3": {
+    "hash": "828aebb05c8f505749e9315aa8c9f7dfdc4e3e8d687c165bfea2a0ac3d134794",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s12-x4": {
+    "hash": "ba64526bf14e3518c0dd1a4207261a0a17aa5c98e635b53ce94218be32e12901",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l1-s12-x5": {
+    "hash": "fcd9a0d815b944de94c2f57420d15ee92d35f01d96a9373b05aac0813d1918e8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s01-x1": {
+    "hash": "5e19d1db8357a170bc34b1e8a75116a65b993e5de161b0924cdb5b9c1773e48a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s01-x2": {
+    "hash": "579e874660b6a2b708e89569006214befac4ff69ac50c3dadf72b059e39d0ed1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s01-x3": {
+    "hash": "7683721a9d89eeafb889a3235010ae0594d9d3a9a08aecad42eaa8631dd3093d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s01-x4": {
+    "hash": "815611a08eefc783e091a91467203174fb2f8f6525a496970aa0c6f150f19db0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s01-x5": {
+    "hash": "1535d79b19c2da58de4cfe8ca92dd34d4bec5cbaddae8bcc4cc8c242e73f2541",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s02-x1": {
+    "hash": "d57f5711d83c244baeb27c6c220a4ead1a1985fb713f824bc5a0984d0fc8390f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s02-x2": {
+    "hash": "adf7735e7ec4aaa22d6070f51ddd39336866659c83d2ff1ba59760e6935c5acf",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s02-x3": {
+    "hash": "8f9f42a5bf12c717e9360c29c48f413ce0c8ed42af84cc3d969defebe0a12c05",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s02-x4": {
+    "hash": "7e3ec27178e34dba33e963f119f0d5856865abf3bf12aaa0f137105024e77c7f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s02-x5": {
+    "hash": "369c6ce7ad7d3f7ec546af2c303d127742e09da2eaaa8e690efcbcbcf019829e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s03-x1": {
+    "hash": "3120e0face8775be316da1656cf640ef86a62eaf96debfca63ea46a1659fd805",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s03-x2": {
+    "hash": "17042e58c03459a1c5012b3c46186b96c67f16c214172cf21f3d0eaf80997fe1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s03-x3": {
+    "hash": "d5cdbadaa44db0c1dca23d283323572b1bc8928ec2b1f3b07d0c47d9b189ff6d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s03-x4": {
+    "hash": "2422d851acf9fed2ec895827c89f98a462d1c0ee3cace737163278d04873b725",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s03-x5": {
+    "hash": "5feea171b9085ee66483baae70ce1bc469d1d425a230000af2fea476bad177c6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s04-x1": {
+    "hash": "b6c726c4e48f9bc054e86a16b49a10083fd5b7da25efcc9651e179be9f8d898e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s04-x2": {
+    "hash": "ed586deb820623ceb69b4c2b754c2b730071dc103c7f33ba88b863ff6da285ee",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s04-x3": {
+    "hash": "74fc2a3f9a18aa6611d82cdbc2c232e4e0fba92f6167dd0abdc2dc4414753a1c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s04-x4": {
+    "hash": "d1f0f3c37d2a222dddc0787656f127b96cd0f0e0260d7df790e544d7343ada45",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s04-x5": {
+    "hash": "9c11a60542b8bef81f3be374abbb86f21e0ffe2d086e50e2d86a05ac4605c6e7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s05-x1": {
+    "hash": "9fda78f2c04ece11d018fc25b10a03ba2ffa6847e2538505520f8ac7f9c555cb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s05-x2": {
+    "hash": "25375490481b973a275ed91a1034136f5384f7129b2887f27ed82b44111db511",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s05-x3": {
+    "hash": "fe0f0c179509cee16fb056abda1eb6e2141c165da8930c38557a2f9e923e4c4e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s05-x4": {
+    "hash": "5c2700ccd97c365f022d4e4d4b64803452d50040ede3b352ecdef1c7e885c3f3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s05-x5": {
+    "hash": "b80c1042e967f994f936c17c012918f3ae331bd0116e76c77027ecdd9573bbdd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s06-x1": {
+    "hash": "6a3aa905a8d2411c145c8f0d8f6d9f3b890dfa273fae8bd257a18ef7d24779cd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s06-x2": {
+    "hash": "91c4ea97c55f637e275cdb1e7626a623d08c4c54d4a597992960d2ecb6fe41f9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s06-x3": {
+    "hash": "5a45014941f84e29900a5027f8a72adcb5674422e8307d12cbf27fac1c3b1faa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s06-x4": {
+    "hash": "02770a2623eb3a68ebe4bd21e7ec0b1e9c3661881489e44e2989a6d6de36e2f5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s06-x5": {
+    "hash": "c09f91c6f369bab1260708c9c7416e9ac02b5ba2bf9da5c95427ecfcce1ef371",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s07-x1": {
+    "hash": "560e7be3c8a257bc234ef89615c38fa45d3ce0984465bce495adde691c4229b6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s07-x2": {
+    "hash": "45b2e6a65278bbffe4eac8924987325d208f12652a2540ce8ec7217ec03a0541",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s07-x3": {
+    "hash": "30d96c7a66d7c6fff9c72563622853f50426cf3199642ee95f3cfaaee262937a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s07-x4": {
+    "hash": "bdd10c0406e5b7b611136f1ddc1db6309e2c98365aad8ea33bd4453192e0b62c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s07-x5": {
+    "hash": "720e8ec55c0386898fa03d9aa1ca1fed5a46b1aa9622a1f961d53976d7c1638a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s08-x1": {
+    "hash": "7ad0729ee5bf03e0fea2a9936455a3eecfbdc7dd9b19e2daaa4344c1b456f916",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s08-x2": {
+    "hash": "7aa154fce40bf1c80f9c6ba98d83525593bd2cdca5a6f06169eebbd1d7ea0ae7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s08-x3": {
+    "hash": "e50c3196a0a286b414275cb5a2135d0ea987dac2ac93c64a26046334a9feeca0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s08-x4": {
+    "hash": "fb3816daf79c98b9426ee7216803bf706bb6b1ac332b13e71936a55d464f0cdb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s08-x5": {
+    "hash": "ea3a03042c67a62e3d55b06d540af9d1fdc9936ff8e9de7c09e480980bb2bcd4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s09-x1": {
+    "hash": "d6ff6e4255a9e992ce96ea111a9f295498297c92a09f5131aaad11b9c36bfde8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s09-x2": {
+    "hash": "e2e166be258c8e6701049301ba298b63f6e1d83c6f143d7f31933d748a67c2f6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s09-x3": {
+    "hash": "c56d808d0c67d0015277f8d8850291a2cf47a24fc56ff47f808cf946d5b86c4a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s09-x4": {
+    "hash": "419bfe4e2bdfd6f25b2ee5d70643b9fcde9286434672d955d6e15c744e11339f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s09-x5": {
+    "hash": "40848beba9dff85b747c8c0529ce293162393c1b2371b0bf3016768687b8ca02",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s10-x1": {
+    "hash": "9822f394d48b912f94f98d0d7769cb7d2733217eddd2bbc88e02018e45f2b2d6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s10-x2": {
+    "hash": "e800330d953b0ecd32c8f73ef53049fdea7dacba66996683189eca9592538fc9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s10-x3": {
+    "hash": "c10565822bb626664361c47a617700204f7e79c81c76eb09810dd10c2b8cfd56",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s10-x4": {
+    "hash": "567c7d298585fc0eed4b467448766633c8a1f765190d2fc9136c0891ebe7bcb2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s10-x5": {
+    "hash": "219903817c3636c3d3e8ec742d8fce54ea4cbaf9676a482d5af1d4cd33204e02",
+    "verdict": "ok",
+    "reason": "frase trocada: 'The new bus is fast.' aceitava a ordem 'The fast bus is new.'",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s11-x1": {
+    "hash": "f309f87c917e33cb6d27440d563985bd89508f56887b608c0287fde5187d7f6c",
+    "verdict": "ok",
+    "reason": "frase trocada junto com song → toy",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s11-x2": {
+    "hash": "d42f22dd565dddb8ba07540f6d05b6470f7647aa018571b93ddd6d10b3947d49",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s11-x3": {
+    "hash": "be895034a3cbe838e16f26c390f3e6f196f3760547943c6f5201519659fb8595",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s11-x4": {
+    "hash": "f5793d4f704f103a5964a06354d97f90be25479c122dce1bf16a08cb1404ce3d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s11-x5": {
+    "hash": "2997efda28a1e9030b76ab97b6525e2b42c2b97b87dd6d51251a580f41cebbfe",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s12-x1": {
+    "hash": "eb5c49d4137a17ed0113391fa63ca6afde477d2bab937e7bae18986bea68b93b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s12-x2": {
+    "hash": "1ab59cb3dd555e476c79cab80344a526d9319e21c807c530a31db3a76d0b5771",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s12-x3": {
+    "hash": "fd1bbb43af66f18778a3cf4ddab681c86b868846b51d250c428f2ac8cd1656e6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s12-x4": {
+    "hash": "f23d80625e18317ddd23a2dbfe352a517045bde9e482abb7f9f37bd620d8e336",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l2-s12-x5": {
+    "hash": "c4ad33ec3a0670c7258a79dc799a5376e320b3c13289604b5536e22105d9ce09",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "s:l3-s01-x1": {
+    "hash": "6b37be259d01eb486d14ed800bf9a549806b314c0d4eb6d9e225f88cf333a9e1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s01-x2": {
+    "hash": "3037a1ece0d7da9f344e7bd16e9d1eee071609130614fd194e6105e9aff228f5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s01-x3": {
+    "hash": "c29b1cdf69aa1ae0681ef11ee5837e9c0f2e1398f82bb3b82fb70139948c34a0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s01-x4": {
+    "hash": "fea553fec10437d2b7ccef16e94efc2f5bd1b0b9d263a10642b343bbddcee055",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s01-x5": {
+    "hash": "e8725fd70a3a603f5c359ed0781c11deaf1b2c61e172ba5ab78ece7eb0edf01d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s02-x1": {
+    "hash": "5393e25a3e6578fa12e661527e0c5a4bbe28e94e82f3b8fc2ffc7672420e5522",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s02-x2": {
+    "hash": "ec7fe0f6168ec95ca21df99ad60c8c59b6023039d15174caffb1af58b3a91a2f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s02-x3": {
+    "hash": "d45a526545fc8df4082d5f1974c3c6f294ec0f24089f9ceb3fa6f79dd76baa2c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s02-x4": {
+    "hash": "0ae555e46307a9e203c9d155b06ce19df30e35436ffa0dd920fa571744fd14f1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s02-x5": {
+    "hash": "00670dfcdfda467217c6a1f6b8ff65bc61bbdfc394ff07ad1a072b27a519185a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s03-x1": {
+    "hash": "61a4f272374d74ad8fdbc3571df3ccf59867e9d77d22ae5c0731899f8b01938e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s03-x2": {
+    "hash": "b83152248fbc2b8df53e2849f0f66baa697733ac35a2ed8248dc1b1a19961dd6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s03-x3": {
+    "hash": "65c5cb88006e1b2135f534a493759f5720d8a33c6462092dc1010269ada2d466",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s03-x4": {
+    "hash": "44fcf6f3609bad64f42c393c8ed1ad57bd1bcbef07126c056ab5c536af68f2d2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s03-x5": {
+    "hash": "9a94089933ac43903cd68556cbba2edf71e30495e456a175c897b60b1a82c1a4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s04-x1": {
+    "hash": "1ed850793723711ffb214500d2f0732b106d225e69fde9cb6b7bc5bf4282207c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s04-x2": {
+    "hash": "307d7e8750c566532530df8f917022585bd86f95cd4c26c3f13dba54f7c16064",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s04-x3": {
+    "hash": "4bd89acb7faf506df6da9af7245fb78ff0550978382c836052949e00b29814b4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s04-x4": {
+    "hash": "9154731a55f6c12bcebb1fe5ac81caae9b28dd7e1407c999603520169d9a8c64",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s04-x5": {
+    "hash": "ee54f7bd32571453096d6efe22a5ad33ceec0826378d80e14933212e11b595e4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s05-x1": {
+    "hash": "39441e2091e8e4b23c927b046067d157aa071045194867ab3d22f95073a98afd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s05-x2": {
+    "hash": "e5b79f190eebbd9eaba515b4c1a1440e6cf62301c2a25ce97c7d59d3f3ca4989",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s05-x3": {
+    "hash": "447e46bb8a6da90db379d4683e6da57f3f9fcac7517bb35b7e1707375188963c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s05-x4": {
+    "hash": "1fa8d4b15897e0ad2c3d15e33eff943194c087061251266a826f9088766664a6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s05-x5": {
+    "hash": "1388f92f205a0f42732ee1cdbac4dd39b098f69d60a128a5a1e4407bc109e55d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s06-x1": {
+    "hash": "c6961d1a188e01f0bd98317fe381d59844d34b8fbf8b2ef22889bb41b2f1a153",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s06-x2": {
+    "hash": "407f8894d1c52a3540b9d0709180e267ddf13ffffc69c2b86ba3297f56fc2096",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s06-x3": {
+    "hash": "ecf8403bc91f92bc8f6d53c9491ee54e4b21f382824b3a3c1dad5d54c07b5ce6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s06-x4": {
+    "hash": "d2b8cb488d1cddfc4090a7d046d3595bd48817e6011bca9e1a6f3e79f3f6d0d3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s06-x5": {
+    "hash": "e0a28f41056e18fe9a3a52c9248cc343b7b2e090f92e1603185a5473fe34e3cf",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s07-x1": {
+    "hash": "eee8bf049984fca89103bc389f3bb2cd152a404beed8154994bf738655d33a31",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s07-x2": {
+    "hash": "31ecd19cdc9d046ebb820458a55d7af852e23ba86d64021f98655e95d1cb1e77",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s07-x3": {
+    "hash": "9b54bcb707343d50108f2d9b734a924b373d1e1e36d73c3996bd48c5001e3dc7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s07-x4": {
+    "hash": "54b6d843615e1fc40ae5c0d26bc9b5949228a26aa913da65da12ab32aa4a8dde",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s07-x5": {
+    "hash": "503dfa5fef8702d925d29e4821640505b66f19265e428106b6b8a6bb4dfb65d0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s08-x1": {
+    "hash": "efdf7eac9c6ad181da5109626affbd33aa9e71bab442ba4ff096bdca3e4bb4c0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s08-x2": {
+    "hash": "16a20868a95f2091f5b97f30bbc6c61f305d1305f016cb2fc5349379c12f4ad0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s08-x3": {
+    "hash": "4eb4a53a26c8cd34180adf5dd44ddbdd7bf36cb7aa372b88e01479c8303d8449",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s08-x4": {
+    "hash": "739dfa435059d4ee36f41463fef82377bb61cc77806183ca2ceb29b0159ef3c2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s08-x5": {
+    "hash": "9421cb0c51380db8a34bb1d748fc2ab3cf32faca130e9d8b48dffc735d4174ed",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s09-x1": {
+    "hash": "1d27104eb37278ad8b3ccec5e48b1ae45715bece76cac1cf79c1e39985240d10",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s09-x2": {
+    "hash": "d853ce915e466c77d1ce70cbb4785decfb585e6913f02c03141d9a8c94b4fcf2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s09-x3": {
+    "hash": "622544acbcf5406641561c72fb423229f2cc735cedc3f4f9dc967216ecc3d303",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s09-x4": {
+    "hash": "9d32ab062957182d9a30ee7d58fde63c43b4a8105414538d437afffeb73dfd6f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s09-x5": {
+    "hash": "0d331c4257bd49c6d2e15e33218581fa963f2713029ddd75dc9ca66b983afaaa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s10-x1": {
+    "hash": "d36d8a17d0eb968a3fbb9f31c4c5ab56d288b27b89b37eac403c2f539cd752e2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s10-x2": {
+    "hash": "4d2e5d7a7cd1d5f9d5e5180fe1ed15155766a9fc9a4e4129af75caf8819b37c6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s10-x3": {
+    "hash": "b6043a94b69969c79693ea9638e9588aa9ce4333cdb90d228b580bee162d4826",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s10-x4": {
+    "hash": "a7b3f2aaae62ad2dbb5b98c88af68c63b0c16b1f3b620979c8752c69e780242f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s10-x5": {
+    "hash": "50250c16bcb816e44e6d879dcb35e77e409e54e28a7c692108f1a8869e881dd5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s11-x1": {
+    "hash": "9d7ccc2fb49e5fba824dada72c3ff077cfd3f31dab935270806b881fc4c2aa7b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s11-x2": {
+    "hash": "144ebce2ed6b82e833b14f64af3dabae9cbf5df78be52a7febb74cb4c5d1a34e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s11-x3": {
+    "hash": "e6dcc38a6da114ff9ba3af43232e892839fcb7371dd434936f71e9cffb24dcb0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s11-x4": {
+    "hash": "8a665ad9545d6c9aea78c1a243b9e3002672b9edf93d4229448166b55a637d44",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s11-x5": {
+    "hash": "f2ada843ca29104cf7127e9c947d0ec2bdb23cac48d150167440a0b4674eb152",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s12-x1": {
+    "hash": "45de0dcdef559a4b57ce2f1fc36cbd88cef4ed24e742297a0c1866cc126b13a7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s12-x2": {
+    "hash": "74081694b36c00a5998d1c2c766a72bc5c14fba68f28a449c8ecbe852195c8a4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s12-x3": {
+    "hash": "9badb0a841ebd7fe287755ffdab52c59215194e1b69779e3838f62882bcc2d17",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s12-x4": {
+    "hash": "7f7bd773fc6a1ffe0c9d0b07a6f125663a1d23ae79c4b5a28167a7e53314a5f0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l3-s12-x5": {
+    "hash": "231f837460e1a36c77dc26014c8b8cd7ef1d808d82f12f55bffb20a120540d18",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s01-x1": {
+    "hash": "095905a4bd70a7c6b665e5cd382f869c60aa03c350f396a33e6134d9befa7695",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s01-x2": {
+    "hash": "032e67654b870f13c70f2ffba9ee4621d9f8b851dd64efde0d2564edc6536f26",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s01-x3": {
+    "hash": "a103ea5d468689c954db06b5bcbe1b5d13fa4664f3ea5405c76fc00f55d27c88",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s01-x4": {
+    "hash": "1436148461bee36a88f8588034b6bbada6ad2552074103ea31381bd7289c20d0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s01-x5": {
+    "hash": "d19c3d2542a291e8fe1b2dc5018c0ae01bb3230a99a043de83324ac744d539ff",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s02-x1": {
+    "hash": "8cd8210cdacd388628da7d7748d90c0abedc5021aac144e27e5c996254d4d985",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s02-x2": {
+    "hash": "0d7631b8a982bc4c496a0f2e15dedf0097fe87ead2ead2c79a1ea935b0993b31",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s02-x3": {
+    "hash": "c36e37d29bb9a885e1ae3d2db32379411e8a971853e1021e6022dae4eeab9fde",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s02-x4": {
+    "hash": "b8cae792de50e9a6461a7466490044eb0d50fde594f25ba86e019c4f17435c00",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s02-x5": {
+    "hash": "f44ac571c855f572f540f8fbfda59b3ce55d3c3f76150a97329507860f62e93b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s03-x1": {
+    "hash": "441f185044a92281dbc6ef55b2d2c429e1166ddcaed7e289382cd564ae90c94a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s03-x2": {
+    "hash": "2601d8f6f268c449ceea9740aea032a871be1ab551b1c6c8406e9cf84352cebc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s03-x3": {
+    "hash": "a5a12aee8262839ebcbb9a267bea2a10837d9cecb1e8c88ab70fb10e1ce1b5b8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s03-x4": {
+    "hash": "c10a4e2346a5462b429236a30363037217874d0388431287b050b2b8a2ee1c58",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s03-x5": {
+    "hash": "4ffd7c5c49fdbf5a3019b56b74651aeb39fe9809002779dabf7c50ed294f7cf0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s04-x1": {
+    "hash": "205171632f756fbf4f7aaf6f4c840c7a556970ce269300b03d61e2e63bd02532",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s04-x2": {
+    "hash": "518ece17964e5d9680533263c2c489b620be2b32c39a633e0803851db93fefb2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s04-x3": {
+    "hash": "15ed8c10bf29794c07820da1e89051f20dbe2ceef1cd2332cb85be8f029e3ddc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s04-x4": {
+    "hash": "c7a41198e04af91605a0e00110383d4b545fe0b6b84ddc4fd2de990402a49fd5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s04-x5": {
+    "hash": "cd214aed07ed198d413cfeff2bc6a0b4ac69c6a9b03cc7aeec227c72523b365b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s05-x1": {
+    "hash": "90879e9ad9d89ba15dd156f28f66230f78ed18c87881acb18c5882a3db0f8f43",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s05-x2": {
+    "hash": "cf3d8dde29a8ea3d5a27ff9feda250b89bb35d9b7e07b362bfc0fd832daf5f19",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s05-x3": {
+    "hash": "72efc6e1fb0514b5f9f9ee4c53994d397724ec6a256f420a1f00e4ace548951a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s05-x4": {
+    "hash": "9fa703d6b09718a91356c2dd004dbc91762569d4716454fddafe68d486cb8014",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s05-x5": {
+    "hash": "070fd1b1d740d263467eb5d24770ab9fd4173572e2207b056ed4d119219c3a84",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s06-x1": {
+    "hash": "b345cfcde2762d7246bb28b4e3135e3115d0f53f7017b6a24fd75201efc48e86",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s06-x2": {
+    "hash": "c9cc3839a790fca11887f2c4ac63facc286574ddd5594b1276c39554ffe3d999",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s06-x3": {
+    "hash": "4beb4049e198c9c60fccb67ed70972405bf395f99269021c04e501d77dca23e6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s06-x4": {
+    "hash": "3da9a6a99260e691453b39b244205a3b2357e6b242640f5b67dfa5828232fc4e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s06-x5": {
+    "hash": "bd63c6bb3862eb992cf63eeb49d5fe40674a3b002f7a0d10d3ac1d113261d904",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s07-x1": {
+    "hash": "ac207967555b753c35938b76e7bb56cd539a1d5c7084d31d930263ff3475f05a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s07-x2": {
+    "hash": "26d7c8317587a6f43cb44d8a4dd645a8a9b4476231cb9c94ba3ee285af0fc577",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s07-x3": {
+    "hash": "50d16a6346bf4f33ab2958231d214da29101b181d21a51976be328d1ec0bee92",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s07-x4": {
+    "hash": "eebb948a60283bf87ed588b09fe819474f9a4a48e3b9f611fff5abd13b07c535",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s07-x5": {
+    "hash": "86cab3d069e9907b512955d8ed9b1f307da88790f0d5c45b4a4dbe6c888cced0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s08-x1": {
+    "hash": "5dc9b3b22f2c51b82681f3066372f44ce2701f3593b5d3deecaeb3583c5ebf39",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s08-x2": {
+    "hash": "5d4991b9897fafa383eb28e84189bcf777e6765487220690b472e9430f74c1a6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s08-x3": {
+    "hash": "a1403ecd646768cc610ce31e23f3ea57999dbf35a6ef0b65e32c067d8f0232a6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s08-x4": {
+    "hash": "f42ebc8c881f1dd2a56a692170edc8df8669e72977d4b8a64a526188f452f580",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s08-x5": {
+    "hash": "3d7bcff0835da1e7ca36ebfd12cbf39bb633811eed20c275938054721978fa2c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s09-x1": {
+    "hash": "9dfac09cbd2f4340ab81f362b20c0bcd9b4e6962c5c28100c7b9505d079c545b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s09-x2": {
+    "hash": "b1dc52c97d279ebcc95b730e0f66a008c8ad4e4452c02d2e852e148191079d9d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s09-x3": {
+    "hash": "9ec0268e9571e2ef28402ef2e968c0649972c919d30e4366ec282aec220aff6a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s09-x4": {
+    "hash": "2a3c187b1f0e6000c94e24f65afef3a32d404a28564fd409cc399a23895d351f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s09-x5": {
+    "hash": "018749984eab51af16ff534560d8bec668e9b63fa7456e965c535117b078bdad",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s10-x1": {
+    "hash": "d1009aff6aeefa3b1efaf6dbaa7526d332a16911c1041f3173480efa067bc8ae",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s10-x2": {
+    "hash": "dfdf693606e1e708460b0a96fc2974a48f306eb4372e8cec9522ba76845c767d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s10-x3": {
+    "hash": "d81f1080d27dd1206e7aa831ef14210eda3358659eccef000dee04b900972616",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s10-x4": {
+    "hash": "0324298a8aef16e8c96bc9651ad3f13f4c05093d166981fc057c1d512c2b51aa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s10-x5": {
+    "hash": "41f80f54ef873fcf9723bdb858e0fd7eb0bd27acfbfcd4204cc88ef1a19d6009",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s11-x1": {
+    "hash": "91f0fa56ae9636ed647c4b49e9adc43453dcf36332c22ada3ed59a17b0592e89",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s11-x2": {
+    "hash": "42e2219744e58a4f6dda0c21ee9379ed4c3187125bbb769668d5d9fd2566359b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s11-x3": {
+    "hash": "52d4dcdd2c95d9da836eea6b1f72d424ba65df84f68fe61480d6a46a03c03ee5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s11-x4": {
+    "hash": "e32f6f8707cf63213ba6c7959eb71a0b25e40d934f35adb9090427fd054d9927",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s11-x5": {
+    "hash": "d065c7bf4ebec80e648b3839cbd401fb94d8d0c824c00b07e984d3306b6d4000",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s12-x1": {
+    "hash": "2b0196afc63a8809a7dade6f1375305b24fc657be20de152bd43ba2e23e5103e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s12-x2": {
+    "hash": "270c17918d6d888d9df463b2322281ae8b96ac788c8bd0e95b3ee5dc4079a21f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s12-x3": {
+    "hash": "97d02443f84f5d0a00aba90d1379aeb824b1163cf3be6f22b3338beba45c51c5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s12-x4": {
+    "hash": "d77666a9ea6f9df8403ba66d25467fd5d3d49edd28715b61e496765adcf9533f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l4-s12-x5": {
+    "hash": "5656d142065d9649f1e34b9e88bec825ac753557714827a424c13e806ac4cf67",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "s:l5-s01-x1": {
+    "hash": "bb7ec2ebcd359a6e08659b0506ec1a64b924f7182ec1973c32d954927f0fe421",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s01-x2": {
+    "hash": "f09098aed5200d80bd8808c8f49de5a8cfaf63c53aca97be914c83b9c3b45617",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s01-x3": {
+    "hash": "856f7aac6bce6ad58a0a401e498e360829556c6b103a4f6b8dcd8d33b14aa82b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s01-x4": {
+    "hash": "54f6b672c96295f580ab06a15b9bbcc27ceedb0f3aa18e64b7e5da701cfa34c9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s01-x5": {
+    "hash": "4ece5a1c21f859b14f9a23a2b73e77956f3bd61634efa76bc4e48efb9b2bd813",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s02-x1": {
+    "hash": "fe5aeffbe622674abc60a2e151c35ab8cf02dc620c04381052b7828410e00fb6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s02-x2": {
+    "hash": "407ef930dd6c33f65c48ede16fc36c204afd24fc4c1aac38b588b52cbfae45b8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s02-x3": {
+    "hash": "b938852c553af17be98ff310a695e4e8ed3763d680a2383109e994f1f3254fa6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s02-x4": {
+    "hash": "5fb56217e8149fd1cd61467d7463dce9a4b47166e063d10f3862b4b6c59bf5c0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s02-x5": {
+    "hash": "1123b7ed6936658d090b4d8be93f123070f98643453d90d097ca33ce4b235529",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s03-x1": {
+    "hash": "0d6ab61120614416c8c8df2e47501dc5b18b9fddade51515f5e5db4949cfd251",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s03-x2": {
+    "hash": "3d57be126f70f61d57f41466f0d505197b5b5f61d7ea5b1da650afd8d75be379",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s03-x3": {
+    "hash": "361ed49176f9b6326b89169bcc8cb5de634555e7aa4718642d8d6332c7435104",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s03-x4": {
+    "hash": "8bc87ca5e3261feeb0775d2a3303ea0a5d2cefcb3cdea44ac0e2afc8a3b69653",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s03-x5": {
+    "hash": "f52ac2af7350e5fcc4a354d3a993bb58ecb0c2fc07d491cd76e2fc8744f41021",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s04-x1": {
+    "hash": "29a10423fdb7356a07b6ccb04e355bdd2d306fe4252b09bac8995b22238b5870",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s04-x2": {
+    "hash": "cdbe4e4a2ca9367a78dde4d485d32f266b5500dc16d0936e162089932aa78399",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s04-x3": {
+    "hash": "5309ec0b8ac92dfb4ed6ded695224477e72eac7c75c2690a7a16affc1e22888a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s04-x4": {
+    "hash": "2c7a993b34f2c3f7ee2b625b570689f74ce76dc4e8c37ed80be91e1bc5f978ab",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s04-x5": {
+    "hash": "a87bdf0f7f2195856fa6e8c1134c275c9dd67e696306e39295dcf6cc26278a6f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s05-x1": {
+    "hash": "e0a71b525b627bafca91c0c37639986aac39419c9e2ed9ca1014b8e97f319e0c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s05-x2": {
+    "hash": "e9d5fc7291f2c650f255642b9d95bde9739f6c4f667e0df51e6f0ef352ab135c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s05-x3": {
+    "hash": "0aa1c4215c1975471ab22d2072e8be62b8c2b9d350ac1afe927050ef92f23b99",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s05-x4": {
+    "hash": "b54263ab64ff7515a8cb7220fee524a3f2d1a6fa5c92bf9208d78974000e33c9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s05-x5": {
+    "hash": "b2ce117fe23bed32083eaf06ec4e1fccb3fa300b8bd8bd0d0cdc19ee0e68b003",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s06-x1": {
+    "hash": "009d58bc818fab44614db95f787f9246d41bbc16dbafd616e61ca19e660050a5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s06-x2": {
+    "hash": "8b416576e409bbd07ac22c47a00da4a53f77b2940d21a7aa0b53140f9a9cd425",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s06-x3": {
+    "hash": "a7ecaa25ef2665c013aa3190e485f96daea21fd801194f8adae29898b125d5ac",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s06-x4": {
+    "hash": "9e91cda42438045de898da152602e164baf8843a8177b5284898718b8b453a56",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s06-x5": {
+    "hash": "20ca301655a20bc564588af60e24c2356305a7e2155848822b08bbef3c2d0b09",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s07-x1": {
+    "hash": "e3b20f6a57364ad55472ee96595fee2227763137634cce0d6ae85e4d4d2a9b06",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s07-x2": {
+    "hash": "26106bde4801038b5089a8f220c2922504ae93c15932933d8f4ffe1f5b0ec885",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s07-x3": {
+    "hash": "8f4f57af39c1e47d590f0e18554ae7e1f55914a6d7d3f0c2830679a189f10448",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s07-x4": {
+    "hash": "209cb03dc1582efeb74dc3c43d834c874666aafcc7a0882c3b6b6926f610ebc2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s07-x5": {
+    "hash": "c4d26ac7bb4cf4f26a643a565b4a90ce178ce2f90bf55d1f91c34ed7a69847e4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s08-x1": {
+    "hash": "d604eddc75b37d08eed917c28bdd5a8aeb863681066ccbe775e07edf4e708ad0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s08-x2": {
+    "hash": "8a76f591c120bdb48c8a4b92a420ff36e4aec6633ee63ccbfb85df1c831039fc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s08-x3": {
+    "hash": "9f3eab7325adc361959e63015af20bff8efda8d26f242d11c2e4d958b43f9241",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s08-x4": {
+    "hash": "88487c6d13acae39b71fcddc2eff560486fddce7c5220baf6c15fa0062a8a98c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s08-x5": {
+    "hash": "f4a6e4bb31c02705d1cd5a31859ae418125c18270f1df78bda47a9d36146ad28",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s09-x1": {
+    "hash": "7b3e8ad607231113d79b7114b60ae0ba748bed7e8418926065ced0283809356c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s09-x2": {
+    "hash": "ac11b13bcce28767e82b21096416bc23efd7ac688f2d634a47ef9e2664486684",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s09-x3": {
+    "hash": "6e7f9c48ba1377994e9314488325358cf0f832e5a9e90c933af2e89d4419973f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s09-x4": {
+    "hash": "03d7fa3cb07da3cbd26592f15ca34a1e3e68ebe67ac63671a824bf3637317f6b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s09-x5": {
+    "hash": "cfbf8de160cebafb5688362d4b0a7119dea897b9ece54ef0cd4513489bbc8660",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s10-x1": {
+    "hash": "95c4f64f9181e2a0310b08f43094120fbb6793ac0d6fa19f6676b168d6bdef8b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s10-x2": {
+    "hash": "3feb624620e2f5fa807b246efe391a58cefe8d35549fe53dbb1367eb91925db8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s10-x3": {
+    "hash": "5de9467eff5f1794b607253bdce0ac55e33d6b2d5d98a0830500b80d864cf546",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s10-x4": {
+    "hash": "ad1c5acc5d9901b51781b2111fb4b8cc72ba07b58255d49ec920b53ec54beebc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s10-x5": {
+    "hash": "a59551d63663eb9f9e78b153d27e879e49130f007682ac191e6288da78426926",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s11-x1": {
+    "hash": "bf10748fa79246a710442d95719cb2a0570087fad927befa79e7280b30d85b99",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s11-x2": {
+    "hash": "ed9f13fc61b093f6f54ff924d5bf3289e83b3cffae26b2f8e4aa6b0e26c85bc0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s11-x3": {
+    "hash": "09c4243c92c2215c3289c2767e0564641175e43d79d063e493886eb38b4e7658",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s11-x4": {
+    "hash": "4f532fe788c82b9f92358c5abb09c84b6d652cc15cdd3dfd4acb8cbc3d863405",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s11-x5": {
+    "hash": "92d3dddcf7c21b886aaebfc26b3f74a616c62018df64486b64bddcaf2cf06b99",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s12-x1": {
+    "hash": "9c918fcca6294cd93f94b7f4fc76381acb558be2eabe8b81c01e49bc008db331",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s12-x2": {
+    "hash": "38e2ceb09da6fff147db966500c1a8082862fdaae634a2cfee2a053e6f3c3c4e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s12-x3": {
+    "hash": "b1b774e31d522a07a6123b84e7cfce9a6c7ef514e713847d544628f2476a2415",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s12-x4": {
+    "hash": "2c0b81cb39b4eff8f83df5a5323f75229b94a5efd0bc330a2b42c6c46e27aea5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "s:l5-s12-x5": {
+    "hash": "45e4ae544ea0819ed927c607e30b17d8ec83277c3efde3d888838698dacb675a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:accident": {
+    "hash": "3493b61c00e97e346868fe0bced9a2a51642236d802d0465dc03d6c75c0cf027",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:account": {
+    "hash": "0be88263064795acac16acd29ef1bc301bf8bdf59ea6a2fd190ea753f26bbffe",
+    "verdict": "ok",
+    "reason": "pt 'conta' → 'conta bancária' (conta já traduz bill em l3-s05)",
+    "cefr_estimate": "A2"
+  },
+  "w:actor": {
+    "hash": "681f15c8ba2eb56098ded0dc5072285c0562c7686eccfa7e3cbbb690f2f63d26",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:ad": {
+    "hash": "3252a0668b21364eacb23b6c302efcdbf9ae8aa22140c700da5d9326ed1cb1e7",
+    "verdict": "ok",
+    "reason": "emoji 📣 (megafone) aceito como anúncio",
+    "cefr_estimate": "B1"
+  },
+  "w:agree": {
+    "hash": "e416b89e56ac22785ef175c32426647161478873c969d3922bd4086d27c679ee",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:alarm": {
+    "hash": "e11fc6956c8412e824b6a3398c0daabdc257755bf58df543bbee65496c00bab2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:ambulance": {
+    "hash": "48c3336d6ba8019dad6d6187eb4022a5f8a4843ff4c8a74cf4cdd8b7d271011a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:angry": {
+    "hash": "2ac7bf4bf98a90018b3a0f9a7e4c5e2b196a4a80cb3ec8dcf38b352d87a4fdad",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:answer": {
+    "hash": "b246f5f8775dace00b805f0e653750af31bb83584bc9bf3c259aa1a9f8ba87c3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:app": {
+    "hash": "8a2aebd864a6b3122efe2c693c4332c17437fc218474e370ba9480a405e3eb95",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:apple": {
+    "hash": "ba849f817b11255648a9a99c2e637fcb4d0de0a8fd5405919704a7e30f1102ce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:argue": {
+    "hash": "577a28002ba69ee871088e212222619191da7b70a893ec38c6ce25262d5fb618",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:arm": {
+    "hash": "ebe8bba0000e6f5b407393beb70daf35d84413f5906b9bb04a8cee4842caa00e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:arrival": {
+    "hash": "1f432c10a1f22a88a16e04179b020e34c2de76372d97cb68516ca8060986e73a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:art": {
+    "hash": "9e05e9e57440d4b18a166e83a8e31208af1b98b8b774be7897c6a715cf60fdb0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:article": {
+    "hash": "2f6c0a69d8ea04bbd75083432d58c7b128d623b1264e974aac25829d2451686d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:artist": {
+    "hash": "3be876298580c7b37092d883a3770ef403cd1d282787fddb9605a073f841c00d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:atm": {
+    "hash": "5d326d051e3e54266c2b9ba8b53330fbdeb58fbac7a35970a2710f710790f4ae",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:atom": {
+    "hash": "404183388bedceca1a9daf3ef1b2e7a6574bc9cf175fbdb3d4769aaaaf558ef4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B2"
+  },
+  "w:autumn": {
+    "hash": "1db35dd834c08a63b1b36e506b4e05fbe1646695a77e9615b8978ee532180e20",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:baby": {
+    "hash": "ef40f1f596c6935419c9af7735b836e1a71928d716a164d308c3b896072c0198",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:backpack": {
+    "hash": "ea73105f2b8f0909be98538211d778d35f81a051e02601bf650426e0b755b01d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bag": {
+    "hash": "b8a67fb222304fef7cf68c36aaf63a6caf6e5656ecb95413af7e859273dc0d7b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bake": {
+    "hash": "46f2e267115a90680d65b78167bc31ee0c524dbc82ed15025c83e0240476ee4d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:balance": {
+    "hash": "7866c435b13a13a8bdaf6f72f37ce3b5d8c649d7f8616c62e5a3e47923e5fed5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:ball": {
+    "hash": "d4c911d7acb1792305e89b84e3f2c056de291139e34f271dfdba2aa638c05b9a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:ballet": {
+    "hash": "f5fddc5c122f5ff059f104130aa41a2e6f385f08fa48f3f5349ec9d3cd02e751",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:balloon": {
+    "hash": "1910e99310dcf15fb406a9a9b91d0dccf9dbe031971901eff3f1314c4d48ff71",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:band": {
+    "hash": "53f1bc2972239c9bffd692001dac4ebfe399168a1f32c56b9e06cfecd9a96a0f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bandage": {
+    "hash": "390ad64f6faaaf355ec25653b2afdf01061fa7dab5eca27ce42cad5d5ad5b047",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:bank": {
+    "hash": "b2573dbd8bc4c89d3359a519c2e025696d8079aff49ba78ac6bb77a24c7e2395",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:basket": {
+    "hash": "b5e0eef698380a3efe6ca2a3e761a03934fd4d27dce9d9ea281488036d203aa3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bath": {
+    "hash": "dbce1b7e0e0ef8cf8860362d42286137603b37409ccde8cdf3fa1c5a02c02295",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:battery": {
+    "hash": "ab55de6c4aa10648c6d6a71ab6e37aa9159ee87a6dbad4784906df8a87437132",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:beach": {
+    "hash": "3bf332346ae24e506bb41373c45489a6b1001c51264807fa22a72611ff0144f2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bear": {
+    "hash": "d1568b48199fd9a6e1c6a429ea3374194d8691b37abbc3a6bb6a6ee7e61c720d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bed": {
+    "hash": "35d9994d6706192801169bd03189466775559aae6f68af41a2638688bb12704a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bedroom": {
+    "hash": "c1f9d888511a9d43b1ca6723a19f92a9adc5e57148af062c26336f49cfa2e0e7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:behind": {
+    "hash": "6d0edd42321dde5083b71c04bbda46579504fececbde90dc6d15fb111251366d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:believe": {
+    "hash": "7818bfbe9fab8a3153a03eb7b9b410216d461c7479379061b3d3fe328682a58f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:big": {
+    "hash": "52a1630fe556d642bc77c6e06ff93438279cac5e151ce25481dffbd422cdc7be",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bike": {
+    "hash": "5955566b41b16ce867f1fcd6283b4ea5003d356136bf7d93d55a6bef9441d7b7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bill": {
+    "hash": "b0ad18b7f3c567aef976ac552b2b4551572483fefb01fa0e0d8b93a775b1d4d8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bird": {
+    "hash": "223f4b9b7fc689284418864388e8942843223862df0c14825d97b0946fb832b3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:birthday": {
+    "hash": "2158b7ca6c67e62c4eecc5fa926fa2a270f8b87dc4226b34d79af2029b2ddc45",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:black": {
+    "hash": "a665287e93078f66a93212980af4c37bde472d44c18e445e2c3d7db27448a31a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:blood": {
+    "hash": "da6b5426638e77d7616f7c9de82e162fd5b3ce66f8796d08097cdc3153db1d59",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:blue": {
+    "hash": "d03be1b6905a4cd75b825bd1165e0adad41592b2b31808abe84a145a05b274ce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:boat": {
+    "hash": "00a5cc68598cc6cdd62233e451fdd8f5821583ee0635092128e6eec632522ea5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:boil": {
+    "hash": "f7de645427918d0bf05ddcc5e73ae7275a54ce308a3f1dde70ec707465e072c8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bone": {
+    "hash": "f3951fd0f66e70943d83a6eff87d065e93198e22f8f1404791400dcea54642da",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:book": {
+    "hash": "f32044b1a62356ab5ca23b3030d60f099ba98acf1e8ddbc7334feb5183df8656",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bored": {
+    "hash": "769ce4314720c06a98127e5435532a8ddf962aba630bb1ff6fcc9aafe1b76b00",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:boss": {
+    "hash": "698ce7a9ea6a3e97cfadc5828e0e44eba62e84c76406ad209cf89cb49d5a7460",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bowl": {
+    "hash": "be47a9d071a521f2bf8b1efbb157acddddc9930ead7fcbfdce33481e8789a523",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bowling": {
+    "hash": "21567a71e1ad334943e438cab328d2eb301c9c4b542d3382a9519a54240dd26f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:box": {
+    "hash": "65cf54823683fe56f4943e2b933935cbeeb54475b37019f39688ae287638aeb4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:boxing": {
+    "hash": "2be60834b405c5aec1ba3f7a76c0e7b4b8dd15fa4d066c60896c8ad82d19071c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:boy": {
+    "hash": "9f4f6cc9a846e6b996849d5413d3ec8ffab24c78eaff6f87d9fb3e478c2a8cff",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:boyfriend": {
+    "hash": "53004f47ec355a3187bf563053825bb04713f37cfa0ad4896d3608471c80f781",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:brain": {
+    "hash": "4ca138707a1a1e2b9e827fe97967c821652dd4a6107c495ce9c98f47ffbfcfa5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:brand": {
+    "hash": "eda0908a1abe18f4095b784e36d76bca69d4e5b9ad3ccfa9c6a7686d793828d4",
+    "verdict": "ok",
+    "reason": "emoji ™️ é símbolo, aceito como marca (único emoji possível na etapa); revisar se houver report",
+    "cefr_estimate": "B1"
+  },
+  "w:brave": {
+    "hash": "28e5ee0d0ceec938acbe09c6e73d7dec4829658fa882c8817ce8620d8fad792b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:bread": {
+    "hash": "1ae2ff18cd20becea9547607f85b8c7876fd99b8a91bc4ed40514a59f7c790d4",
+    "verdict": "ok",
+    "reason": "pista trocada na revisão: a anterior servia também para cake (mesma etapa)",
+    "cefr_estimate": "A1"
+  },
+  "w:breakfast": {
+    "hash": "fb408196b49bb55945b736139797c10c7afea79a6a6f22f908b4c67be478ba1e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bridge": {
+    "hash": "bec46ab7d267cfde045f89e3da2e6a7a77ff924a45a0c8ac7337dd14cf3bbfc9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:broom": {
+    "hash": "a7925a5c672f545bff20b91d9d112f52118a8eebbf4de4e90e3828b169ef6ac4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:brother": {
+    "hash": "0324a2ef65780bf49e60d1913a43a96be2707585a6898597d9de8bb745ec68a9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:brown": {
+    "hash": "9e7e041fe3d71a319dd9ae277329859493bff2fc5ebb8328d44aa67c394e6e88",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:brush": {
+    "hash": "55e121632ee873e9594d59c507e5ac47d2392173da67169ef75a5a5587204261",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:bucket": {
+    "hash": "781782d12274c5967fb9c29871f03722e653a6d19a3455f08e75b91eeebb79c4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:building": {
+    "hash": "8648e4ab51843a78366bfc78f7714116b55f683123b57ae45fa64970d22be9e2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bus": {
+    "hash": "337f2e5ae8374cf9ddcc790bbc1bf1c7607fb541b66be6a9a65d0a95ea6c9172",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:butter": {
+    "hash": "9050377ec94be3f28d6b3bfc7a2ca93a686ceb7148259a9cc84e62c1f3b1a7e7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:buy": {
+    "hash": "33eaee6c5ee8e1293e7c256dbaa74b4e97a1b4b1b05536c4f601f667fb6a3e79",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:bye": {
+    "hash": "cad4a47006b867fb7ae8eddfd31f11e1de0ea85b56555111a565e932c94193d6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cake": {
+    "hash": "0395ecf1624bd83563c6c007a77ba2590218db9a5d181faf84a977f1dbeb4cb2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:calendar": {
+    "hash": "ffb98d8246ba56bda8ce76b915e00d37918b270762cde05cf5e3d8598cd0bb19",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:call": {
+    "hash": "40404f1b22d2d72aedbcba8303d0cf9ce370da5fed91f52bce09913b2dabf010",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:calm": {
+    "hash": "76efd471f38a6a3abb81e732cd59c55b6a96f18d666ff305eb86b97f09826ba7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:camera": {
+    "hash": "3212079760a857ad56d0b5fcdc28eb240e3bbc7c33cd3668deb9ca5354f8663d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:candle": {
+    "hash": "908119e99d91589f8d556bc6532907bd25268418d7059810623ecc0f424c667a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:car": {
+    "hash": "791f9b0dc6e6bbadfa28a86ba4ef8dc8e6534e8c5a1dccaadd8e64a0b39a6d33",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:card": {
+    "hash": "67b740b9d6e555a6f17fdb43095e970ca6dfea2152283e2a86d6183e1bc58140",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:career": {
+    "hash": "57e7d4e0c450cee412c9d43f7b799dba99a41d655eee528c9a32fde96e312d4c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:carrot": {
+    "hash": "f3ea24636f455889898361bb4684c550e9465658737c6507e01edd0fa9b48569",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cart": {
+    "hash": "1581cbc9855111483dff2a814a21f5b5500ec191b696b9935976376f2550f78a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:castle": {
+    "hash": "7057e3f69fb76c365a95bae9a6a92e68b0249f7e67b080f9a4cf42d157a50824",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:cat": {
+    "hash": "a0cc263a1c701461250d959ba50544b9ae7fee3afb9dda10dd03a5c65a9e30ce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:catch": {
+    "hash": "4a3e6643b7180f8f71d68ec98ad0f97be2dde2bbabf54ee21d998bde269dad2b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:cave": {
+    "hash": "0ac6d7db88abff09d955e2aaab2495bc0fb4ac8e1dc19feb414bfafcb43a69be",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:celebrate": {
+    "hash": "e72fb670b76244f91e21d3d0c89da665a8e5783fd69e680d28cc6377c9e6ac8c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:chair": {
+    "hash": "a98777a0331b83bc89d2b0c1286b9cea2ed71c1a95a664bff40786ff47813f04",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:change": {
+    "hash": "bc50653d2c5baedb5b7595166174b9396ff43fa823ff1e0839749ac96a4593e8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:channel": {
+    "hash": "6e7cd6c5e3d4a8f77e2ade22191510a508af3f2ebd40fa2a1d1e246be7a9b2a1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:cheap": {
+    "hash": "c754e95ef6dae1461a6d2e6f8b08e8bfb171da38b11736e66cbfa7e461edf954",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cheese": {
+    "hash": "5fcfe4c65f009842db8805fae8aa88ff96b1d8f70c869e2047464eb3899ff6a4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:chef": {
+    "hash": "973f6d820fc5bf15d02bdfb5b83e0dabaaa6e57615fd05f6fe3e7b2c4d441198",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:chess": {
+    "hash": "4edff5aa2c0b4a1f2a2db3962695da67a565c22f8bd1072a1699078022ee8133",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:child": {
+    "hash": "35a6fd8600c99708fc1d2852accea286bd25b11b1109261f1e59780250e564f3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cinema": {
+    "hash": "60ed3a501167f25240e8dde961c7ff7ddf5794a5aa0cd1d5e4bdae4fdd3e9ff2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:citizen": {
+    "hash": "9d7df97a000dd03c36d3bac2066b955037d758b52db22d3bcf6f26443490e36e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:city": {
+    "hash": "5c12e4e5ee6d2321361b326b42d20416b140fedbd2302b0150dcfee2d080dfe3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:class": {
+    "hash": "350401f8ba74b4fc031fe00d14a57592a39ff54dcbf20eb9ed23c09e232f99c8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:clean": {
+    "hash": "746fc81f7cb3d38959cd41336e18603b761062b2c9b40d4df789ac5d7787efe7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:climate": {
+    "hash": "6483b31899192759e60e75a26d3dc553003d6551b0fcc97dca15c5ca73b246f2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:climb": {
+    "hash": "ed0fd999305667a94fb3ef120f89d3eb0599f7005ad10da64fef5bca00e629a0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:clock": {
+    "hash": "9798dec3cf812cb8b04a327db15723be2ad1909d6e424f8979fa1df56a618e57",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cloud": {
+    "hash": "5cd45b673686efa4ac09d3a7d593b4cd9f176bd3c64e8f66213b6b4a80cc40f0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:coach": {
+    "hash": "da87e8b4c5c342d5d48adf0430b7cd52afa61a26297f2fd53a625ed8eb6cf489",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:coat": {
+    "hash": "b4e18d375631fa44a50c6a89167a90476673896bc5b3aa51f4837522f263b421",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:coffee": {
+    "hash": "005ff0956f42d64c9e5a098ced892f7a23ba6a30f0450e9f01c2c149398418ef",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:coin": {
+    "hash": "8ec84568d4c485b7403917cc4bcdc5bc93ea12fca0ba548f7519ba219f7188b8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cold": {
+    "hash": "debe5a9b71bea518650f8124ff949803bae0258c0e72cffea0d4606c623a589a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:collect": {
+    "hash": "8d73de34928bd75d3b037c1141801b28ad0b74585e423a74a8bc219eecae4508",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:comb": {
+    "hash": "8191f3f3f9304d10364aa502cf19f6f125690724681ef85d0e8b1a65c7eb942b",
+    "verdict": "ok",
+    "reason": "emoji 🪮 (hair pick, Unicode 15) aceito como pente",
+    "cefr_estimate": "A2"
+  },
+  "w:comedy": {
+    "hash": "44432cb92d274ae443f3c9a43fb42dfaed5e532b65064f45df7673b2e953054e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:community": {
+    "hash": "d3111676ca115bda5870d8ea84d7ebab3b82c9f31a940816b0f0576fedc102e8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:compass": {
+    "hash": "68a0198e2977d2a91f53c070401ef0c702d5e93933e98ed7b6b973928985fa49",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:computer": {
+    "hash": "caa0c38498d417e224df6d0d9a82fccd576b456016b7807952e4b1bb54bbb4ea",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:confused": {
+    "hash": "59748e7f9d32ec282cedbf09b8abd08c9dbf560eb7b1843e95327d3754787142",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:cook": {
+    "hash": "b364d405c3f22fc5e3013bbcb2492f46e2f967cd6ff913f466e420c1740ddf5e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:cool": {
+    "hash": "33b07839bad99086edfdcbedf33c650a94bd216f4db7a857a41f32de1dedf98c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:corner": {
+    "hash": "4c7750c4f8a8bd60664d7273d424d26013f3eb474bb759a9e009aefaa337e9e8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:costume": {
+    "hash": "2069b79d521de21c1640f92dbf894195378f7d4776366905ce48bbbdf8729f26",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:cough": {
+    "hash": "cc8536f34c30b12675642c07a0889e046c3c2cb5db941bf4e28147fab631afee",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:couple": {
+    "hash": "97bee298cc5dad5b968656b47abc8dd274a03899831c4126974194d1705f58bf",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:cow": {
+    "hash": "d0e176268877d773844b30b2098cf4d01b59b8e66932bd93e3a1f044676bf9af",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:crazy": {
+    "hash": "e15f87845ebfc90788299e079e115250334d93f992ec3525d6b9d4d13a4dfd2e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:creative": {
+    "hash": "f242792816561a54a077449b50c86f188f108e27799b89e967b135c1b4c32ba3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:cross": {
+    "hash": "37fb07b0558c20fe0e494a25a504b5f4ecd40a91f7bf4eaa95df6b8a310030b3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:crown": {
+    "hash": "e98f101286e6da0a05415bcb5218b9273083a5876e607d67dedc6207cee91c25",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:culture": {
+    "hash": "98d52a48716055ea8083f80f973c39b1b91a458979410f5310a3466cef403012",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:cup": {
+    "hash": "dc6fcf33091233c8ab748c5e1897b71fd3190cc8a5031b99da410137861a12fc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:custom": {
+    "hash": "cde9dec77c67f0eab7e595c6ee05ba7c3b5a502a29b15b7d2d96af92ef660b89",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:customer": {
+    "hash": "7a82794b1f4210226a69d29d161e66920f53a658735e724f19f686cffa321895",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:customs": {
+    "hash": "b5cb0c62dffaa322d903b3114b4154257975cb329b54c1b33e9e41008170cfa3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:cut": {
+    "hash": "4f7a630bb6f9ffafd338627bc73e31286f7e53588bda1afc46f4bb6ee157e6d1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:dance": {
+    "hash": "62f7232ecfdae8493ed40ce397a8cb828b3bd64c3d4208211cbc3511f66819ef",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:danger": {
+    "hash": "7f8a27d53d64a154d5eaf34b60be3ccfaa6902ed04676fb49a2264f66e90cacc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:data": {
+    "hash": "5763f311df7fd5e916eb93936f1131b183042783bb7030534c87ec4793e6a590",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:daughter": {
+    "hash": "0491011109274928a7717f823f116b55053f3734f7b0b09a493d46a04a9baced",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:day": {
+    "hash": "78b188e2dd65028d7642d646c11d15d060dc16c5d7465393af0d7725bc4e911e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:deal": {
+    "hash": "22336e052d79dd651f28d02a0d5801c56c4282160350dc06d6dddea36b4d982d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:debt": {
+    "hash": "6a413a13d3121be2d1fb672ed2927998f28717fb0935c4ec483986fa5952b1e2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:decide": {
+    "hash": "4d44954c57847907c97f9165878e1ceb40d2d1c3dd1ed2d1f041b88f2649aec5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:delay": {
+    "hash": "fc60e5775351b3180a01e9d97aeddb284d81158af33a899611276cbbaa36ceb9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:dentist": {
+    "hash": "e9e58a76eaed4412c2b71d46a93e400f1095d04c05f3c055adf47515d7fcd774",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:departure": {
+    "hash": "3f8235bfedef2be4dffa43686148dd62361b134533022c804b4f8a84a9b9e99b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:desert": {
+    "hash": "4bb81b2121c3023b2c66c0910c2e0f0fc633a890edbf86bfebb6240341b4c311",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:desk": {
+    "hash": "c7afad3cf5efca01f804262ae67f992b1b001ae3585931f77fdbe418dd3a193b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:dessert": {
+    "hash": "91437f2b9b4628909dfb624b9f693eed69b0f7b31740a5e1d67a41808fe4e3da",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:diet": {
+    "hash": "7c6c775e99c830fad019f166c3553144a92fdb2ba1305f6470cc8db67f3f14af",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:dinner": {
+    "hash": "0b63e990065980a6302cff6afa03485fdfc61d82995e5c1aa1a545ee60725494",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:discount": {
+    "hash": "e6f84caa6ba03e55233ace3b210ce2b5adcfd054da2dd4e453763e981893bef0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:doctor": {
+    "hash": "2b984dc43092d6bc1a91c6042b1ce35cc0f135fa9ef90469c2077ac6ebe0f7c2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:dog": {
+    "hash": "f0d9a2c751dfcb4d57854dc7ba785e4254ad4e16c63408fcbfdab49607f13fd2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:dollar": {
+    "hash": "f3283a7cbb0f01766825b9b454f8e64db0872a4c0cb1b8b926dff4cc3bce9876",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:door": {
+    "hash": "815e2974415c0bf0c0452b37b4843b156cd38c9e1b6a3788919bbee768992f74",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:down": {
+    "hash": "e864ef74b9181f8d13b519a355ea3f7b7d89aa56d4938feebe238b2035707bd8",
+    "verdict": "ok",
+    "reason": "distrator PT 'embora' trocado por 'para longe'",
+    "cefr_estimate": "A1"
+  },
+  "w:download": {
+    "hash": "5c3563d8bd0295f1690f63c0ef5edca7c46c6de9223e3bdceec0b5c00e766019",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:draw": {
+    "hash": "919b82ff9186cfcf29b333c4937d5c20a265f12d8c9a1a07f725231ded15a465",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:dream": {
+    "hash": "3ea65fb72b50ebd853e028ce23f0d8ffe8454c948c13be57ced01f3305c6e67e",
+    "verdict": "ok",
+    "reason": "emoji 💭 aceito como sonho; think usa 🤔 noutra etapa",
+    "cefr_estimate": "B1"
+  },
+  "w:dress": {
+    "hash": "93643109382bea45eea6557ea52653423a8f0b21e2fa62725cba18ee5b4d7564",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:drink": {
+    "hash": "6a774917e5a0e2c3d7eae7ab2b4b3b939ff3b6d9c4848744b80c4313c0efb240",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:driver": {
+    "hash": "f3f62d39a3010a6dbd82d1cf0ef8803a69b71fb7ffdd39dc17a9628062ccf631",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:drum": {
+    "hash": "aff54498ae5e02ee0429aa8cff0540f59212ebf37fbec6b659e2d0f9e9446b72",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:duck": {
+    "hash": "89ea63b4f8c651fee7ca4070a8e93658908aeb6757d4c5aa18ad6a1ea71d182e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:dust": {
+    "hash": "873e981cc8ed368f23a327e61f4f112d09b3d84c0054dad84353a4f557a1b05d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:ear": {
+    "hash": "67aa5accac46acdde8be5c76c72fe7964eb7af7a8698c73cfe51fc002f118a31",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:earn": {
+    "hash": "f05b48129ee6e955ae183d342da0db69fa3b45c10802d5bfd45f83ac3d71960b",
+    "verdict": "ok",
+    "reason": "pt 'ganhar' também traduz win (l2-s06), em etapas diferentes",
+    "cefr_estimate": "B1"
+  },
+  "w:eat": {
+    "hash": "61f366c6124958ee01e5e73dd32393d25f31f5f3b09eb9362e312aaa9a5d79de",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:egg": {
+    "hash": "e435167a2ec1fc40f8bb5cac6fd139732526c007b7c3bc75b9204a28a7dc46de",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:employee": {
+    "hash": "de1464de15454ac80bad79a2c4204551f4a0efd19422efdd05d2d51ce7f3bfc7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:energy": {
+    "hash": "0df6477d7fa82467f5f7ad0cb4facce01991456dffdf0f5ea17592e44a676c9a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:environment": {
+    "hash": "dbdf865eb186be1d9ca4adaa5bf3ad818d2e6f6e1ccb314e004855c44b4a5cb2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:essay": {
+    "hash": "e42a25a43c838fba2ffceab6e201c00473e4a844799cfcdd48fd3ffa462045ca",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:exam": {
+    "hash": "4b63c4801383792dad63bbfa82357718b688b73aec0833eb4a488b74ecee2190",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:exercise": {
+    "hash": "f8724b5ec719e88d0af3ee140c71a7a505b4b77fb3b34371605e419a16a94051",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:expensive": {
+    "hash": "036a695a90606e6190791d5d80366fe9a045ad839418ad63b27bb4ce356ed062",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:experiment": {
+    "hash": "33b468dcfb30fafd2ff9d576d6db7b266af67288bc90d9f7b6b7817ebda82700",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:explain": {
+    "hash": "c2bfecae3cb72fec308dec91ac820e466f4368fd89bee50f0fda27166b1bd82a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:eye": {
+    "hash": "b8cd21267020cc18ecb4c7f64f75aa5c67f1b67f66151398208cef566710018d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:fact": {
+    "hash": "b993bee68e09483a6351765ff566b52009cfcf9f67f8544a15678cec616642c2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:factory": {
+    "hash": "51c75f0c60af7b03b5f6f0a35f74ecab8236c96cb2fb81c38c340ac9ccb04047",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:family": {
+    "hash": "c7d554107238829881d15de9702c9abd80e5a57db4922fd98a30d0b3a2a1e318",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:far": {
+    "hash": "f0c277aa074f186993cfdef59e07f61b969a4d389ca24626ecceb570bc3849b8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:farmer": {
+    "hash": "61d246b790c939342352ced27aba312468ce0cae2a37d50ef9f1ba5e82be335f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:fast": {
+    "hash": "0b07296988c05bb15535ae1536c1cc8bf154245ad6e6808c19553fac878179bd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:father": {
+    "hash": "0f0f98e4f6fce7b6a902b594b6bbc8564946530be94a1012e62fff15eb90ec21",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:festival": {
+    "hash": "492ec0a3725ac45c89f57493a232cdac29118a9d55d8ac04356712ee30945f8b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:fever": {
+    "hash": "8779c98f8168062786d0f7df7e1b3d20c80eca6f1bf1d0b27e0aadfdb16b0f49",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:file": {
+    "hash": "e2ecfda91a7af5d92d57f9a1f02ded7b0c70ef7f7ca0e1d092f943c618613a70",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fire": {
+    "hash": "462d19f67c4a184d5b15080a97c219f3e61e4c579320ee2e0136ce1d307ed3aa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:firefighter": {
+    "hash": "b0702147d433264788c13cd0a635f678433e015a7a59fdfe1ed581721ec968dc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fish": {
+    "hash": "15e19f8ac50d2753f90c98277f706eedb3d4cec75c56aeb735a76536072ff0b7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:fishing": {
+    "hash": "495b245e6dbc6295bb18929ad6acf4d2e916e6685da9114b2c5a01b03bd7099a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fit": {
+    "hash": "404cb2b6d17913d50f3bc5436dc651f42001e7f831408b8205faa21d2c3d413c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:flight": {
+    "hash": "48894d3e2bbede440c3e8795c77a9e23efb830023fdc40864c6a2f114c69c6ea",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:flower": {
+    "hash": "28cd50bc5f62c178b831f37b708ce6c8478ee09c10603c28a4cf7a6da2f50ffa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:flu": {
+    "hash": "061165c6fb8ddd71030a2ed2e8b3e96b5b1985da5de56b5e80ea2d3d747c274b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fog": {
+    "hash": "908c75bb079a1904f5fc3a461b68e2675e85d3e31a0a64eea56a0031d1d9887b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fold": {
+    "hash": "5cecf2a63cc9d865b3a86b614244730eedc72b87725ff900a352f44e3e59f194",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:folder": {
+    "hash": "ea199a175c992ec8ff7e7fd696c950964fe7f94f95bd25344831d03c2dcf83bd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:foot": {
+    "hash": "520e035b1f62d750d89aa2132575d9fedac4f1f14267face1d66b34906ee3ba8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:forest": {
+    "hash": "c0fea95e39935a9ba82fecb11234fde25514d962219f23d777bc20d4f851b711",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:forgive": {
+    "hash": "ddb94b24b2d85be50c5b5fcf686aee0fe325f15b0535e7597d9ac093148e6aac",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:fork": {
+    "hash": "b29033b7cff760a882d1a072a049a0113a0a557056620b5a26deecfbd2315eeb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:fountain": {
+    "hash": "1a3549a7720d60e38754e3b2b0d91f6fe8d53247cc3fdb1b29aba6c0434a9d20",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fox": {
+    "hash": "e3a5af84c15ef879a8d907851ef1f31901d706ec449d9888a54446e6c4342745",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fridge": {
+    "hash": "e26db3d7cfb5f866310d755e7835dd3b8cf6320820aca7124dcd28e027fb9167",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:friend": {
+    "hash": "3bf16966db5ff1dc51a5a739d0e40ca9a84aeccddefedadc6b15a85a71be5285",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:fries": {
+    "hash": "50017081a2bf41afb8b72ad4162e4f457ce28d1b82c50165680ea804c4e05da1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fry": {
+    "hash": "aedf0ddf4d0f2c87a5427326ed7b84854df16c844339036d93589e62271b0c09",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:fun": {
+    "hash": "f07c0945dd026951c1c62c759ad9b6fb09e9ff5f224ee1e6e77e8828201b5d5b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:funny": {
+    "hash": "7da6cd6b304727f0fef8c14771c6e8dd1e1cd451bd5b570accceacbcdbd09947",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:future": {
+    "hash": "2fd3f14f4213688f0c7b4e6807236e54e9b9b563034a6c485e8dc07cf327a60b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:gallery": {
+    "hash": "cf59116e4def74dec6de3e31ef8cb8c6967d2111a87c4518a7bb2e1dcfc0a2dc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:garlic": {
+    "hash": "1ecfd5987966fa03d6dd3e1c436599043b2e5a9de28a9241a9ccb9b6f1d758a7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:gate": {
+    "hash": "4ff25104b9e0de9d637694f56d1ff0aae08e661b14577ba5410b7dc57458b46f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:gift": {
+    "hash": "2772b46eff6dd586b639bc5d604fee5a614b4df3393dc3991a6b99a5040baa22",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:giraffe": {
+    "hash": "7ae9cc6b72bf00db05080ae40d4f8f851461747a4f79847d4ea603162a144624",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:girl": {
+    "hash": "17c3835ed047f77798c3383d77ceb0bf4ace3aead462350f30989fb0d5c69f41",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:glass": {
+    "hash": "f24c91f805c18ff156780054736917bcf6d70f326105b9905d7de5c553501678",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:glasses": {
+    "hash": "b7e8942a9dad7e3989c73cb0f087a967588af3909bcd3fb00382e57b75abf6b5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:glove": {
+    "hash": "ecfd0b82fd981ca6a23009abc61616585c8e458739824aaa633966cdda3509b0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:goal": {
+    "hash": "0345eb992304b229af2db657611f4f62ec0f6150a4901cfabdf804473786ecfe",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:golf": {
+    "hash": "3a54ac897a91d1cb8744c4b905dfaa72ebbcac694feace764e8abad8a05225d8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:grade": {
+    "hash": "355a8533fdee5c64b3f406a5b30c81d59d3ad284457456a850ca25eb4ae6547e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:graduation": {
+    "hash": "317a917f3d0835051959eb90a50008190ddebb8d491d5ee0003f264bf1c3384a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:grandma": {
+    "hash": "46f1474c60fb48ec683b6d2fe60ce20e9c05058ecb6c33c384cad127db3647af",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:grape": {
+    "hash": "682022c65327e2aaff42ac303e480033399585bf37b9e0d7f2c99ef997e97f0f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:gray": {
+    "hash": "e86554d0b089295951a566748dbb2ec5ed3d8f23679ef52012ea9fa8d5633365",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:green": {
+    "hash": "eef9ab01e7ebd645f18ef61fa6c6a2c9b8260cb24a9aa647daa802c089192111",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:group": {
+    "hash": "e54b2f35fd588cc1b951b70bfb52e912c7fb9854d3063ea837e6a97d5e41f017",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:growth": {
+    "hash": "9f71dbef803fbcc2ef1c34d3bfc2aafa353188c61c8988bab96f549a1960347b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:guest": {
+    "hash": "b6368ced68504e90c521903585c4130111da90c8fe004e4223d825cadf09a361",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:guitar": {
+    "hash": "455e5b0418aa36cc83d4fe07b8f23dc9872a411b9c208155b2d4140755aa3d73",
+    "verdict": "ok",
+    "reason": "emoji 🎸 é guitarra elétrica; pt violão é a tradução usual de guitar; EN correto no Imagem → palavra",
+    "cefr_estimate": "A1"
+  },
+  "w:gym": {
+    "hash": "c2d4335f5e0b915c27d1dd12a63355f94dd338444008416c223dbcae68df1b1e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:habit": {
+    "hash": "49cbabdfbf8789272201a49599f9ee0a1cdcddcf95dd83ec89e18a41032cafce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:hair": {
+    "hash": "5850bc8c0d994469e4d2b8c7361b00d6a83d59288809745ed755d2df25feb3ee",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:hand": {
+    "hash": "477102535a6b6a6151baec2d440f6aa56198c6183756f6a97d2d6a34291cfe01",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:happy": {
+    "hash": "616f287ebbadb11d1619c0ac9f2f03cfbf7d141d66c50bffd1fc429aeea3aa82",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:hat": {
+    "hash": "724866da2a0dd707d80d5ee0b23ac6f88d65b66a468d6d0c30c63dd9b81d6454",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:head": {
+    "hash": "687a7cab335cccab54219c1813f1f6f2c653b1ba700e8b47bb86de794e72d4ac",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:health": {
+    "hash": "9b8364bc5d60b189c5e0c48babd16f6a7fe4a5393739cd47d4e7efdc8732c3ce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:healthy": {
+    "hash": "c76f46dc83da61bc2072086bad3ba694ab86f89cb07dd3eb216a0fb52cdff5c3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:heart": {
+    "hash": "11afb7fe568f3fde82f0f743e7b6d1e9dd696c2e223033bc788125c708d063aa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hello": {
+    "hash": "60a290effa72a32e2106b3f28e0a5e43acc38fb70170ef1557173d4f434e8333",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:help": {
+    "hash": "d5fe9fdacdada7392e2352d8903f9878e0d7953970e3afba8f900e73614f4d7c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hike": {
+    "hash": "f8fb41aec60f3bdfe399b2455190b06559b4be5b7171f43787334165e1a7c806",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hill": {
+    "hash": "8f2cf07e25f66cddaf944662b78afff9f451270f9c13c7990831b4a7268eb3f0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hire": {
+    "hash": "6b502da245d5fb85837894b46fb4ede21f8aacce12c919114d66430f2efc7d3f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:history": {
+    "hash": "631752e48ae9fa660fd4deac9ee0fb121c0cf7e24355557ca1c6ca417360c7d2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:hobby": {
+    "hash": "20b1e416b9f5e202da2bafee5931ecc8df0cbafafe3b19342faa76f71f999018",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:homework": {
+    "hash": "b885c6316cd8fba81b80d72550867f0c76278eaedfe8520628881cf72842eab3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:honest": {
+    "hash": "70f4cb58364296ad69019925930811d78b26aa67c6e80a64b0bf0367f53261a0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:honey": {
+    "hash": "aa973516b20da6c22dfce86145f62f5d96daaee2722b58edea6d2e2e425ce738",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hope": {
+    "hash": "5946be929ab00c8c02da53978edfd6884325018cef6313dbdf1175b23edbf14f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:horse": {
+    "hash": "6fd96219e23c08ac4f39e49078187f5efe08ab3f9bbbec7c22363bd340a2926a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:hospital": {
+    "hash": "d4b464038e4685d8936618ae9f64927febc435bac058f4681b2aaa20cd8ace9c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:hot": {
+    "hash": "50be8e558223bc13870821086e6ffcb3db0e60062d83d37cc7e6f7ac8127a69d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:hotel": {
+    "hash": "528da04b9d58dff7ec678e0760f0795e22a8e8549e712dd78f5b017cec418139",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hour": {
+    "hash": "c7ecad44ae3df6d6d98fd9423e1dc737e048b2f5e039753c8a773f498b5d9f8b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:house": {
+    "hash": "e12b1ff506fd3d91fe450f15ef185280dde428ce7fd3ea71995cd7df8def6a36",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:hug": {
+    "hash": "f7410379add6701b26bb6de9a78058a553bbc146600eb5687f012564e94f006e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:hurt": {
+    "hash": "5601c2bd3e7f36facfe23e50b72abbdd6e734930cdb81f383077a7864ce67e54",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:ice": {
+    "hash": "6c8f2caf4f14a9b6725b9015481c9511788b1af647b96c13b9562940ee36e939",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:idea": {
+    "hash": "46d305cb8b620f9340f7197d140dea5a74a0529487a0548b82d71f6e8d2e1a57",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:improve": {
+    "hash": "5c9a1f0c1b3ba1e8957475df2e199bd4282da2e8bc08c8bd62a430bca6e7773d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:invite": {
+    "hash": "04d9b125a3a053f64c04b0f3615ee2446f7e93ffe39e134e1a51e9e3677bb347",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:island": {
+    "hash": "6172eb089b4491867948724381eda03a2cb92c19c1392fa124cd1053459e7522",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:jar": {
+    "hash": "325df0a51eff087ec2114b25acd88c344da59a39ad869402e311f33a3b9a7ad0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:job": {
+    "hash": "b8bc2baaa1d19bd256c04d8628480e5500275a3ab34492379aa3b21c9b231c19",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:jump": {
+    "hash": "0021e1541bc0e12c09e951fdbc26f258eb8eff7f0203e0756aa3e32049d9ad6d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:justice": {
+    "hash": "bf8cde3460e8ec79aa74d37bbb5d632fda7a8551cd65ade4dd0e22707d4e9031",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:key": {
+    "hash": "bfd4cb778ee2e83ee2cca58db354093298cede277c3c7aca6860e81de34b2f6b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:keyboard": {
+    "hash": "7a56135a494c9800de8ec665248dcd2f2e1fff58271c169b53e7ad2086d1858c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:kick": {
+    "hash": "8d13f1ee5bcd77709e85e2e114fd2d83516d3fa323d390e88ba8756702f504f4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:kind": {
+    "hash": "2efe57f3b432798447e87dae42f01fb07e27355911c24f6fb0f599ee5ad7da99",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:kiss": {
+    "hash": "441d35fe144fe7b6c50ca5b252acb777c32e1045a65d4d9e602aef78ec28e860",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:kite": {
+    "hash": "0ec3d55a4895d164aa5f14cd7c4b3eebe58151e8c8c0f45d1e3ee404b05d3ca9",
+    "verdict": "ok",
+    "reason": "distrator toy trocado por bubble (toy virou palavra da etapa)",
+    "cefr_estimate": "A1"
+  },
+  "w:knee": {
+    "hash": "1b5c7693038292cf673c353c2e7dcfde9555167fae3ccd0345929c2e62c49454",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:knife": {
+    "hash": "cd7ddc6d15c9314cf03ac87f118f87e4eb4609d6b4c86cdbb658baf56b998125",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:knit": {
+    "hash": "d6d943c119c4dc87dd969b82cbae0d0a8fe81904149030d53674730d3354826c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:label": {
+    "hash": "a84cdae7fe47b0c4032bc8358c68e14be5bcd9bbaa0f074b51c79848edbd906d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:lake": {
+    "hash": "b160e90dd677af39dce37b4f8b0994657297fbfd5445096540d68259e2ea8ec2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:language": {
+    "hash": "18487f158d10c4411e277d650bf709c797556e4b2324d2c2545d66c7b1bd8675",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:laptop": {
+    "hash": "e40ec345b5123b6527b89f7f586b71e1b67c9ad033461738decfea89f91bd3b4",
+    "verdict": "ok",
+    "reason": "pt 'notebook' (uso no Brasil)",
+    "cefr_estimate": "A2"
+  },
+  "w:law": {
+    "hash": "633880b099e1a7616cd13fdc9b52f13e0889de4e2acefdad613e926df7a9e0bd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:lazy": {
+    "hash": "b9d760d193c219ced5ae16bfd6f812b1a0d385cb33e9487b8e641e4cee3be82a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:leader": {
+    "hash": "3308e2cd83de2118d5827610ff084d6fa93a498843015081f14ac475ab19d3e3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:leaf": {
+    "hash": "3e44042169246c212c45314e0b2eac212065cb89f0635910067e3c0eac8aee6b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:learn": {
+    "hash": "ad6df1f20899f2f4b573b5d35f4e63c1fc7efdc7377f4ec955ab7701b1e04f1a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:left": {
+    "hash": "f3240ce02d9f1c53a5af02f1f248120f6c65cac97046cd8eb9469dc605286d83",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:leg": {
+    "hash": "e6f38d6048aa8511b50954f3cb925d4ae409d3f91c925f51b4c33b40d3346309",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:legend": {
+    "hash": "e92b8149e0a1351821c157a38e318994b271bbc804bf09e36b86f558f0766889",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:lemon": {
+    "hash": "b6c8a3125f834728b111d1a144c9cdab4d4ea90df87fd7376fdce7fa78521695",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:letter": {
+    "hash": "d1db70bd6deced75218cae5508c033eb1e3ff1ed0ca8c0622c2d2122ce933467",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:library": {
+    "hash": "b8c5a04571451c72ec458d5d0d4b9c01bc63649ad4f608ea887ba4dfe2de9ce4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:lift": {
+    "hash": "4e494fc641a6f33869dce9bbf3ae167005b000592076e84935429bf421818832",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:like": {
+    "hash": "fdcab56ecb8d5fba7daa5bd381c2d55b6859acfd8863226cbe9538053997ba1b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:link": {
+    "hash": "fecf4f3205b0fd710be8620655f4b4371b0c82ab784531c2606d624cd5789b1d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:lion": {
+    "hash": "92b5c3de3a963d62635288f4983d02b80cb15e1464fb8225738efc2663b71b37",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:loan": {
+    "hash": "7ef037719b02c32ff7710936f2a198911830c321413f298b52be1d6e1b9c33c5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:lonely": {
+    "hash": "5946eb393774c6270fe809a39717747d366d5090a94f190aae4a6825a2c044f4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:lotion": {
+    "hash": "092251af928838548d513e6eef5e18591f5955e6ae33b0a186384fefe7e6793b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:love": {
+    "hash": "ba0fbcf99c3cd9e2b3b6bbb3d80e891104aa54da6d0b85f48f606d7c18d4a849",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:luggage": {
+    "hash": "69c1c71102529a8dac3d8a50e487a35a73aaa0e15a7bf19bf37612f64467e83b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:lunch": {
+    "hash": "8ee9979916167f0b7921b8037a83c534a8f0fd42afecc1ba19ace5bd587040c0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:magazine": {
+    "hash": "1213d27dc22ac19d3b4b971392693c7ddc17dceb3ff8fecca3692379df44bd94",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:magnet": {
+    "hash": "62d05983956c218d00978da8d7ec9fae0a972036b38805ec9f3b40b34e338ce4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:man": {
+    "hash": "6c46c15759597a67fb36adc74f44a6c2da61cfac168d6aab7830cfa4eb75378e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:map": {
+    "hash": "ea5d63c30ae909523ad4362d2bb2860d4ba021188ae921cca87c36c79feddff3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:market": {
+    "hash": "543360e3487a1894bb217512b2e2048b72621024aed33dcbec8836742c802009",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:mask": {
+    "hash": "7c5d7ecbf5a7ff76a23689ea694e5f9e27e4dff1fba5cac7bcdb94ad25b20b3c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:massage": {
+    "hash": "bc2c11bc12653154adde8d471f4a283f2ea26a67e72b1adc9f72c10012a7f673",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:maybe": {
+    "hash": "390976886e22a82c8c317fca1771166210a2035cb0d09067f06eea14cc16a82d",
+    "verdict": "ok",
+    "reason": "emoji 🤷 aceito como dúvida/talvez",
+    "cefr_estimate": "B1"
+  },
+  "w:meat": {
+    "hash": "c5db400b69e73720939fb5e9b0a079630a836ccde7508cc70ee348c3e2c998a8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:medal": {
+    "hash": "c8fc22f247623c412ec729636f80eccf8b0c1f30117c8d5643c019fc25b1cd08",
+    "verdict": "ok",
+    "reason": "pista ajustada (around your neck)",
+    "cefr_estimate": "A2"
+  },
+  "w:medicine": {
+    "hash": "2ceab2446594b5b30be4d9316fafbb68f634ef65ac74376153647b4bcfd6002c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:meet": {
+    "hash": "a68a055e6f56e03b267a02176bbf6b6c50b09f058d5920d42f014ef9be7fef7f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:meeting": {
+    "hash": "316aa55c789abe74eaf37832e0215fe9833dfb697af18906f5f5132acdf0850d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:menu": {
+    "hash": "2fe119ad3ae1e109d5403fa0bd57918951dab2a33076a628c9f0e40ba1aee7b2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:message": {
+    "hash": "45b5d9a84427e3aab29fe81ec86a7a2712c3fae3f7ceef3bf01b5a1d9fce8c1e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:microphone": {
+    "hash": "d46322d45222518a88dfed7cb7098221ab4dd09eb996d3716637db145a06e08c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:microscope": {
+    "hash": "7b9ddd9b3b68f258b8bea739f2f0cb4620f03c4161bb30c9a9968c35ec03e1f0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:milk": {
+    "hash": "4a3bf36a665142f9e59267a7968a21a1c65dac89faa4f7292d1b774869e860d1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:minute": {
+    "hash": "8001c40fc80b69123f6d79812b956c99acf459475f0dd9df0da705ec2deffbd6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:mirror": {
+    "hash": "6994be333a43b63487eb97e20cd50ff1ec77b52fe2dd6c51b966e509b3fc3578",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:money": {
+    "hash": "c07a1764948a3e13bffb7e78f6d2488d854d14b762dd399b4bfb6b47545837c3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:monkey": {
+    "hash": "165b6fd7bcf29a7e81171c579a39c0e968e2df7a1ee378872ddb75d65d9ec8e9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:month": {
+    "hash": "597f04552db84c4bc3554a525a59666917dcaaa5c73bacf7aa20e0cfc4e6b2ab",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:moon": {
+    "hash": "85953279ed3c42c23ea27c693a811dd5cd7a0a06ef9e1e49db978116256b1af5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:mother": {
+    "hash": "6fde83def54ca21ea3e6c694fee36e64db8776d52f3a59e09616f2ea97410e80",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:mountain": {
+    "hash": "932c036fb0be6cbcf3d0e1794c4ce00f0b5a622c4ca1434256047717bf4482bb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:mouse": {
+    "hash": "b23130e7fffbf6e41e3a1c852d7d159de49f4946affc5f28f1ffaceeaca4a9ac",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:mouth": {
+    "hash": "8a6dad8e75f2ec1b585f0af46956c3afc11ea97a230577e07ea7c21109de8df7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:movie": {
+    "hash": "467acf2d339bdbb71d3ddff04bc556bb00b5909a8c58fc579f587eb5ba4c7206",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:muscle": {
+    "hash": "291cbd31c283e2fe53e58f2f17a907b61e0828eabc5b3843dbcd163278efe7e5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:museum": {
+    "hash": "e6697535ff966e670d2d89232f7e62c6c52ba5c7a2d6a5d7bb705e4fb379be9f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:music": {
+    "hash": "aff6bda7621cdb954834052db33d8f49f94406c4826831555c212a6ebf4c0ddd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:nap": {
+    "hash": "f81275c93d2a94cbb7af1ffdf81c4fbaaecfbcb55bd7b5aea4bcd8d9a0bf5c6a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:near": {
+    "hash": "89623680c4dcf714051e82bbef81a83531c900e5956f5f7302c384c87d303a51",
+    "verdict": "ok",
+    "reason": "distrator PT 'embora' trocado por 'para longe'",
+    "cefr_estimate": "A2"
+  },
+  "w:neck": {
+    "hash": "0691fa58f00d338994a042ea4977a456a4efbcc41b6340e16846efa6586c6571",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:neighbor": {
+    "hash": "10ab203966950feadd9364dc0959bd2c02fb63cd1a97a217523e597c2c31df8b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:neighborhood": {
+    "hash": "9cd862c26a991d2bea880e177321e2fab9bfb341dd437333f122eaaad256c7cd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:new": {
+    "hash": "82a71ce4afeced0d068771a22bc3da05786990b2a595713fdb444d9be9333deb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:news": {
+    "hash": "fb21bfb3e42b01007cf3e11583ea542beae9fe27341d57debf8f1f556ebafd36",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:newspaper": {
+    "hash": "39f48ac9eed1b6c6d6b55961e0f9a23ce6e4eb2c646c3c499eac5ffe04e5ce0d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:night": {
+    "hash": "0a9ef09a3b62a9f24905b365b9d8aa2724b1b25e3dbe6bd95bbaeb4b6fd5dbba",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:nose": {
+    "hash": "3f0f311caeb9cd788966059635a4e05a2a6c0ba53f2c8970fd9be396548e70e5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:notebook": {
+    "hash": "ccb20f086d6f3223af4b11d3888bb5531f33a6ad451ece6e32d9326a3daa3f3b",
+    "verdict": "ok",
+    "reason": "falso cognato intencional: notebook = caderno; laptop = notebook (l3-s04)",
+    "cefr_estimate": "A2"
+  },
+  "w:novel": {
+    "hash": "b7fe09e698b811a44eb56f62dbec969a60a4f7c14078be50429a7e203c0d78e0",
+    "verdict": "ok",
+    "reason": "falso cognato: novel = romance",
+    "cefr_estimate": "B1"
+  },
+  "w:nurse": {
+    "hash": "b4528db9fde0f4a9705bdbf295b11a7eb6513663e6e0bb3b715850efceb92d05",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:office": {
+    "hash": "a487aa42dae0dfe6fc5bdfd380e4bbac2d862d0311674bb54bd8739f5842bdd1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:old": {
+    "hash": "356583291af104cab5f943df84c4aea1f7fcdd3392dbf6428f7ca1d512a085e6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:onion": {
+    "hash": "cd9704455fdcb3abb77c05f6e526d372ec7a67a6021e9a6c85d53f34fc94c1d5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:online": {
+    "hash": "72cfdc56d9af194d5c8d30064c297976918076cf4464ecb1745179e26c0ec08c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:opinion": {
+    "hash": "5dc5080bcf6f99a3b47ea422719e9e53fc189f5468208a204014e028c3bd2797",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:orange": {
+    "hash": "9f82aac86d7d2ee9a33cde5c9668855fa66d2716126317eb55ce4354d7ce1419",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:order": {
+    "hash": "22414871b177894cec1ac11cd994676e0f269e2c6e5c95cd070e3738d93dddc0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:pain": {
+    "hash": "90c6ec179e147116bb4d29e191dace4dc7d7e4c5db42cf14d873bbbc772e17a8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:paint": {
+    "hash": "971db002aba58ad8c062e236abcbaed0c4dc473bb54371d7680f70c97ac34fbb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:painting": {
+    "hash": "c086aa674092e32326199e4629588e676b26ed7a3e4f5c57204d35af4e4aba64",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:pants": {
+    "hash": "dca0d88a06018688f9fbc1bf750aac7ca6a262960763c40201fcc1698569d6ac",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:paperclip": {
+    "hash": "ae6486f697d041591654c04f89d1b5a1d3411b960cd877c6899f9fbd635944d4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:park": {
+    "hash": "c46ddc58db0cfe26e4d6c495e9b1b53f80298303abb05bb5084e0b938441ea3a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:party": {
+    "hash": "7f8f1ef3bf5f3d25035aebbe49adf3f1be3bf7c8575cc58701026a19b66ee7ae",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:passport": {
+    "hash": "af30e96105121f5334536fa3f6a751b1f4ea0154867b9455e32d8d8e3739efc0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:password": {
+    "hash": "4ebc2e3b2c7cc68c61d2a9992a31afc5487496bde39c6eddce9e3185ef3dc947",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:pay": {
+    "hash": "b9969e072920ae55915a3b73b4ba9f341cba00e8b18fbd1b2352c05c60e31293",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:peace": {
+    "hash": "0f93ed9fc9f2c4da61aa2dca78674cdf6697120f84d1a64c8f23cf7aba8377e4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:peach": {
+    "hash": "7ab06d459ceab247f2f4718373b58d67e87d6444629ab61792ba81eeec982f6b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pear": {
+    "hash": "a867ef9419260e4f69658bc006f7837ddc5c54689b2a8489123341da1c3215f0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pen": {
+    "hash": "ed5223547affec9b01e2b9ad22e8151f32b76a0c0929e042fe4801de87133513",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pencil": {
+    "hash": "c1cb3e811460aaea92080d6916157e000d8805e0721f03ddf93bf003e0c19023",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pepper": {
+    "hash": "32c0c0a0afa0a076d94af7dc8a40c510dd5275a34b319ede3ad96cee10ffd985",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:phone": {
+    "hash": "0993b0c9c1c4d020af472c9af2cb6febd8688887cefdfb44c3e931650bcf64bf",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:piano": {
+    "hash": "95cd3fa442ddd881513432c8458240c102fffb60f80516da1062fccf2b50100d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pig": {
+    "hash": "1f70783795304937bcc9f72fc7f07c7c6ebfd52865ab44f5d16dd5746ba12fcd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pilot": {
+    "hash": "0662cc3776253365e01cc81c0fc2d03f8631c89d6624ce1fac741b599c7f702b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:pink": {
+    "hash": "b9f598efd8005c470dd0fde76ff40b4b16ad8a767db5c7ed663c892944b6c6bb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:plan": {
+    "hash": "85c40c1a2d73a4984be9d475c079b5c75ec42d8ec7f96f9acce93a22ff294da8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:plane": {
+    "hash": "8dded99056f4664c184ecb59dfd893a69c5ec467128a2530253c5c5ddfb51468",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:planet": {
+    "hash": "d0acbdbb27ea474e10a2c387e1e62a543e307e14219dd64c9541f6fe5d7179f8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:plant": {
+    "hash": "aa1de42579d9392b5033e56ec1465be128dd3561d5994316f31a1f358940ea77",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:plastic": {
+    "hash": "2de91bada9915ac413cba5067604df8c44425b0f343624a7f159e60f899a054a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:plate": {
+    "hash": "7546380640e0f172fa58b2b509fe9756ed622c94672bfeb47bbee31d043c41d1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:player": {
+    "hash": "553137ef3fe1618963000a5d747508fbeca3b2f3e6003e7c3395009b807cd758",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:please": {
+    "hash": "4f120cafc0ce4ec93a2f50dea2ec1f73b5f01c513e09bff7136ee1d212552604",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:plug": {
+    "hash": "8b5acc00c52a23f44e5796f7f8e2e2010ae9f9b810dc063360fa7708d1b4f9ac",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:poem": {
+    "hash": "d9f38b0da03fa738803fefe89cf717d9f8731eaa22c13e37f128cadc4c13904c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:police": {
+    "hash": "610d2fd29da931d24e85c61295729b20f45a3ae52ad17a050be68ca9f57d5418",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:pollution": {
+    "hash": "9a9b385058ebfd3253c2e5689451cc2bc5ed1011fb029deb763333f13e53df1d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:popcorn": {
+    "hash": "fd621e6cab2d2e1919e5df387925094e9762ead201870de62df28ec292500e7a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:post": {
+    "hash": "b4bfd0ef76320bc455c439f95cfaff4c84ce6df936b4f3ac7844e8e9ec1bd8c7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:potato": {
+    "hash": "2c5210383dfb7bd8c2ea8b320a9e6a7e4793f4f1ab9be8e3c5b94c68dc2a1a31",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:press": {
+    "hash": "e25e3ae9cd9e7022520689a54b9446319a8750f04eb002df839d205715d5667d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:price": {
+    "hash": "ece976daa8f4a8f458c8d3178cf1bab7e099b3856d17171668bc44c1dbe88300",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:printer": {
+    "hash": "ee2270ccae078904f0dbeaed2c5bb579fc16ef4d42e195e83a1869d7c930f538",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:privacy": {
+    "hash": "49a75021194d2b63b8874d9e9e2eead1eb9d47e2a242b318408942390249b2ff",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:product": {
+    "hash": "2d57946a46568db5c12c56565b5fdc2273910d72a83148ba5889472b798f79fb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:protect": {
+    "hash": "67e7122071275c27130ea25d8b7db2257407a3b22a17dd34279f141decc21cd3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:proud": {
+    "hash": "e8fd8c2d69cee65a6e31f5e64471fd722ac8ac60099907b4ff9459ca8d5170c3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:prove": {
+    "hash": "e60fc2b2fdcb7f3ab05ba0643e09472f302484c027958db133558ab822c146db",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:pull": {
+    "hash": "d13da970826e767e9ac33f7829c47bca870de229001a382ea335e00a3b1ca617",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:purple": {
+    "hash": "084f7ba37be8a40b28a71ac31ef6583f84a25a508b108beb5043369d16e423fe",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:push": {
+    "hash": "2c13a2774916caa90bc12f3704f9c669b99bc470bf7c51bef937978d9fbfb012",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:puzzle": {
+    "hash": "e1ae935bed4f5c1bc6eb3d87ea962c26ada181a942ed2fce544eb4938cc76745",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:question": {
+    "hash": "f80a95186edc3ba81744a7cc76924b99b3626fc5cec1a625a48d23be51b42eb7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:quiet": {
+    "hash": "081da969cc8fd4413f71fd6c5931cd9eff8cf7841e584cc11abe4cd6cd72f46e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:quit": {
+    "hash": "924eec7026b345d329f3db06c0802e3499bf36fe6033ec430c5eefccab4ce21e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:rabbit": {
+    "hash": "c07d6f5028e68f061c228f6849b19344eceb11311b748c190b8598f8ada9c6c8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:radio": {
+    "hash": "26c0e2b326131a66b32139ee4f8acdbffb6be4c21493192b1ee2d37107690977",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:rain": {
+    "hash": "a15d7c57979271b3a25c6dfa33bed8ac57799e2787f1d99970671b6651ce3d74",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:rainbow": {
+    "hash": "ff36c390fa73d5133ff21ee53dccc44579917811f66ed7ab4d5ed32899e327ea",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:read": {
+    "hash": "98733ec9c58aa5d96f596a97b6b8f7f11903a25ab0b346ef26aee7a45e988e86",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:receipt": {
+    "hash": "3778bf77c19087cb5f81b4cfeeccc24a466b88413f1ff913b73fc676e8016df2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:recipe": {
+    "hash": "3bc7f487855a8ba01384669501864ed8d4a145430f93b9caf0befbfaab976ece",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:recycle": {
+    "hash": "88f11314fcf9a62cd72b9af028e8c3df4b007a5e33864c4f8c55b04812ee71a6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:red": {
+    "hash": "277b5f38162884220904f10e91c868c6c782614c22146efaf028352c90f27740",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:refund": {
+    "hash": "4508847f54ca483c0cfcea64800a0a80fd67a4d4d2e10ceaa614b38ed97a6f98",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B2"
+  },
+  "w:relax": {
+    "hash": "77472bf812bbe5aa805af6822ecbbdc2855f2bf19e411e9c0ec1494a92beaa5a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:relieved": {
+    "hash": "d8db64f21c90ca6e9d5ba2ef30939dcce3299138c7fc619dcb8166a7fd70bdd5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:reply": {
+    "hash": "e75a392a194a1dbe43805cff9e59ba17c84da452e0756f7a519ee92d86bf1769",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:report": {
+    "hash": "63da95a1a44c8949f55b9b1851ab4eeb1459693e0dabf7979f3da781ed1312d1",
+    "verdict": "ok",
+    "reason": "exemplo trocado: o anterior puxava para 'relatório'",
+    "cefr_estimate": "B1"
+  },
+  "w:result": {
+    "hash": "83504b62645df0150ab3fd56124ff3e658dedfe63185e62c2b85002605a33a08",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:rice": {
+    "hash": "801657b570cd68adcab7d441d88df273dc6a7b324cc9b45bda08b7bc18c7982b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:right": {
+    "hash": "6e0d9144e59992782cd982c679d6a6b25441fbb435fee16a44e9fe722bc9325e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:rights": {
+    "hash": "aa1764903c5ac7c0b1db19048d4cdea58bb260dc553118f346af1523312bd91c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:ring": {
+    "hash": "245ce293a3e68d5d7fec19ecf1b18c055618459201866c4d23be6a7dedf03928",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:river": {
+    "hash": "4e595838776fc42cba77287a3595db4c9ef960f57f147404cd3cc8b0bd765637",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:road": {
+    "hash": "3fe5e00f9ba0a82d13e51eb59e6c94275c64a29b2e000cd14b751807f455367e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:robot": {
+    "hash": "559a4fde3fa9f6d5e1dfc7d7420489fc1eaa24164b93ec2fb370dc7ba7b53290",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:rocket": {
+    "hash": "07ed79cacc55b17186a20f2100744e3179164d1f82169fe4699d8479238561ad",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:row": {
+    "hash": "8137e4c4d3f24b3bae8ffe77d74fe54745397df55a2f52a4f88a203ca23e7d6a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:ruler": {
+    "hash": "65d612e54c3d581868d7f063412ea01e747ad1682d23c42edcbe5ea196e94c0b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:rumor": {
+    "hash": "674bd9b24a5efa05846344514308fd9fe25a10158eaef4619cd9b14a0f349a91",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B2"
+  },
+  "w:run": {
+    "hash": "7d7d068211d7d0f8bc97c7950f677b63c4aace7090324c3c64b53dc897f0c645",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:sad": {
+    "hash": "15c0fdea9053c38f4925afbb11b778fd5969480205f03a4bf52dde6e5d045bd4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:safe": {
+    "hash": "07ba2a5fd7b97d352d5f3cd6318efea0ad2071b0b9710dda2af199e2edceb7d0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:salad": {
+    "hash": "0cae837c82f748d88421859f51ef12bdc0776b7c1496c4318fb77d02a60881e8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:salary": {
+    "hash": "6f22492f72f96a00d77b449f588857ef7334e56c51ff1bc63903c708c495378f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:sale": {
+    "hash": "32b22d36a34680b98241f3a70b88e2da7db152b7a86fe7e7a4fcc606a7831990",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:salt": {
+    "hash": "80bd506b671ebe9aabfac031dfffb04ea70a0eda4f7a137b2eaea8dd9da6bc5e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sandwich": {
+    "hash": "7b060e3de271cc9150da5407053cc89df780ad0358652b8d3aec74e244fd1bbb",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sauna": {
+    "hash": "1deff1c8fba18e5cae1af23ba40018125465d01eec3c4038aeed8c71672d29a3",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:save": {
+    "hash": "d47579e8d11b50114f3abe81760ef3f9be8dd955827036fe97ab5770f7a4b544",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:say": {
+    "hash": "258bc0af4cab927cc75b5fddca29f1c107da659ebae7147db55642fe18c9f1c5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:scared": {
+    "hash": "03610cd6905354274d122e7dd78c943eb18e2e2f258998a1c7944812eaf8c048",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:scarf": {
+    "hash": "57afc7c73a8521fb50533e2ee20a392fc8102dc38bc906aaf832d7ca5d366b7e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:school": {
+    "hash": "750285579022fde59309b5dcaaffe802d649027c50e9494ee3d8a90cc377ab5b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:science": {
+    "hash": "681d440cf49f9d522186736b92e997166213fcd5a3d65dc235286861241c4882",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:scissors": {
+    "hash": "b7bfc9b7fc57ad1f88d9b62efc04ffb960786b080756e2ec69d5792f26a0ddfe",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:score": {
+    "hash": "933b366231c5319370f8c3d2d0eec1201a306968c7d5c2b17213f99c5c72b17a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:screen": {
+    "hash": "4c030e4284e17767795d1e1d1e840c57f2b38baf76497c950b095a23cda63706",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sea": {
+    "hash": "a9e48e219fe2fd0f2e3943458bb769d466335a9d8040ee711ca03ef0308c2481",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:search": {
+    "hash": "55cde76f6474f2658c96cd94610acdd8c7912cda5e83d4720af06598cc29074c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:season": {
+    "hash": "f0de84b8b21a436a71e7ef5b5f16dfc47de93544143db74d334a8d5fb8e2449c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:seat": {
+    "hash": "5376438fbe0056e8162d1f75d8e4d36f97586e80770fae89909bd8aa757fad96",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:series": {
+    "hash": "1bd531e0f3397e89ed30ca76adfb7b084d5482c9eb8d290d62866f5b03c2dc29",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:share": {
+    "hash": "dfe336e2e9b5993bae9917e886ffba79988e2385ef74ec858215444aca7b297a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:shark": {
+    "hash": "3c0c508040942c770db41319d4a9ccc92951e4007098f5584bd4778d3b4b3d79",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:shave": {
+    "hash": "b8cf69888a9a39bca69c5c47c109193df06f3718bcfa7b33d936cdb9698e0235",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:shirt": {
+    "hash": "be60e2f8b39dfcfbbb1ac39c33756ae68c4dd4b25607a2ce8a745399fba7df0d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:shocked": {
+    "hash": "9ff86208a0f1ca15bcc571dd5d766918efe34bc8ea32e0b29ef30b480ddc7a50",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:shoe": {
+    "hash": "e6d0625bc59e2eb032da808f51d8220e2d26072565cd3b76c1253acde4d9aac7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:shower": {
+    "hash": "8ffa0d9cd4fe76ab08529ac0e233450b10be73a4d297275ce90d69c70bdd54e0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:shy": {
+    "hash": "f5216b07a1f6b562b98bcfa958e6f81ece84aa4e8422ae9e4b3b662961a1d651",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sick": {
+    "hash": "943929f62b10cf86fb88ee1514002d013ef119048e5b5f8904f11242fbbe7e58",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sing": {
+    "hash": "8dbb822933899fd650ef1ea66f07f18e4e0e8faedd44e9104ba53a42a3de611a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:singer": {
+    "hash": "5fa760ed2696932ff8ba677096001081702808994db9532eaa339f9ab1144773",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:siren": {
+    "hash": "5d3f18b6e30ee5cb74309c999c3a51ce0c0eb3bf87a2b7fda479d7d6c4888f83",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:sister": {
+    "hash": "e0efd55983651004a82f392c5826327c26b803d8fd009b73c8cd324d49e6107e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:sit": {
+    "hash": "6d46020779427086960da8f85580e4b51adfcab320442a63e498134ca95e4e44",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:ski": {
+    "hash": "f822d95ba46e0338c2d9908678539df9346578e084cdcb0daae538fb3af09aea",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:skill": {
+    "hash": "c218b9741207530e523e0da82683cc7f418b6c0558b1465fa18f6513fbb9653d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:skin": {
+    "hash": "5302557320d2435bd5d396fe391dfe635bc044a4bba4170f38b15a2686c60bfd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:skirt": {
+    "hash": "06c162a2bf9f08ba81bf2a80f309a7e85df0c09b03ecf80823e9705b61885848",
+    "verdict": "ok",
+    "reason": "pista trocada na revisão: a anterior servia também para pants",
+    "cefr_estimate": "A1"
+  },
+  "w:sleep": {
+    "hash": "9450a90ec03f629dfcad1faa0cd68c7be5d9cdc4621f95e5bb1ea38a73ec2ce9",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:slow": {
+    "hash": "80bf052da985a67927b53a9a55413d49414938a8ccbc3e4fdf8cd4201d2f4d22",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:small": {
+    "hash": "45fd6a01da9613d11ea64af2f65ddd0166fdc7ea4c9da9c2fdd9662197302d60",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:smart": {
+    "hash": "7f840256ed52be5c72486d43dc79b1b97918165a030f38922e584ea59e861bce",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:smile": {
+    "hash": "323f8305cecdd5e214655bbf20b6a1eec8f5e4a0d268d8378010fe0505f9da2a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:snake": {
+    "hash": "833074a4850a1c8be1bb5f539e6bd3688f152f7162f9ad7e35de389a39416271",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:snow": {
+    "hash": "9f39de985ef1b9ea688bce4c0bccec9fdd4f6048fd957a67a46971974a333b3e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:snowman": {
+    "hash": "a9522640255ca0b0d4695646b92502007647cf22500045d9d9faaadde0ed6f68",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:soap": {
+    "hash": "0eacbaa9cfee89e0ebdeadd79fe262b9f1f275606d86c0b664967a49b0949c5c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:soccer": {
+    "hash": "157591a86c9b6bbe1d283ad346180fdce37b219fcbbe0650e0809a4dbb79fc53",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:society": {
+    "hash": "06012f54b60fe2b30a791b86f828b66ccad349ebede2333af819123cfb58764e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:sock": {
+    "hash": "b4797e292dcb59bae5ce633a5bea5c25f1ef77a38aa64586c3bff35e2a1bcd87",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:sofa": {
+    "hash": "4477cec05a43f1162474fb2034b5ab9feca9190448f9930445112dc5ea546139",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:son": {
+    "hash": "057327ea9bffbd6a8a4f843f13267d2bfe45bdc7ddb5c41e2c742cb4253c9149",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:soon": {
+    "hash": "07906dae0a8b633110aadbed68917ce11084e6df670da7b7b3430aadae18b967",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:soup": {
+    "hash": "f833fcd34a664eefc29ddf3bd45b1b7aae16aca7a8e2b2cdac126fc7477a46e1",
+    "verdict": "ok",
+    "reason": "emoji 🍲 (panela de comida) aceito como sopa",
+    "cefr_estimate": "A2"
+  },
+  "w:spend": {
+    "hash": "0ac20e4c1237e01db2ae4896c91881ee17890e63edc22a89ae3132c737047a42",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sponge": {
+    "hash": "0430e29fa758745b7e4b2a2fab6860c370270ef2ceb7e9b1f202bd64c5870ac6",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:spoon": {
+    "hash": "0906f3f3b0f9b67781cf3f1f79f963cc87f1765596d105c782f539a50980470c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:spring": {
+    "hash": "6b3c02aacd1c44a2c4b215342b5d5442f990553304eb11a3b191dc77bb90cae8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:star": {
+    "hash": "c2ff6f7da11897ba1f49e6f9079fa87f4d0e59b3af69cfa1a423b537384970db",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:steak": {
+    "hash": "2d6ac28e0569b9e453302410957391a65370452fb7f657d56bfa545cc8e6b79c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:stop": {
+    "hash": "6edee8b5e0a2be5b36589b012376b773fc3255216e14c73945927673ef9e0c75",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:store": {
+    "hash": "d05df388c986a889d0542346663430d250825e7d4167a923234830ba7ac165da",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:storm": {
+    "hash": "e11f62be47f68d070c4f788dcb6da70b097b0ae6cdd824dbf29f2383553b36d4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:street": {
+    "hash": "019a748c95edb624894de5d2e659f56b30439ac29a6d0238206f7bafece29b4b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:stress": {
+    "hash": "4aae84dff52d969ab2572d8daa79a191c6ebde2a3c8b281099ebf3d01f51c46d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:stretch": {
+    "hash": "7abdf70c86c23c8c7505d6faee639c1a2c994540f6dd6262bea8608fc937e9b0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:student": {
+    "hash": "64e65d0d1e6cdac4c917c14f0490dcfe4127220ff3c0b2c27e463c45b51c658f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:study": {
+    "hash": "01c9bba0695618cb0408b844f976f3d5f61337910835af3a042f8925d7d9c247",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:style": {
+    "hash": "3dbbeb20e706047c9d1c6cec33b26601722b3b917b53641f567c24f4eda6722a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:subway": {
+    "hash": "8c1645315d577db3774a6a3c2e1e370e2a3b2ab4526f54823375f5022f0cb41f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:suitcase": {
+    "hash": "7479b839c8cb749fad551e33638c06405f84793f2ea14b50d9bfac2c83532576",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:summer": {
+    "hash": "75b7faf1acece21b637f417ce54bbfe5911502ba25fa7231787ecbca2b4b45f5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sun": {
+    "hash": "73fda3884ea6c58e68c95e468d8b13fa3a20de57cd9e9367e1ce6c0ea647ab71",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:sunrise": {
+    "hash": "683159ea25fd208db97213d2b6140096f9cf3138c65c13c2ec9b64a5d20687a2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:surf": {
+    "hash": "586a19bb7869be814dfe459929076ca8a24eee882c607351d7410696e07e9880",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:surprised": {
+    "hash": "10146750dd80c005bb44c43a05f094679dff8d3ace83c29f8668621dc25f5786",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sweat": {
+    "hash": "255bfdca85c049874d4b0b7dfbc14b8afa8cad03f038919368aa051616654c15",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:sweep": {
+    "hash": "31331ead2381b02aa68ceee7932fee6646fa896dce0cee5ae5169f1084eb0978",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:swim": {
+    "hash": "4b20275155707bd38477bf84fa3d0b0d353b9d76db3a304207ec4f51264e41ba",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:table": {
+    "hash": "93057a7d9b294862a7c86c92c674634fd7393de7f33087d53d851a2e4e311b96",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:talk": {
+    "hash": "49c3429e83f72488e65c50d0d23f5d92a1a18d9468fe29dd3aa51fb5a2127318",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:target": {
+    "hash": "34c51475ffcdec88ed83d4e122e98bf6f19f91a1181c0eedeb45e13e2d6c2e2d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:taxi": {
+    "hash": "551557cdd3cf53af2a21d755266b5b72d2bb5e27a8cf9d1a36c9c76487d02c00",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:tea": {
+    "hash": "fcf7423c7de838aa19406e6ba400e537beae4c2cf736835b3b1bd6b2c086dac5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:teacher": {
+    "hash": "961c5e448e4affe6822a6f8e8c7d4a5d45cf30ab281a3418b7a4aba6edbbacc5",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:team": {
+    "hash": "e628aaf627072604994b1d1ac16e4bc3e6294465d495e39ba920de3be73cd16f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:teapot": {
+    "hash": "96f4cf388b6a4105b75d531377e0ea7da1ecd7ad4669acad820d6c4d6480d585",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:telephone": {
+    "hash": "b4d10103c7e378b58d42104be746e604acc6b624e094a2a8a712186c69c7373d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:television": {
+    "hash": "08a39b9c6a99c3ff97df5866ab1c24f8dc67bd6eec5143e2348655453438b52c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:tennis": {
+    "hash": "13329a64241a6f4ff529f807e0f9a59119921744007799e8f259e7f40f5ac522",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:tent": {
+    "hash": "3dc7837f3b084329c7ac2da57d4a8e8003eeca7d16df7e7b829fbf609923b5b7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:thanks": {
+    "hash": "fcb8f4af9e8c91410b1572384e242a835cff378054cad00e7b2d1308aa2a13b0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:theater": {
+    "hash": "045fa100bfd86de349b22d0dea3e0f238626ded2fa5a608997c776e9c32b7388",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:theory": {
+    "hash": "2cb448dd2c20fd9edfea354f93d17b46f146dd6c96c49c9e1946e6538c5beee4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:thief": {
+    "hash": "10bf34c56492fb4835c4146b5351cd28a4fc08e892b0079f9c576ab1a57387f1",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:think": {
+    "hash": "ae465795a0e37ad20465f7b08b4efc98a489b5e465742075e672c21a8291ce9f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:throw": {
+    "hash": "ea71e304fe96e625fcf5a5495a574d005b14c51d1b64d8c06fada795f9c9cd4e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:ticket": {
+    "hash": "6692f44de60a96a0fa1cba4867e08a689c97b0adcee2748c73ff0e5ce3005654",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:tiger": {
+    "hash": "c934f423b194a69fd449f31c2577e7148d8e17bc51bee58ecace1a969f2fa6d7",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:tip": {
+    "hash": "5b617d11101543600a907bc1a94a0027521e3bccbb713733f82cc435d6c0216d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:tired": {
+    "hash": "3be2aecfec9ff9bc542db1d0ef810efdd945d21fed0095582996a73c667677cc",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:toast": {
+    "hash": "3b1b438d9229e4ab98dfb2801037675b00b1e2d7bacb1ec1b383f334609dfa6d",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:toilet": {
+    "hash": "bc59a4c73c35ff904b083d395d2d50c4e35c8841f4355d7ae771f7bf86543064",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:tomato": {
+    "hash": "d3b13bba5468b5c97bd07b78eda4cd2b993949099cd2f9e6f9d16add1fa00ace",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:tooth": {
+    "hash": "72cd7deedf0c4ea4798946be720e9e43f5e645788737538a17eed01900de5ac0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:toothbrush": {
+    "hash": "7f22efc451164b8a56e2adc3bc6230bc1837107ea93ee5f37239085eef900b73",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:tourist": {
+    "hash": "3686566461957105cfe937215a3844af512800bd5d3e6be75169d1ac6d319a96",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:toy": {
+    "hash": "b6badadf0515b7c9d894c91453dd88a321d25b00bee21892a462f2f0ff1918ed",
+    "verdict": "ok",
+    "reason": "entrou no lugar de song: song→canção e music→música na mesma etapa eram ambíguos em PT-BR (música também traduz song)",
+    "cefr_estimate": "A1"
+  },
+  "w:tradition": {
+    "hash": "6138e2b0b3791ea83107d36e14aba2af17fb1b527cae7a12113c49c6547aaac2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:traffic-light": {
+    "hash": "c7d99f0faaa0b8422c3bdf6dc2a092dd153d3a095e22bd207fa4a4b62805f2ad",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:train": {
+    "hash": "9b161bb431c6fe53dcb91b117491babde6256f1464d53b7a405cff4c5a26d85a",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:trash": {
+    "hash": "3a91add6052bb1d4c79d1831649787dcc4c97d1e83e59c4a6bed18c3f6a5c3ea",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:travel": {
+    "hash": "22c43fd08614f40d208bd1b0ac1efdbdcffaab9a2bf9dda286aee66bcb9b24a2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:tree": {
+    "hash": "17e7137cd0e6d11ba2cc3e09f3369e87d0006e2ec9fbcba3a1201dfff9f2b494",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:trip": {
+    "hash": "b9e6b8952c1cdb117f0fad18abb1fec547331f4e2de50575c28644beb9ce73fa",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:trophy": {
+    "hash": "068dd7ee54d379aa20ac9f8166545d3e69a93af8baaadec053c94e79bf4aba4e",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:truck": {
+    "hash": "c5ed43bfb1b5b7af1beda81ad5b5303d2389a315f2b304a112cdb650310ac716",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:trust": {
+    "hash": "5935956dd37b02bc447846a71c7259c01329eeba66b6509bdd343a5504bf068c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:turn": {
+    "hash": "ae976be01dd3397503a05e6fa82829c098fefcf4e242365e7c873364a2061433",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:type": {
+    "hash": "5f0fce03c12b9582fb754791dd68cfd003ad3e7ef97cc26600b7182c347669a8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:umbrella": {
+    "hash": "6322c641ae1b795e515d307bec536f0d9195cb3570ae29b0945fdd3744bc8146",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:up": {
+    "hash": "4585e9b3541df2718b74b14937990d543fdfb37ec2d3e436da0155f398756e61",
+    "verdict": "ok",
+    "reason": "distrator PT 'embora' trocado por 'para longe'",
+    "cefr_estimate": "A1"
+  },
+  "w:upset": {
+    "hash": "461f7e694d9dd1546dec0ecc6e4223125adc66e73c34766e00a7cc3ed4e4307c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:user": {
+    "hash": "9787234325ae1a88dd6609ecd2f035540d8182772d3fd308977a96c043bc8885",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:vacation": {
+    "hash": "dd66fb18fa3d3b57d47286d3dcf770289c8d1554e65f5a4bfeb76764b6732dc8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:vase": {
+    "hash": "3fc1def35a1925b432a8e54eaaaf9b4e8457669fa4e7a378cb3f835c6c205541",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:video-game": {
+    "hash": "df2ebd1382096cef61a89f1d1e10acf3eb764cdec4e1fe131c92c43ce3ebe6e2",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:voice": {
+    "hash": "436e4069b9c040624f795685020f3869c45332efaaefab495e8814668afd3f34",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:volcano": {
+    "hash": "dd593814f2c7ff274ae3c0f97bb75fe03c970d65009abbebaafaeb03d32a6537",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:volunteer": {
+    "hash": "1f43bf5ac3b45a0060012fcf8091b82e4a419d2b7d3b5f1a06e80b42197e982c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:waiter": {
+    "hash": "94389aab8ff163dafdf1e3ceeaec0261d08e093edaa6105fbd7146c1342edc87",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:wake-up": {
+    "hash": "2615746474d04f5e3200c12444380465616364bf884c91ac6d7126eadb725282",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:walk": {
+    "hash": "58136d9cf8d4c7de50851948878cefb3189e22d86960707b4a5008a35da05201",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:wallet": {
+    "hash": "5c15adee12387d70d35748d2a03f7d987c24f162011090797008d3cc8265fac4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:wash": {
+    "hash": "517eb66f5cfee15eba25d30960375d08621250d0f22e07bd5d6c860d57f17049",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:waste": {
+    "hash": "14e512fa3c925424e5b1b531a40e3bb618614e18308e8897f60009ebe1deefc0",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:water": {
+    "hash": "03d6e8817e38057a5dd7bff3c4383d166754e9c6e4fad0a72c7115ae210b35c4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:website": {
+    "hash": "0709ccdfd9317c732bacd4cd8dea91e24b1d97df9f7adc77d3f044e413e1779b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:wedding": {
+    "hash": "cb61982bb5b6d1ed4327adbc75cb6520f70a2d5c13fc4dd2edfaa6b5415d061b",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:week": {
+    "hash": "318d727e03f3765d2e6b972ea55de769067a310b167e2dd78c1bfd3ec7b56cfd",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:whale": {
+    "hash": "766b928f794de00afec74e661a26edfb311634c4e0c403c30ad976db2b371f02",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:white": {
+    "hash": "24cc2473f97f6a9cf8fb0537db97b33cd988b412622e7730bf17e740a2bc5c21",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:win": {
+    "hash": "b0bb0ff6f9c2b330c101b1756eee34b64bb092809927a3bd7ec41f5f93e4a277",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:wind": {
+    "hash": "a439b97ced0acc8ae3a919828fdf5808fa80f51faf5ed67f2e42b24708909626",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:window": {
+    "hash": "869761d77c83bc966e7dba231546883446cfe18aa135848efaac5dcc817f1a3c",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:winter": {
+    "hash": "e989e1d9369bc7aac4b91f51715440e34520a487f43e4715ddce619545bdd542",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:wish": {
+    "hash": "a0e7edad28b8450fac7912cec78c840f1573a9e1fb6eee786a736604853eda42",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:withdraw": {
+    "hash": "a67bd6e8e1249fbadf4701a957176d8be97f112e0905d500ff56d4c94eb9cb35",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "B1"
+  },
+  "w:wolf": {
+    "hash": "694eb6d50f298a326c4cd3d28e5c8981e2644206bd55111ee62561d688c55a4f",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:woman": {
+    "hash": "da6d3b658aaaae6bc5816d4cf7ea519bdc49da48fafac09783ece298d2a0d0c4",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:word": {
+    "hash": "31b6e5b747ebe9b4da10bb418a0c0372f346a7df6c48aa32d2870177aa4ed7a8",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:work": {
+    "hash": "dd897aed20300f4f5ac4d170fefaba3afa341b24eb02ebb2417c6614b4d10482",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:world": {
+    "hash": "9d700bdf8f5ea9d953edc9d3a8dc986e228ed9be53cdacfd48dce84a20ffffab",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:worried": {
+    "hash": "0df0d53ed2963674b9305ea986ce9e42c422e86386947b960bb8947973892973",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  },
+  "w:write": {
+    "hash": "cb0a8fe3858ae9f8cc4abfb0ddd4c19533d31f3cad814ce4baa2c4961b34ba60",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:year": {
+    "hash": "6d422d6decedd701d6c49ae3cde7f7e4adbb65160512d48ed71bdf76cd92ea23",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:yellow": {
+    "hash": "67bfd09372a1569d9c667c322d0884efa616cc168c1cc9aff13ecbc349657ecf",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A1"
+  },
+  "w:yoga": {
+    "hash": "ab3090d69c3dd06c8d32ca225f2080a8dd3e206714565161a75e440531c5c349",
+    "verdict": "ok",
+    "reason": "",
+    "cefr_estimate": "A2"
+  }
+}

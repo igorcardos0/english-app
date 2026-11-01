@@ -1,0 +1,66 @@
+# supabase CLI (devDependency do projeto, node_modules/.bin/supabase) — somente --help, sem rede — 2026-10-29
+$ supabase --version
+2.122.0
+
+$ supabase db advisors --help
+DESCRIPTION
+  Checks database for security and performance issues.
+
+USAGE
+  supabase db advisors [flags]
+
+FLAGS
+  --db-url string         Checks the database specified by the connection string (must be percent-encoded).
+  --linked                Checks the linked project for issues.
+  --local                 Checks the local database for issues.
+  --project-ref string    Project ref of the Supabase project.
+  --type choice           Type of advisors to check: all, security, performance. (choices: all, security, performance)
+  --level choice          Minimum issue level to display: info, warn, error. (choices: info, warn, error)
+  --fail-on choice        Issue level to exit with non-zero status: none, info, warn, error. (choices: none, info, warn, error)
+
+
+$ supabase test db --help
+DESCRIPTION
+  Tests local database with pgTAP.
+
+USAGE
+  supabase test db [flags] [<path...>]
+
+ARGUMENTS
+  path... string    Paths to test files or directories. (optional)
+
+FLAGS
+  --db-url string         Tests the database specified by the connection string (must be percent-encoded).
+  --linked                Runs pgTAP tests on the linked project.
+  --local                 Runs pgTAP tests on the local database.
+  --project-ref string    Project ref of the Supabase project.
+
+
+$ supabase start --help
+DESCRIPTION
+  Start containers for Supabase local development.
+
+USAGE
+  supabase start [flags]
+
+FLAGS
+  --exclude, -x string     Names of containers to not start. [gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor]
+  --ignore-health-check    Ignore unhealthy services and exit 0
+
+
+$ supabase db lint --help
+DESCRIPTION
+  Checks local database for typing error.
+
+USAGE
+  supabase db lint [flags]
+
+FLAGS
+  --db-url string         Lints the database specified by the connection string (must be percent-encoded).
+  --linked                Lints the linked project for schema errors.
+  --local                 Lints the local database for schema errors.
+  --project-ref string    Project ref of the Supabase project.
+  --schema, -s string     Comma separated list of schema to include.
+  --level choice          Error level to emit. (choices: warning, error)
+  --fail-on choice        Error level to exit with non-zero status. (choices: none, warning, error)
+

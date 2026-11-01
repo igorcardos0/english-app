@@ -1,0 +1,134 @@
+# PoC de cabeçalhos/CSP — variante A (build de produção, Supabase https fictício) — 2026-10-29
+App descartável FORA do repositório (scratchpad/csp-poc): next 16.4.3, react 19.3.1, @supabase/ssr 0.12.7, @supabase/supabase-js 2.118.0, lottie-web 5.13.0
+Env fictícia: NEXT_PUBLIC_SUPABASE_URL=https://examplenotarealref00.supabase.co, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_example-not-a-secret, NEXT_PUBLIC_SITE_URL=https://bitenglish.example, SUPABASE_SECRET_KEY=sb_secret_example-not-a-secret-0000000000
+Comandos: pnpm build && pnpm start (porta 3107, só localhost); POC_SKIP_AUTH_REDIRECT=true para ver /inicio sem sessão
+
+## Saída do build (rotas)
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/csp-report
+├ ƒ /api/me
+├ ƒ /inicio
+├ ○ /manifest.webmanifest
+├ ○ /offline
+└ ○ /termos
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+## curl -sI http://localhost:3107/
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://examplenotarealref00.supabase.co wss://examplenotarealref00.supabase.co; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+Cache-Control: s-maxage=31536000
+Content-Type: text/html; charset=utf-8
+
+
+## curl -sI http://localhost:3107/termos
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://examplenotarealref00.supabase.co wss://examplenotarealref00.supabase.co; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+Cache-Control: s-maxage=31536000
+Content-Type: text/html; charset=utf-8
+
+
+## curl -sI http://localhost:3107/inicio
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-SlFzSLfLvOjr+7fMjNeTIw==' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://examplenotarealref00.supabase.co wss://examplenotarealref00.supabase.co; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+Link: </_next/static/media/29e2a75af8e45044-s.p.2kjei9psvcorz.woff2>; rel=preload; as="font"; crossorigin=""; nonce="SlFzSLfLvOjr+7fMjNeTIw=="; type="font/woff2"
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+
+
+## curl -sI http://localhost:3107/sw.js
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+Content-Type: application/javascript; charset=utf-8
+Cache-Control: no-cache, no-store, must-revalidate
+Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'
+Vary: Accept-Encoding
+
+
+## curl -sI http://localhost:3107/manifest.webmanifest
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-nextjs-cache: HIT
+cache-control: public, max-age=0, must-revalidate
+content-type: application/manifest+json
+
+
+## curl -sI http://localhost:3107/api/me
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-oJuIl2JPqbaahkDIh0FByg==' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://examplenotarealref00.supabase.co wss://examplenotarealref00.supabase.co; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: private, no-store
+content-type: application/json
+
+
+## Nonce no HTML de /inicio (rota dinâmica)
+nonce no cabeçalho: YLppLiG4lO5yQ9gLi+cEBQ==
+<script> no HTML: 11; com nonce="YLppLiG4lO5yQ9gLi+cEBQ==": 11; sem nonce: 0
+exemplos:
+<script src="/_next/static/chunks/1cgjqp4klb68r.js" async="" nonce="YLppLiG4lO5yQ9gLi+cEBQ==">
+<script src="/_next/static/chunks/3yw5ydly76rtq.js" async="" nonce="YLppLiG4lO5yQ9gLi+cEBQ==">
+<script src="/_next/static/chunks/1y1i_7q5ypmi6.js" async="" nonce="YLppLiG4lO5yQ9gLi+cEBQ==">
+nonce de uma 2ª requisição: 49EoMkC/PjUenCTIaYwS0A== (diferente: sim)
+
+## Landing estática (/)
+<script>: 11; inline sem src: 3; com nonce: 0  => SSG exige 'unsafe-inline' (ou hashes) em script-src
+X-Powered-By presente? 0

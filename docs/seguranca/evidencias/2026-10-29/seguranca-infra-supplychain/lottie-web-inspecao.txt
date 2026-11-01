@@ -1,0 +1,81 @@
+# Inspeção do lottie-web@5.13.0 — 2026-10-29
+Método: npm pack lottie-web@5.13.0 num diretório temporário FORA do repositório (scratchpad), tar xzf, grep nas builds.
+Integridade do tarball (registry): sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==
+sha256 local do .tgz: 00f306a9b5669abf9622c418b549681d1b858e0b7fa7ea6adc0772ca57c3fd4f
+package.json: main=./build/player/lottie.js; sem campo exports (deep import permitido); scripts de instalação: nenhum
+
+## Contagens por build (grep)
+build                                             eval(  newFn styleAt innerHTML Worker createTag(style)   link
+build/player/lottie.js                                1      0      0      0      1      1      2
+build/player/lottie.min.js                            1      0      0      0      1      1      2
+build/player/lottie_svg.js                            1      0      0      0      1      1      2
+build/player/lottie_light.js                          0      0      0      0      1      1      2
+build/player/lottie_light.min.js                      0      0      0      0      1      0      0
+build/player/esm/lottie_light.min.js                  0      0      0      0      1      1      2
+build/player/cjs/lottie_light.min.js                  0      0      0      0      1      1      2
+build/player/lottie_light_canvas.js                   0      0      0      0      1      1      2
+build/player/esm/lottie_svg.min.js                    1      0      0      0      1      1      2
+build/player/esm/lottie.min.js                        1      0      0      0      1      1      2
+
+## Trecho do eval na build completa (lottie.js) — motor de expressões do After Effects
+14422:      var expression_function = eval('[function _expression_function(){' + val + ';scoped_bm_rt=$bm_rt}]')[0]; // eslint-disable-line no-eval
+
+## Web Worker (lottie_light.js) — só com lottie.useWebWorker(true); padrão false => roda no thread principal sem blob:
+  var _useWebWorker = false;
+  var initialDefaultFrame = -999999;
+  var setWebWorker = function setWebWorker(flag) {
+    _useWebWorker = !!flag;
+  };
+  var getWebWorker = function getWebWorker() {
+    return _useWebWorker;
+  };
+    function createWorker(fn) {
+      if (window.Worker && window.Blob && getWebWorker()) {
+        var blob = new Blob(['var _workerSelf = self; self.onmessage = ', fn.toString()], {
+          type: 'text/javascript'
+        });
+        // var blob = new Blob(['self.onmessage = ', fn.toString()], { type: 'text/javascript' });
+        var url = URL.createObjectURL(blob);
+        return new Worker(url);
+      }
+      workerFn = fn;
+      return workerProxy;
+    }
+
+## <style>/<link> injetados só quando o JSON da animação declara fontes externas (fonts.list[].fPath)
+          _pendingFonts -= 1;
+        } else if (fontArr[i].fOrigin === 'p' || fontArr[i].origin === 3) {
+          loadedSelector = document.querySelectorAll('style[f-forigin="p"][f-family="' + fontArr[i].fFamily + '"], style[f-origin="3"][f-family="' + fontArr[i].fFamily + '"]');
+          if (loadedSelector.length > 0) {
+            shouldLoadFont = false;
+          }
+          if (shouldLoadFont) {
+            var s = createTag('style');
+            s.setAttribute('f-forigin', fontArr[i].fOrigin);
+            s.setAttribute('f-origin', fontArr[i].origin);
+            s.setAttribute('f-family', fontArr[i].fFamily);
+            s.type = 'text/css';
+            s.innerText = '@font-face {font-family: ' + fontArr[i].fFamily + "; font-style: normal; src: url('" + fontArr[i].fPath + "');}";
+            defs.appendChild(s);
+          }
+        } else if (fontArr[i].fOrigin === 'g' || fontArr[i].origin === 1) {
+
+## Estilos: lottie aplica estilo via CSSOM (element.style.prop = ...), que NÃO é bloqueado por style-src; nenhum setAttribute('style').
+Ocorrências de .style.<prop> = em lottie_light.js: 44
+
+## Animações da marca (fonte: C:/Users/igord/Desktop/icons-app-english/sprites-animacao/lottie, que o lead-design importa para public/brand/**)
+Checagem: expressões (propriedade .x string), camadas de texto (ty=5), imagens (assets[].p) e fontes (fonts.list[].fPath)
+01_correct_answer.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+02_glitch_error.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+03_xp_coin_fly.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+04_level_up.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+05_bit_confetti.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+06_heart_break.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+07_card_flip.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+08_streak_fire_loop.json {"bodymovin":"5.7.4","expressions":0,"textLayers":0,"imageAssets":0,"externalImages":0,"fonts":0}
+
+## Conclusão
+- Usar lottie-web/build/player/lottie_light (ESM: build/player/esm/lottie_light.min.js; tipos lottie_light.d.ts): zero eval/new Function, renderer SVG, sem motor de expressões.
+- Nunca chamar lottie.useWebWorker(true) (exigiria worker-src blob:).
+- As 8 animações atuais não têm expressões, texto, imagens nem fontes => compatíveis com lottie_light e com CSP sem 'unsafe-eval' e sem style-src extra.
+- A build completa (lottie / lottie_svg) contém eval() e exigiria 'unsafe-eval': PROIBIDA.

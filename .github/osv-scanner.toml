@@ -1,0 +1,15 @@
+# Exceções do OSV-Scanner (SR-IN-34, docs/seguranca/threat-model.md §9.8). Usado pelo job `dependencies` de
+# .github/workflows/security.yml via `--config`. Cada entrada precisa de motivo, classificação
+# (NAO_ALCANCAVEL ou SEM_CORRECAO) e `ignoreUntil` de no máximo 30 dias; exceção vencida volta a falhar o CI.
+# Dono do conteúdo: lead-seguranca (esta primeira entrada foi aberta pelo lead-infra na tarefa O0-IN-02 para o CI
+# não nascer vermelho; o lead-seguranca ratifica ou rejeita na Onda 4).
+
+# minimatch (3.1.5 e 10.2.6), publicada em 2026-10-30; o OSV marca todas as versões < 11.0.1 como afetadas.
+# Só entram por ferramentas de desenvolvimento do ESLint (eslint → @eslint/config-array, eslint-plugin-import,
+# eslint-config-next); `pnpm audit --prod --audit-level high` não as lista e elas não vão para o bundle nem para as funções
+# da Vercel. O risco exige que alguém controle o padrão glob passado ao minimatch; aqui os padrões vêm do repositório.
+# O OSV lista a correção apenas na 11.0.1 (major nova); as linhas 3.x e 10.x usadas pelo ESLint não têm backport listado.
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2026-11-30T00:00:00Z
+reason = "NAO_ALCANCAVEL: minimatch só em devDependencies transitivas (ESLint); padrões glob são do repositório, não de entrada externa; correção só na 11.0.1 (major nova, sem backport listado); reavaliar quando o eslint-config-next atualizar. Validade até 2026-11-30."

@@ -1,0 +1,147 @@
+# --help das ferramentas (imagens oficiais) — 2026-10-29
+
+## gitleaks git --help
+scan git repositories for secrets
+
+Usage:
+  gitleaks git [flags] [repo]
+
+Flags:
+  -h, --help              help for git
+      --log-opts string   git log options
+      --platform string   the target platform used to generate links (github, gitlab)
+      --pre-commit        scan using git diff
+      --staged            scan staged commits (good for pre-commit)
+
+Global Flags:
+  -b, --baseline-path string          path to baseline with issues that can be ignored
+  -c, --config string                 config file path
+                                      order of precedence:
+                                      1. --config/-c
+                                      2. env var GITLEAKS_CONFIG
+                                      3. env var GITLEAKS_CONFIG_TOML with the file content
+                                      4. (target path)/.gitleaks.toml
+                                      If none of the four options are used, then gitleaks will use the default config
+      --diagnostics string            enable diagnostics (http OR comma-separated list: cpu,mem,trace). cpu=CPU prof, mem=memory prof, trace=exec tracing, http=serve via net/http/pprof
+      --diagnostics-dir string        directory to store diagnostics output files when not using http mode (defaults to current directory)
+      --enable-rule strings           only enable specific rules by id
+      --exit-code int                 exit code when leaks have been encountered (default 1)
+  -i, --gitleaks-ignore-path string   path to .gitleaksignore file or folder containing one (default ".")
+      --ignore-gitleaks-allow         ignore gitleaks:allow comments
+  -l, --log-level string              log level (trace, debug, info, warn, error, fatal) (default "info")
+      --max-archive-depth int         allow scanning into nested archives up to this depth (default "0", no archive traversal is done)
+      --max-decode-depth int          allow recursive decoding up to this depth (default 5)
+      --max-target-megabytes int      files larger than this will be skipped
+      --no-banner                     suppress banner
+      --no-color                      turn off color for verbose output
+      --redact uint[=100]             redact secrets from logs and stdout. To redact only parts of the secret just apply a percent value from 0..100. For example --redact=20 (default 100%)
+  -f, --report-format string          output format (json, csv, junit, sarif, template)
+  -r, --report-path string            report file (use "-" for stdout)
+      --report-template string        template file used to generate the report (implies --report-format=template)
+      --timeout int                   set a timeout for gitleaks commands in seconds (default "0", no timeout is set)
+  -v, --verbose                       show verbose output from scan
+
+## gitleaks dir --help (só flags específicas)
+scan directories or files for secrets
+
+Usage:
+  gitleaks dir [flags] [path]
+
+Aliases:
+  dir, file, directory
+
+Flags:
+      --follow-symlinks   scan files that are symlinks to other files
+  -h, --help              help for dir
+
+
+## osv-scanner scan source --help
+NAME:
+   osv-scanner scan source - scans a source project's dependencies for known vulnerabilities using the OSV database.
+
+USAGE:
+   osv-scanner scan source [options] [directory1 directory2...]
+
+DESCRIPTION:
+   scans a source project's dependencies for known vulnerabilities using the OSV database.
+
+OPTIONS:
+   --lockfile string, -L string [ --lockfile string, -L string ]                    scan package lockfile on this path
+   --sbom string, -S string [ --sbom string, -S string ]                            [DEPRECATED] scan sbom file on this path, the sbom file name must follow the relevant spec
+   --recursive, -r                                                                  check subdirectories
+   --no-ignore                                                                      also scan files that would be ignored by .gitignore
+   --include-git-root                                                               include scanning git root (non-submoduled) repositories
+   --experimental-exclude string [ --experimental-exclude string ]                  [DEPRECATED] (use "--x-exclude" instead) exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)
+   --x-exclude string [ --x-exclude string ]                                        exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)
+   --data-source string                                                             source to fetch package information from; value can be: deps.dev, native (default: "deps.dev")
+   --maven-registry string                                                          URL of the default registry to fetch Maven metadata
+   --config string                                                                  set/override config file
+   --format string, -f string                                                       sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3 (default: "table")
+   --serve                                                                          output as HTML result and serve it locally
+   --port string                                                                    port number to use when serving HTML report (default: 8000)
+   --output string                                                                  [DEPRECATED] (Use "--output-file" instead) saves the result to the given file path
+   --output-file string                                                             saves the result to the given file path
+   --verbosity string                                                               specify the level of information that should be provided during runtime; value can be: error, warn, info (default: "info")
+   --offline                                                                        run in offline mode, disabling any features requiring network access
+   --offline-vulnerabilities                                                        checks for vulnerabilities using local databases that are already cached
+   --download-offline-databases                                                     downloads vulnerability databases for offline comparison
+   --call-analysis string [ --call-analysis string ]                                Enable call analysis for specific languages (e.g. --call-analysis=go). Supported: go, rust (*). (*) Will run build scripts.
+   --no-call-analysis string [ --no-call-analysis string ]                          disables call graph analysis
+   --no-resolve                                                                     disable transitive dependency resolution of manifest files
+   --allow-no-lockfiles                                                             has the scanner consider no lockfiles being found as ok
+   --all-packages                                                                   when json output is selected, prints all packages
+   --all-vulns                                                                      show all vulnerabilities including unimportant and uncalled ones
+   --licenses value                                                                 report on licenses based on an allowlist
+   --x-flag-deprecated-packages                                                     report if package versions are deprecated
+   --experimental-flag-deprecated-packages                                          [DEPRECATED] (use "--x-flag-deprecated-packages" instead) report if package versions are deprecated
+   --experimental-plugins string [ --experimental-plugins string ]                  [DEPRECATED] (use "--x-plugins" instead) list of specific plugins and presets of plugins to use (default: "lockfile", "sbom", "directory")
+   --x-plugins string [ --x-plugins string ]                                        list of specific plugins and presets of plugins to use (default: "lockfile", "sbom", "directory")
+   --experimental-disable-plugins string [ --experimental-disable-plugins string ]  [DEPRECATED] (use "--x-disable-plugins" instead) list of specific plugins and presets of plugins to not use
+   --x-disable-plugins string [ --x-disable-plugins string ]                        list of specific plugins and presets of plugins to not use
+   --experimental-no-default-plugins                                                [DEPRECATED] (use "--x-no-default-plugins" instead) disable default plugins, instead using only those enabled by --x-plugins
+   --x-no-default-plugins                                                           disable default plugins, instead using only those enabled by --x-plugins
+   --help, -h                                                                       show help
+
+## semgrep scan --help (trechos: metrics, config, error, sarif, exclude)
+26:       --metrics option below.
+27-
+28-ARGUMENTS
+29-       TARGETS
+--
+66:       --disable-version-check
+67-           negates --enable-version-check
+68-
+69-       --dryrun
+--
+101:       --error
+102-           Exit 1 if there are findings. Useful for CI and scripts.
+103-
+104-       --exclude=PATTERN
+--
+133:           --config before every YAML, URL, or Semgrep registry entry name.
+134-           For example `semgrep --config p/python --config
+135-           myrules/myrule.yaml` See
+136-           https://semgrep.dev/docs/writing-rules/rule-syntax for information
+--
+208:       --json-output=VAL
+209-           Write a copy of the json output to a file or post to URL.
+210-
+211-       --junit-xml
+--
+256:       --metrics=ENUM (absent=auto or SEMGREP_SEND_METRICS env)
+257-           Configures how usage metrics are sent to the Semgrep server. If
+258-           'auto', metrics are sent whenever the --config value pulls from
+259-           the Semgrep server or if the user is logged in. If 'on', metrics
+--
+315:       --oss-only
+316-           Run using only the OSS engine, even if the Semgrep Pro toggle is
+317-           on. This may still run Pro rules, but only using the OSS features. 
+318-
+--
+372:       --sarif
+373-           Output results in SARIF format.
+374-
+375:       --sarif-output=VAL
+376-           Write a copy of the SARIF output to a file or post to URL.
+377-
+378-       --scan-unknown-extensions

@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Mínimo privilégio: o workflow só lê o código. Nenhum job precisa de escrita.
+permissions:
+  contents: read
+
+# Cancela execuções antigas do mesmo ref (ex.: novo push no mesmo PR).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, format, typecheck, test e build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Valores FICTÍCIOS e válidos (formato de docs/infra/env.md). O build não acessa o Supabase.
+    # A porta 55321 é a API local definida em supabase/config.toml (a mesma do .env.example).
+    # Nenhum segredo do repositório é usado neste workflow.
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:55321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_EXAMPLE_not_a_real_key
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      SUPABASE_SECRET_KEY: sb_secret_EXAMPLE_not_a_real_key
+      AI_TUTOR_ENABLED: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm (versão do campo packageManager)
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      # Pacote de conteúdo (docs/dados/conteudo.md §2), só Node, sem banco e sem rede.
+      # `content:check --no-db` valida o pacote (schema e regras V01-V19) e exige que supabase/seed/content.sql seja
+      # byte a byte o SQL gerado dele. Sem banco, só V15 (palavrões) e V20 (compatibilidade) ficam de fora; o validador
+      # completo (V15, V20, V21) roda no job `db-security` de security.yml, que já sobe o Supabase local.
+      - name: Content tests (validador e importador)
+        run: pnpm content:test
+
+      - name: Content check (pacote e seed em sincronia)
+        run: pnpm content:check --no-db
+
+      - name: Build
+        run: pnpm build
+
+  # Contratos do design (lead-design): scripts Node puros, sem dependências. Não precisam de `pnpm install`.
+  # Mesmos comandos de `pnpm design:check`; separados em passos para o log apontar qual verificação falhou.
+  design:
+    name: Design (tokens, contraste e marca)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Tokens em sincronia com src/styles/tokens.css
+        run: node design/tokens/build.mjs --check
+
+      - name: Contraste WCAG dos pares fg/bg (claro e escuro)
+        run: node design/tokens/contrast.mjs
+
+      - name: Assets de marca (mapa, SVG, PWA, Lottie e termos vetados)
+        run: node design/scripts/check-brand.mjs

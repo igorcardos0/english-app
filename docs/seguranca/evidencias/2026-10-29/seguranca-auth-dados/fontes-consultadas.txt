@@ -1,0 +1,59 @@
+Fontes oficiais consultadas em 2026-10-29 (O0-SE-01.1, seguranca-auth-dados) — o que foi confirmado e o que ficou "não confirmado"
+
+SUPABASE
+- https://supabase.com/docs/guides/api/api-keys — CONFIRMADO: publishable (sb_publishable_, RLS, papéis anon/authenticated) × secret (sb_secret_, service_role, BYPASSRLS); legadas anon/service_role (JWT) com depreciação prevista até o fim de 2026; secret key recusada (401) com User-Agent de navegador; rotação por chave.
+- https://supabase.com/docs/guides/auth/server-side/nextjs — CONFIRMADO: Next 16 usa proxy.ts; getClaims() para proteger páginas; "nunca confiar em getSession() no servidor"; cookie sb-<ref>-auth-token; setAll recebe cabeçalhos de cache.
+- https://supabase.com/docs/guides/auth/server-side/advanced-guide — CONFIRMADO: HttpOnly "não é necessário" (o navegador precisa do refresh token) => cookie legível por JS; SameSite=Lax recomendado; Secure; não usar ISR em rotas autenticadas; Cache-Control private, no-store.
+- https://supabase.com/docs/reference/javascript/auth-getclaims — CONFIRMADO: verifica via JWKS com chave assimétrica; com chave simétrica consulta o Auth. NÃO CONFIRMADO: se detecta sessão revogada/ban.
+- https://supabase.com/docs/guides/auth/rate-limits — CONFIRMADO: e-mails 2/h (SMTP embutido); sign-up/sign-in 30/5 min por IP; verificações 30/5 min; token 150/5 min; 60 s por usuário para OTP/confirmação/recuperação; MFA 15/min.
+- https://supabase.com/docs/guides/auth/auth-smtp — CONFIRMADO: SMTP embutido só entrega para a equipe do projeto, 2/h, não é para produção, sem SLA.
+- https://supabase.com/docs/guides/auth/password-security — CONFIRMADO: proteção contra senha vazada só no Pro; requisitos de caracteres opcionais; troca segura de senha com reautenticação (sessão < 24 h ou nonce).
+- https://supabase.com/docs/guides/auth/auth-captcha — CONFIRMADO: hCaptcha e Cloudflare Turnstile; formulários de sign-in, sign-up e reset; sem restrição de plano mencionada.
+- https://supabase.com/docs/guides/auth/auth-mfa e /auth-mfa/totp — CONFIRMADO: claim aal (aal1/aal2), exemplo de policy com auth.jwt()->>'aal'; TOTP gratuito e habilitado em todos os projetos.
+- https://supabase.com/docs/guides/auth/sessions — CONFIRMADO: JWT padrão 1 h; refresh de uso único, intervalo de reuso 10 s; time-box, timeout de inatividade e sessão única só no Pro; checar session_id em auth.sessions para operações sensíveis.
+- https://supabase.com/docs/reference/javascript/auth-signout — CONFIRMADO: escopos global (padrão), local, others; access token não pode ser revogado antes de expirar.
+- https://supabase.com/docs/guides/auth/signing-keys — CONFIRMADO: ES256/RS256; migração do segredo HS256; revogar segredo legado exige desligar as chaves anon/service_role; JWKS em /auth/v1/.well-known/jwks.json. NÃO CONFIRMADO: se projetos novos já nascem assimétricos.
+- https://supabase.com/docs/guides/auth/redirect-urls — CONFIRMADO: semântica de * e **; recomendação de URL exata em produção; padrão de preview da Vercel.
+- https://supabase.com/docs/guides/auth/managing-user-data — CONFIRMADO: on delete cascade em profiles; excluir usuário não desloga (JWT válido até expirar); falha se for dono de objetos do Storage; trigger de cadastro com security definer + search_path ''.
+- https://supabase.com/docs/reference/javascript/auth-admin-updateuserbyid — CONFIRMADO: ban_duration (ex.: '876000h'), só no servidor com service_role. NÃO CONFIRMADO: valor para remover o ban.
+- https://supabase.com/docs/reference/javascript/auth-admin-deleteuser — CONFIRMADO: exige service_role; shouldSoftDelete padrão false. NÃO CONFIRMADO: cascata detalhada no schema auth.
+- https://supabase.com/docs/guides/auth/audit-logs — CONFIRMADO: entradas com ip_address e user_agent; gravação em auth.audit_log_entries é opcional ("Write audit logs to the database"). NÃO CONFIRMADO: retenção na tabela.
+- https://supabase.com/docs/guides/database/postgres/row-level-security — CONFIRMADO: raw_user_meta_data editável pelo usuário; views ignoram RLS sem security_invoker; security definer fora de schema exposto e search_path ''.
+- https://supabase.com/docs/guides/database/hardening-data-api — CONFIRMADO: EXECUTE para PUBLIC por padrão; desligar exposição automática; schema private.
+- https://supabase.com/docs/guides/api/securing-your-api — CONFIRMADO: alter default privileges ... revoke execute on functions from public; pre-request para rate limit.
+- https://supabase.com/docs/guides/database/database-advisors — CONFIRMADO: CLI `supabase db advisors`; nomes das lints 0002, 0010, 0011, 0013, 0015, 0016, 0026–0029 etc.
+- https://supabase.com/docs/guides/realtime/postgres-changes — CONFIRMADO: RLS de SELECT por assinante; DELETE não passa por RLS; old record só com replica identity full.
+- https://supabase.com/docs/guides/realtime/authorization — CONFIRMADO: Broadcast/Presence privados com private: true, desligar "Allow public access" e policies em realtime.messages.
+- https://supabase.com/changelog/42180-breaking-change-pg-graphql-no-longer-enabled-automatically-within-approx-3-weeks-from-today — CONFIRMADO (via busca): pg_graphql desligado por padrão em projetos novos (2026).
+- https://supabase.com/docs/guides/local-development/cli/config — CONFIRMADO: api.max_rows=1000, auth.jwt_expiry, enable_refresh_token_rotation, email.double_confirm_changes, secure_password_change, rate_limit.*; complementado pela leitura do supabase/config.toml do projeto (auto_expose_new_tables, minimum_password_length, [auth.captcha]).
+- https://supabase.com/pricing — CONFIRMADO (Free): logs 1 dia; auditoria do Auth 1 h; sem backups; pausa após 7 dias; 200 conexões Realtime; SMTP próprio incluído; proteção de senha vazada não incluída.
+- https://supabase.com/docs/guides/platform/backups — CONFIRMADO: backups diários só Pro+; Free deve usar db dump.
+- https://supabase.com/docs/guides/database/extensions/pg_cron e https://supabase.com/docs/guides/cron — NÃO CONFIRMADO: disponibilidade explícita no Free (as páginas não citam plano); recomendação de no máx. 8 jobs simultâneos.
+- https://supabase.com/docs/guides/telemetry/logs — NÃO CONFIRMADO: se logs de API/Auth trazem IP.
+
+NEXT.JS / VERCEL
+- https://nextjs.org/docs/app/guides/data-security (lastUpdated 2026-10-06) — CONFIRMADO: Server Actions alcançáveis por POST direto; autenticar e autorizar dentro de cada action; checagem Origin×Host; server-only; DAL.
+- https://github.com/advisories/GHSA-f82v-jwr5-mffw — CONFIRMADO: CVE-2025-29927, bypass de autorização no middleware, crítico (CVSS 9.1), corrigido em 12.3.5/13.5.9/14.2.25/15.2.3.
+- https://vercel.com/docs/cron-jobs/manage-cron-jobs (last_updated 2026-08-11) — CONFIRMADO: CRON_SECRET enviado como Authorization: Bearer; Hobby 1×/dia, em qualquer minuto da hora; entrega best effort, pode duplicar; não segue redirect; exemplo oficial compara com !== (o threat model exige timingSafeEqual).
+- https://vercel.com/docs/logs/runtime (last_updated 2026-08-28) — CONFIRMADO: retenção Hobby 1 hora; campos (método, caminho, status, user agent, região).
+
+WEB PUSH
+- https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ — CONFIRMADO: permitir *.push.apple.com.
+- https://mozilla-services.github.io/autopush-rs/http.html — CONFIRMADO (doc do projeto Mozilla): updates.push.services.mozilla.com.
+- fcm.googleapis.com e *.notify.windows.com — NÃO CONFIRMADO em documentação oficial (fonte comunitária: https://pushpad.xyz/blog/what-are-the-browser-push-services/; endpoints antigos android.googleapis.com relatados).
+
+ANTHROPIC
+- https://platform.claude.com/docs/en/manage-claude/workspaces (via busca) — CONFIRMADO: spend limit por workspace; o workspace padrão não aceita limite.
+
+PADRÕES
+- https://github.com/OWASP/ASVS/tree/master/5.0/en — CONFIRMADO: capítulos V1–V17 do ASVS 5.0.
+- https://pages.nist.gov/800-63-4/sp800-63b.html (via busca) — CONFIRMADO: SP 800-63B-4 exige 15 caracteres para senha como fator único, 8 quando só usada em MFA; máximo >= 64; sem regras de composição.
+
+LEGISLAÇÃO / ANPD
+- https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm — CONFIRMADO: arts. 7º (I, II, V, IX), 16, 18 (I–IX), 19 (imediato / 15 dias), 33, 41, 48.
+- https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm — CONFIRMADO: art. 15 (pessoa jurídica, fins econômicos, 6 meses) e art. 5º VIII.
+- https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm — CONFIRMADO: vigência em 17/03/2026 (art. 41-A); conceito de acesso provável (art. 1º par. único); art. 17 §4º I e art. 21 sobre interação entre usuários.
+- https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022 — CONFIRMADO: arts. 2º, 3º (exclusão por alto risco/receita), 4º (critérios de alto risco), 11 (dispensa de encarregado + canal com o titular), 14 (prazos em dobro).
+- https://bibliotecadigital.mj.gov.br/bitstream/1/12879/2/RES_ANPD_2024_15.html — CONFIRMADO: art. 6º (3 dias úteis à ANPD; §3º complemento 20 dias úteis; §8º em dobro para pequeno porte), art. 9º (3 dias úteis ao titular; §6º em dobro), art. 10 (registro por 5 anos).
+- https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024 (via busca) — CONFIRMADO: cláusulas-padrão contratuais; prazo de 12 meses para incorporar. NÃO CONFIRMADO: adoção pelos fornecedores do projeto.
+- https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis — canal de comunicação de incidente (confirmar o vigente no momento do uso).

@@ -1,0 +1,40 @@
+# Configurações do pnpm para este projeto (app único, sem workspaces de pacotes).
+# Sem o campo `packages`, o pnpm inclui apenas o pacote da raiz.
+# Referências: https://pnpm.io/settings/build · https://pnpm.io/settings/dependency-resolution ·
+# https://pnpm.io/settings/cli · https://pnpm.io/cli/audit
+# Requisitos de segurança atendidos aqui: SR-IN-30 e SR-IN-34 (docs/seguranca/threat-model.md §7.3 e §9.6).
+
+# pnpm >= 10 bloqueia scripts de build de dependências. Cada entrada abaixo é uma decisão revisada:
+#   true  = pode rodar o script de build
+#   false = nunca roda (decisão consciente, não gera aviso)
+allowBuilds:
+  # postinstall só verifica/baixa o binding nativo; o pnpm já instala o binding da plataforma
+  # (@unrs/resolver-binding-*) como dependência opcional, então o script é desnecessário.
+  unrs-resolver: false
+
+# Supply chain. Os valores padrão já são seguros, mas ficam explícitos para não regredirem em silêncio.
+# Dependência com script de build não revisado em `allowBuilds` faz a instalação falhar.
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+# Só instala versões publicadas há pelo menos 1 dia (em minutos); o pnpm 12 confere também o lockfile.
+# Prazos maiores quebram o CI de forma intermitente (transitivas recentes). Complemento: `cooldown` de 7 dias no Dependabot.
+# Correção urgente de segurança: minimumReleaseAgeExclude com a versão exata, ex.: ['next@16.4.4'], e remova depois.
+minimumReleaseAge: 1440
+# Só dependências diretas podem vir de git/URL/tarball.
+blockExoticSubdeps: true
+# Falha se a evidência de confiança (provenance/assinatura) de um pacote piorar entre versões.
+trustPolicy: no-downgrade
+# Exceções revisadas (versão exata; transitivas, sem provenance, mantidas pelos responsáveis oficiais dos projetos).
+# O pnpm 12.11.2 acusou "trust downgrade" nelas contra releases anteriores com evidência mais forte. Revise ao subir o eslint-config-next.
+trustPolicyExclude:
+  # Dependência de eslint-config-next. Publicada em 2025-04-21 por jounqin (import-js).
+  - "eslint-import-resolver-typescript@3.10.1"
+  # Linha 6.x do semver (backport da correção de ReDoS), publicada em 2023-07-10 por lukekarrys (equipe npm-cli).
+  - "semver@6.3.1"
+# Respeita "engines": { "node": "24.x" } do package.json.
+engineStrict: true
+
+# Exceções de `pnpm audit` (SR-IN-34): somente GHSA com comentário no formato abaixo e validade de até 30 dias.
+#   # NAO_ALCANCAVEL | SEM_CORRECAO: <motivo>; expira AAAA-MM-DD; SEC-NNN
+audit:
+  ignore: []

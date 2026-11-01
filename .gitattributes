@@ -1,0 +1,18 @@
+# Normaliza finais de linha para LF no repositório e no checkout (o time usa Windows;
+# CRLF quebraria o `prettier --check` e scripts de shell).
+* text=auto eol=lf
+
+# Binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.lottie binary
+*.zip binary

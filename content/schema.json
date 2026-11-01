@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bitenglish:content:level:v1",
+  "title": "BitEnglish — arquivo de nível do pacote de conteúdo (contrato v1)",
+  "description": "Contrato de UM arquivo de nível (content/levels/l<N>.json). Os nomes de campo são exatamente os nomes das colunas das tabelas levels, stages, words, stage_words e sentences (ver docs/dados/conteudo.md). Regras que cruzam registros (unicidade no pacote inteiro, target_word_key existente na etapa, posições únicas, distratores diferentes da resposta, aptidão por jogo, palavrões, coerência EN↔PT) NÃO são expressáveis em JSON Schema e são aplicadas pelo validador content/validate.ts. Textos são de uma linha só, sem espaço no início/fim e sem espaços duplos; textos em inglês usam apenas ASCII imprimível. Comprimentos contam pontos de código Unicode (mesma semântica de char_length no Postgres).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "level", "stages"],
+  "properties": {
+    "schema_version": {
+      "title": "Versão do contrato",
+      "description": "Versão semver do contrato usada pelo produtor. Este schema aceita somente a major 1 (1.x.y). Mudança breaking = major nova + novo schema + migração do importador. Não é gravado em tabela.",
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "examples": ["1.0.0"]
+    },
+    "level": {
+      "$ref": "#/$defs/level",
+      "title": "Nível",
+      "description": "Metadados do nível (destino: tabela levels, upsert por levels.code)."
+    },
+    "stages": {
+      "title": "Etapas do nível",
+      "description": "Etapas do nível em ordem de position (destino: tabela stages). O pacote final tem exatamente 12 etapas por nível (regra do validador); o schema aceita 1..30 para pacotes parciais de desenvolvimento.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": { "$ref": "#/$defs/stage" }
+    }
+  },
+  "$defs": {
+    "text_line": {
+      "title": "Texto de uma linha",
+      "description": "Texto sem quebra de linha/tabulação, sem espaço no início ou no fim e sem espaços consecutivos (Unicode permitido; NBSP não é aceito).",
+      "type": "string",
+      "pattern": "^\\S+(?: \\S+)*$"
+    },
+    "text_line_ascii": {
+      "title": "Texto de uma linha em inglês (ASCII)",
+      "description": "Como text_line, mas só com ASCII imprimível (U+0021..U+007E) separado por espaços simples. Evita aspas/apóstrofos tipográficos que quebram jogos de digitação e ordenação.",
+      "type": "string",
+      "pattern": "^[!-~]+(?: [!-~]+)*$"
+    },
+    "en_term": {
+      "title": "Termo em inglês",
+      "description": "Palavra ou expressão curta em inglês: letras A–Z/a–z, com separadores simples (espaço, hífen, apóstrofo ASCII ou ponto) entre letras e ponto final opcional. Ex.: apple, ice cream, T-shirt, o'clock, Mr., a.m.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[A-Za-z]+(?:[' .-][A-Za-z]+)*\\.?$"
+    },
+    "pt_term": {
+      "title": "Termo em português",
+      "description": "Tradução curta em português do Brasil, de uma linha (acentos permitidos).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S+(?: \\S+)*$"
+    },
+    "slug": {
+      "title": "Chave de palavra (slug)",
+      "description": "Slug minúsculo com hífens, estável para sempre (o significado de uma chave nunca muda; homógrafos usam sufixo, ex.: run-verb). Único no pacote inteiro (regra do validador).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "level": {
+      "title": "Nível",
+      "description": "Um nível CEFR do curso. Destino: public.levels.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "position", "cefr", "title", "description"],
+      "properties": {
+        "code": {
+          "title": "Código do nível",
+          "description": "Chave natural do nível (levels.code, UNIQUE). Deve ser 'L' + position (regra do validador) e casar com o nome do arquivo l<N>.json.",
+          "type": "string",
+          "pattern": "^L[1-9][0-9]?$",
+          "examples": ["L1"]
+        },
+        "position": {
+          "title": "Ordem do nível",
+          "description": "Ordem do nível na trilha (levels.position, UNIQUE, 1..20). Posições do pacote são contíguas a partir de 1 (regra do validador).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "cefr": {
+          "title": "Nível CEFR",
+          "description": "Faixa do Quadro Europeu (levels.cefr, CHECK in A1, A2, B1, B2). Não decresce com position (regra do validador).",
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2"]
+        },
+        "title": {
+          "title": "Título do nível",
+          "description": "Título exibido na trilha Estudar, em PT-BR (levels.title).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S+(?: \\S+)*$",
+          "examples": ["Primeiros passos"]
+        },
+        "description": {
+          "title": "Descrição do nível",
+          "description": "Descrição curta em PT-BR ou null (levels.description, NULL permitido).",
+          "anyOf": [
+            { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^\\S+(?: \\S+)*$" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "stage": {
+      "title": "Etapa",
+      "description": "Uma etapa da trilha: 10 palavras + 5 frases. Destino: public.stages (+ stage_words e sentences).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "position", "title", "words", "sentences"],
+      "properties": {
+        "key": {
+          "title": "Chave da etapa",
+          "description": "Chave natural (stages.key, UNIQUE). Formato l<N>-s<PP>: N = position do nível, PP = position da etapa com 2 dígitos (o validador exige key == formato(level.position, stage.position)).",
+          "type": "string",
+          "pattern": "^l[1-9][0-9]?-s(0[1-9]|[12][0-9]|30)$",
+          "examples": ["l1-s01"]
+        },
+        "position": {
+          "title": "Ordem da etapa no nível",
+          "description": "Ordem da etapa dentro do nível (stages.position, 1..30, UNIQUE (level_id, position)).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "title": {
+          "title": "Título da etapa",
+          "description": "Tema da etapa em PT-BR (stages.title).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S+(?: \\S+)*$",
+          "examples": ["Comida e bebida"]
+        },
+        "words": {
+          "title": "Palavras da etapa",
+          "description": "Exatamente 10 palavras; a ordem no array vira stage_words.position (1..10).",
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/word" }
+        },
+        "sentences": {
+          "title": "Frases da etapa",
+          "description": "Exatamente 5 frases para Ordene a frase e Complete a frase (destino: sentences).",
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/sentence" }
+        }
+      }
+    },
+    "word": {
+      "title": "Palavra",
+      "description": "Item de vocabulário com tudo que os 12 jogos precisam. Destino: public.words (upsert por words.key) + uma linha em stage_words.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "en",
+        "pt",
+        "part_of_speech",
+        "emoji",
+        "example_en",
+        "example_pt",
+        "distractors_en",
+        "distractors_pt",
+        "crossword_clue"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/slug",
+          "title": "Chave da palavra",
+          "description": "Chave natural (words.key, UNIQUE). Slug único no pacote inteiro; homógrafos com sufixo (run-verb).",
+          "examples": ["apple", "run-verb"]
+        },
+        "en": {
+          "$ref": "#/$defs/en_term",
+          "title": "Palavra em inglês",
+          "description": "Forma exibida e resposta dos jogos (words.en, 1..40).",
+          "examples": ["apple"]
+        },
+        "pt": {
+          "$ref": "#/$defs/pt_term",
+          "title": "Tradução em português",
+          "description": "Tradução principal em PT-BR (words.pt, 1..60).",
+          "examples": ["maçã"]
+        },
+        "part_of_speech": {
+          "title": "Classe gramatical",
+          "description": "Valor do enum Postgres part_of_speech (words.part_of_speech).",
+          "type": "string",
+          "enum": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb",
+            "pronoun",
+            "preposition",
+            "conjunction",
+            "interjection",
+            "determiner",
+            "numeral",
+            "phrase"
+          ]
+        },
+        "emoji": {
+          "title": "Emoji Twemoji",
+          "description": "Nome do arquivo Twemoji sem extensão (pontos de código em hexadecimal minúsculo unidos por hífen, ex.: 1f34e) ou null quando não há imagem adequada (words.emoji, CHECK ^[0-9a-f]{4,6}(-[0-9a-f]{4,6})*$). O validador confere que o arquivo existe no conjunto Twemoji adotado.",
+          "anyOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{4,6}(-[0-9a-f]{4,6})*$" },
+            { "type": "null" }
+          ],
+          "examples": ["1f34e", null]
+        },
+        "example_en": {
+          "$ref": "#/$defs/text_line_ascii",
+          "type": "string",
+          "title": "Frase de exemplo em inglês",
+          "description": "Frase curta que usa a palavra (words.example_en, 1..160, ASCII). Se contém en exatamente 1 vez como palavra inteira e tem até 80 caracteres, a palavra é apta a Complete a frase (a lacuna sai daqui).",
+          "minLength": 1,
+          "maxLength": 160,
+          "examples": ["This apple is sweet."]
+        },
+        "example_pt": {
+          "$ref": "#/$defs/text_line",
+          "type": "string",
+          "title": "Tradução da frase de exemplo",
+          "description": "Tradução em PT-BR de example_en (words.example_pt, 1..160).",
+          "minLength": 1,
+          "maxLength": 160,
+          "examples": ["Esta maçã é doce."]
+        },
+        "distractors_en": {
+          "title": "Distratores em inglês",
+          "description": "Exatamente 3 alternativas erradas em inglês, sem repetição (words.distractors_en text[], CHECK cardinality = 3). Diferentes de en e entre si sem considerar maiúsculas (regra do validador).",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/en_term",
+            "title": "Distrator em inglês",
+            "description": "Alternativa errada plausível, de preferência da mesma classe gramatical."
+          }
+        },
+        "distractors_pt": {
+          "title": "Distratores em português",
+          "description": "Exatamente 3 alternativas erradas em PT-BR, sem repetição (words.distractors_pt text[], CHECK cardinality = 3). Diferentes de pt e entre si sem considerar maiúsculas/acentos e nenhuma pode ser tradução válida de en (regras do validador).",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/pt_term",
+            "title": "Distrator em português",
+            "description": "Alternativa errada plausível em PT-BR."
+          }
+        },
+        "crossword_clue": {
+          "$ref": "#/$defs/text_line_ascii",
+          "type": "string",
+          "title": "Pista de palavras cruzadas",
+          "description": "Pista em inglês simples (ASCII) cuja resposta é a palavra en (words.crossword_clue, 3..60: a barra da pista tem 2 linhas em 360 px). A tradução PT aparece no botão Ver tradução. Não pode conter en nem pt como palavra inteira (regra do validador).",
+          "minLength": 3,
+          "maxLength": 60,
+          "examples": ["A red or green fruit"]
+        }
+      }
+    },
+    "sentence": {
+      "title": "Frase",
+      "description": "Frase da etapa para Ordene a frase (Complete a frase usa words.example_en). Destino: public.sentences (upsert por sentences.key).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "position", "en", "pt", "target_word_key"],
+      "properties": {
+        "key": {
+          "title": "Chave da frase",
+          "description": "Chave natural (sentences.key, UNIQUE). Formato <stage.key>-x<position> (o validador exige o prefixo da etapa e o sufixo igual a position).",
+          "type": "string",
+          "pattern": "^l[1-9][0-9]?-s(0[1-9]|[12][0-9]|30)-x([1-9]|10)$",
+          "examples": ["l1-s01-x1"]
+        },
+        "position": {
+          "title": "Ordem da frase na etapa",
+          "description": "Ordem dentro da etapa (sentences.position, 1..10, UNIQUE (stage_id, position)).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "en": {
+          "$ref": "#/$defs/text_line_ascii",
+          "type": "string",
+          "title": "Frase em inglês",
+          "description": "Frase em inglês (sentences.en, 1..160, ASCII). Blocos = partes separadas por espaço, sem a pontuação final; 3..8 blocos e até 60 caracteres a tornam apta a Ordene a frase.",
+          "minLength": 1,
+          "maxLength": 160,
+          "examples": ["I eat an apple every day."]
+        },
+        "pt": {
+          "$ref": "#/$defs/text_line",
+          "type": "string",
+          "title": "Tradução da frase",
+          "description": "Tradução em PT-BR (sentences.pt, 1..160).",
+          "minLength": 1,
+          "maxLength": 160,
+          "examples": ["Eu como uma maçã todo dia."]
+        },
+        "target_word_key": {
+          "title": "Palavra-alvo",
+          "description": "key de uma palavra DA MESMA ETAPA que aparece na frase como palavra inteira (palavra praticada na frase; referência pedagógica, os jogos do MVP não dependem dela), ou null. O importador resolve para sentences.target_word_id (FK words, on delete set null).",
+          "anyOf": [
+            { "$ref": "#/$defs/slug" },
+            { "type": "null" }
+          ],
+          "examples": ["apple", null]
+        }
+      }
+    }
+  }
+}

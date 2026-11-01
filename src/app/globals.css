@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Breakpoint extra pedido pela landing (docs/design/ux/landing.md: "< 400 de largura"). Demais: padrões do Tailwind. */
+@theme {
+  --breakpoint-xs: 25rem;
+}
+
+@layer base {
+  html {
+    /* Foco nunca escondido sob AppHeader/BottomNav (A1, WCAG 2.4.11). */
+    scroll-padding-top: calc(var(--bt-size-header) + env(safe-area-inset-top) + var(--bt-space-4));
+    scroll-padding-bottom: calc(
+      var(--bt-size-bottom-nav) + env(safe-area-inset-bottom) + var(--bt-space-4)
+    );
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="reduce"]) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply flex flex-col bg-canvas text-fg font-body;
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+  }
+
+  /* A1: anel de foco visível em todo elemento focável. */
+  :focus-visible {
+    outline: var(--bt-focus-ring-width) solid var(--bt-focus-ring-color);
+    outline-offset: var(--bt-focus-ring-offset);
+  }
+
+  /* Alvos de foco programático (h1 na troca de rota, main do SkipLink, h2 de âncora) não são controles:
+     sem anel (o anel continua em todo elemento interativo). */
+  :is(h1, h2, main)[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  /* Modal nativo aberto: a página atrás não rola. */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+
+  dialog::backdrop {
+    background-color: var(--bt-sheet-scrim);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Larguras de borda da marca (border-width.default / border-width.pixel). */
+@utility border-hairline {
+  border-width: var(--bt-border-width-default);
+}
+@utility border-pixel {
+  border-width: var(--bt-border-width-pixel);
+}
+
+/* Glifo de UI em currentColor (docs/design/icones.md §8): <span class="glyph" style="--glyph:url(...)">. */
+@utility glyph {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--glyph) center / 100% 100% no-repeat;
+  mask: var(--glyph) center / 100% 100% no-repeat;
+}
+
+/* Anel de foco (A1) para aplicar num contêiner, ex.: `has-[:focus-visible]:focus-ring` no cartão de um rádio oculto. */
+@utility focus-ring {
+  outline: var(--bt-focus-ring-width) solid var(--bt-focus-ring-color);
+  outline-offset: var(--bt-focus-ring-offset);
+}
+
+/* Arte pixel: nunca suavizar (brand-guide §5). */
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+/*
+ * Ícones multicoloridos e logos: a variante clara (.on-light) e a escura (.on-dark) ficam no HTML;
+ * o CSS mostra uma só, pelo data-theme do <html> ou pelo sistema (sem JS, sem piscar).
+ * As imagens são lazy: a escondida (display: none) nem é baixada.
+ */
+.on-dark {
+  display: none;
+}
+:root[data-theme="dark"] .on-light {
+  display: none;
+}
+:root[data-theme="dark"] .on-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .on-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .on-dark {
+    display: block;
+  }
+}
+
+/* Indicador pixel de "carregando" (Button loading). Movimento reduzido: durações zeradas pelos tokens. */
+@keyframes bt-pixel-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.pixel-loader {
+  animation: bt-pixel-blink var(--bt-duration-celebrate) var(--bt-easing-pixel) infinite;
+}
+
+/* Skeleton: brilho entre skeleton.base e skeleton.highlight; parado com movimento reduzido. */
+@keyframes bt-skeleton {
+  0%,
+  100% {
+    background-color: var(--bt-skeleton-base);
+  }
+  50% {
+    background-color: var(--bt-skeleton-highlight);
+  }
+}
+.skeleton-block {
+  background-color: var(--bt-skeleton-base);
+  animation: bt-skeleton calc(var(--bt-duration-celebrate) * 2) ease-in-out infinite;
+}
+
+/* Header ganha borda inferior quando a página rola (CSS scroll-driven; sem suporte: borda fixa). */
+.header-scroll-border {
+  border-bottom: var(--bt-border-width-default) solid var(--bt-color-border-default);
+}
+@keyframes bt-header-raise {
+  from {
+    border-bottom-color: transparent;
+  }
+  to {
+    border-bottom-color: var(--bt-color-border-default);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .header-scroll-border {
+    animation: bt-header-raise linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 var(--bt-space-4);
+  }
+}

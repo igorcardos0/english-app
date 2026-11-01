@@ -1,0 +1,2940 @@
+{
+  "schema_version": "1.1.0",
+  "level": {
+    "code": "L1",
+    "position": 1,
+    "cefr": "A1",
+    "title": "Primeiros passos",
+    "description": "Palavras do dia a dia para começar do zero."
+  },
+  "stages": [
+    {
+      "key": "l1-s01",
+      "position": 1,
+      "title": "Comida e bebida",
+      "words": [
+        {
+          "key": "bread",
+          "en": "bread",
+          "pt": "pão",
+          "part_of_speech": "noun",
+          "emoji": "1f35e",
+          "example_en": "I eat bread with butter.",
+          "example_pt": "Eu como pão com manteiga.",
+          "distractors_en": [
+            "cake",
+            "cookie",
+            "pasta"
+          ],
+          "distractors_pt": [
+            "bolo",
+            "biscoito",
+            "macarrão"
+          ],
+          "crossword_clue": "Baked food you use to make a sandwich"
+        },
+        {
+          "key": "water",
+          "en": "water",
+          "pt": "água",
+          "part_of_speech": "noun",
+          "emoji": "1f4a7",
+          "example_en": "I drink a glass of water.",
+          "example_pt": "Eu bebo um copo de água.",
+          "distractors_en": [
+            "juice",
+            "milk",
+            "soda"
+          ],
+          "distractors_pt": [
+            "suco",
+            "leite",
+            "refrigerante"
+          ],
+          "crossword_clue": "A clear drink with no color or taste"
+        },
+        {
+          "key": "milk",
+          "en": "milk",
+          "pt": "leite",
+          "part_of_speech": "noun",
+          "emoji": "1f95b",
+          "example_en": "Cats like warm milk.",
+          "example_pt": "Gatos gostam de leite morno.",
+          "distractors_en": [
+            "cream",
+            "honey",
+            "juice"
+          ],
+          "distractors_pt": [
+            "creme",
+            "mel",
+            "suco"
+          ],
+          "crossword_clue": "A white drink that comes from cows"
+        },
+        {
+          "key": "egg",
+          "en": "egg",
+          "pt": "ovo",
+          "part_of_speech": "noun",
+          "emoji": "1f95a",
+          "example_en": "She eats an egg for lunch.",
+          "example_pt": "Ela come um ovo no almoço.",
+          "distractors_en": [
+            "meat",
+            "bean",
+            "nut"
+          ],
+          "distractors_pt": [
+            "carne",
+            "feijão",
+            "noz"
+          ],
+          "crossword_clue": "A hen lays this"
+        },
+        {
+          "key": "cheese",
+          "en": "cheese",
+          "pt": "queijo",
+          "part_of_speech": "noun",
+          "emoji": "1f9c0",
+          "example_en": "I like cheese on my bread.",
+          "example_pt": "Eu gosto de queijo no meu pão.",
+          "distractors_en": [
+            "ham",
+            "butter",
+            "cream"
+          ],
+          "distractors_pt": [
+            "presunto",
+            "manteiga",
+            "creme"
+          ],
+          "crossword_clue": "Yellow food made from milk"
+        },
+        {
+          "key": "rice",
+          "en": "rice",
+          "pt": "arroz",
+          "part_of_speech": "noun",
+          "emoji": "1f35a",
+          "example_en": "We eat rice and beans.",
+          "example_pt": "Nós comemos arroz e feijão.",
+          "distractors_en": [
+            "bean",
+            "corn",
+            "pasta"
+          ],
+          "distractors_pt": [
+            "feijão",
+            "milho",
+            "macarrão"
+          ],
+          "crossword_clue": "Small white grains cooked in water"
+        },
+        {
+          "key": "meat",
+          "en": "meat",
+          "pt": "carne",
+          "part_of_speech": "noun",
+          "emoji": "1f356",
+          "example_en": "The meat is on the grill.",
+          "example_pt": "A carne está na grelha.",
+          "distractors_en": [
+            "fish",
+            "soup",
+            "cake"
+          ],
+          "distractors_pt": [
+            "peixe",
+            "sopa",
+            "bolo"
+          ],
+          "crossword_clue": "Food from animals like cows and pigs"
+        },
+        {
+          "key": "coffee",
+          "en": "coffee",
+          "pt": "café",
+          "part_of_speech": "noun",
+          "emoji": "2615",
+          "example_en": "My dad drinks coffee at work.",
+          "example_pt": "Meu pai bebe café no trabalho.",
+          "distractors_en": [
+            "juice",
+            "wine",
+            "cocoa"
+          ],
+          "distractors_pt": [
+            "suco",
+            "vinho",
+            "cacau"
+          ],
+          "crossword_clue": "A dark hot drink for the morning"
+        },
+        {
+          "key": "tea",
+          "en": "tea",
+          "pt": "chá",
+          "part_of_speech": "noun",
+          "emoji": "1f375",
+          "example_en": "Do you want some tea?",
+          "example_pt": "Você quer um pouco de chá?",
+          "distractors_en": [
+            "juice",
+            "soda",
+            "wine"
+          ],
+          "distractors_pt": [
+            "suco",
+            "refrigerante",
+            "vinho"
+          ],
+          "crossword_clue": "A hot drink made with leaves"
+        },
+        {
+          "key": "cake",
+          "en": "cake",
+          "pt": "bolo",
+          "part_of_speech": "noun",
+          "emoji": "1f370",
+          "example_en": "My mom makes a chocolate cake.",
+          "example_pt": "Minha mãe faz um bolo de chocolate.",
+          "distractors_en": [
+            "pie",
+            "bread",
+            "candy"
+          ],
+          "distractors_pt": [
+            "torta",
+            "pão",
+            "doce"
+          ],
+          "crossword_clue": "Sweet food for a birthday party"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s01-x1",
+          "position": 1,
+          "en": "The cake is very sweet.",
+          "pt": "O bolo é muito doce.",
+          "target_word_key": "cake"
+        },
+        {
+          "key": "l1-s01-x2",
+          "position": 2,
+          "en": "I want a glass of milk.",
+          "pt": "Eu quero um copo de leite.",
+          "target_word_key": "milk"
+        },
+        {
+          "key": "l1-s01-x3",
+          "position": 3,
+          "en": "She cooks the rice.",
+          "pt": "Ela cozinha o arroz.",
+          "target_word_key": "rice"
+        },
+        {
+          "key": "l1-s01-x4",
+          "position": 4,
+          "en": "My tea is too hot.",
+          "pt": "Meu chá está quente demais.",
+          "target_word_key": "tea"
+        },
+        {
+          "key": "l1-s01-x5",
+          "position": 5,
+          "en": "This egg is not fresh.",
+          "pt": "Este ovo não está fresco.",
+          "target_word_key": "egg"
+        }
+      ]
+    },
+    {
+      "key": "l1-s02",
+      "position": 2,
+      "title": "Frutas e legumes",
+      "words": [
+        {
+          "key": "apple",
+          "en": "apple",
+          "pt": "maçã",
+          "part_of_speech": "noun",
+          "emoji": "1f34e",
+          "example_en": "I eat an apple after lunch.",
+          "example_pt": "Eu como uma maçã depois do almoço.",
+          "distractors_en": [
+            "plum",
+            "cherry",
+            "mango"
+          ],
+          "distractors_pt": [
+            "ameixa",
+            "cereja",
+            "manga"
+          ],
+          "crossword_clue": "A round red or green fruit"
+        },
+        {
+          "key": "peach",
+          "en": "peach",
+          "pt": "pêssego",
+          "part_of_speech": "noun",
+          "emoji": "1f351",
+          "example_en": "This peach is soft and sweet.",
+          "example_pt": "Este pêssego é macio e doce.",
+          "distractors_en": [
+            "plum",
+            "mango",
+            "cherry"
+          ],
+          "distractors_pt": [
+            "ameixa",
+            "manga",
+            "cereja"
+          ],
+          "crossword_clue": "A soft fruit with fuzzy skin and a big seed"
+        },
+        {
+          "key": "grape",
+          "en": "grape",
+          "pt": "uva",
+          "part_of_speech": "noun",
+          "emoji": "1f347",
+          "example_en": "This grape has no seeds.",
+          "example_pt": "Esta uva não tem sementes.",
+          "distractors_en": [
+            "plum",
+            "cherry",
+            "lime"
+          ],
+          "distractors_pt": [
+            "ameixa",
+            "cereja",
+            "lima"
+          ],
+          "crossword_clue": "A small round fruit used to make wine"
+        },
+        {
+          "key": "lemon",
+          "en": "lemon",
+          "pt": "limão",
+          "part_of_speech": "noun",
+          "emoji": "1f34b",
+          "example_en": "I put lemon in my tea.",
+          "example_pt": "Eu coloco limão no meu chá.",
+          "distractors_en": [
+            "melon",
+            "mango",
+            "kiwi"
+          ],
+          "distractors_pt": [
+            "melão",
+            "manga",
+            "kiwi"
+          ],
+          "crossword_clue": "A sour yellow fruit"
+        },
+        {
+          "key": "orange",
+          "en": "orange",
+          "pt": "laranja",
+          "part_of_speech": "noun",
+          "emoji": "1f34a",
+          "example_en": "She drinks orange juice.",
+          "example_pt": "Ela bebe suco de laranja.",
+          "distractors_en": [
+            "mango",
+            "melon",
+            "papaya"
+          ],
+          "distractors_pt": [
+            "manga",
+            "melão",
+            "mamão"
+          ],
+          "crossword_clue": "A round fruit with the same name as a color"
+        },
+        {
+          "key": "pear",
+          "en": "pear",
+          "pt": "pera",
+          "part_of_speech": "noun",
+          "emoji": "1f350",
+          "example_en": "The pear is green and soft.",
+          "example_pt": "A pera é verde e macia.",
+          "distractors_en": [
+            "plum",
+            "fig",
+            "kiwi"
+          ],
+          "distractors_pt": [
+            "ameixa",
+            "figo",
+            "kiwi"
+          ],
+          "crossword_clue": "A green fruit that is wide at the bottom"
+        },
+        {
+          "key": "carrot",
+          "en": "carrot",
+          "pt": "cenoura",
+          "part_of_speech": "noun",
+          "emoji": "1f955",
+          "example_en": "I cut a carrot for the soup.",
+          "example_pt": "Eu corto uma cenoura para a sopa.",
+          "distractors_en": [
+            "beet",
+            "radish",
+            "pepper"
+          ],
+          "distractors_pt": [
+            "beterraba",
+            "rabanete",
+            "pimentão"
+          ],
+          "crossword_clue": "A long orange vegetable that rabbits like"
+        },
+        {
+          "key": "potato",
+          "en": "potato",
+          "pt": "batata",
+          "part_of_speech": "noun",
+          "emoji": "1f954",
+          "example_en": "I want a baked potato.",
+          "example_pt": "Eu quero uma batata assada.",
+          "distractors_en": [
+            "cabbage",
+            "pumpkin",
+            "radish"
+          ],
+          "distractors_pt": [
+            "repolho",
+            "abóbora",
+            "rabanete"
+          ],
+          "crossword_clue": "A vegetable used to make fries"
+        },
+        {
+          "key": "tomato",
+          "en": "tomato",
+          "pt": "tomate",
+          "part_of_speech": "noun",
+          "emoji": "1f345",
+          "example_en": "There is a tomato in the salad.",
+          "example_pt": "Tem um tomate na salada.",
+          "distractors_en": [
+            "pepper",
+            "cucumber",
+            "pumpkin"
+          ],
+          "distractors_pt": [
+            "pimentão",
+            "pepino",
+            "abóbora"
+          ],
+          "crossword_clue": "Red and round, it is used in ketchup"
+        },
+        {
+          "key": "onion",
+          "en": "onion",
+          "pt": "cebola",
+          "part_of_speech": "noun",
+          "emoji": "1f9c5",
+          "example_en": "This onion makes me cry.",
+          "example_pt": "Esta cebola me faz chorar.",
+          "distractors_en": [
+            "garlic",
+            "leek",
+            "cabbage"
+          ],
+          "distractors_pt": [
+            "alho",
+            "alho-poró",
+            "repolho"
+          ],
+          "crossword_clue": "It can make you cry when you cut it"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s02-x1",
+          "position": 1,
+          "en": "The apple is very red.",
+          "pt": "A maçã é muito vermelha.",
+          "target_word_key": "apple"
+        },
+        {
+          "key": "l1-s02-x2",
+          "position": 2,
+          "en": "My mom cuts the onion.",
+          "pt": "Minha mãe corta a cebola.",
+          "target_word_key": "onion"
+        },
+        {
+          "key": "l1-s02-x3",
+          "position": 3,
+          "en": "This orange is sweet.",
+          "pt": "Esta laranja é doce.",
+          "target_word_key": "orange"
+        },
+        {
+          "key": "l1-s02-x4",
+          "position": 4,
+          "en": "Where is the potato?",
+          "pt": "Onde está a batata?",
+          "target_word_key": "potato"
+        },
+        {
+          "key": "l1-s02-x5",
+          "position": 5,
+          "en": "I need one more tomato.",
+          "pt": "Eu preciso de mais um tomate.",
+          "target_word_key": "tomato"
+        }
+      ]
+    },
+    {
+      "key": "l1-s03",
+      "position": 3,
+      "title": "Animais",
+      "words": [
+        {
+          "key": "dog",
+          "en": "dog",
+          "pt": "cachorro",
+          "part_of_speech": "noun",
+          "emoji": "1f415",
+          "example_en": "My dog likes to play.",
+          "example_pt": "Meu cachorro gosta de brincar.",
+          "distractors_en": [
+            "wolf",
+            "fox",
+            "bear"
+          ],
+          "distractors_pt": [
+            "lobo",
+            "raposa",
+            "urso"
+          ],
+          "crossword_clue": "A pet that barks"
+        },
+        {
+          "key": "cat",
+          "en": "cat",
+          "pt": "gato",
+          "part_of_speech": "noun",
+          "emoji": "1f408",
+          "example_en": "The cat sleeps on the sofa.",
+          "example_pt": "O gato dorme no sofá.",
+          "distractors_en": [
+            "lion",
+            "tiger",
+            "owl"
+          ],
+          "distractors_pt": [
+            "leão",
+            "tigre",
+            "coruja"
+          ],
+          "crossword_clue": "A pet that says meow"
+        },
+        {
+          "key": "bird",
+          "en": "bird",
+          "pt": "pássaro",
+          "part_of_speech": "noun",
+          "emoji": "1f426",
+          "example_en": "A small bird sings at my window.",
+          "example_pt": "Um pássaro pequeno canta na minha janela.",
+          "distractors_en": [
+            "bat",
+            "bee",
+            "fly"
+          ],
+          "distractors_pt": [
+            "morcego",
+            "abelha",
+            "mosca"
+          ],
+          "crossword_clue": "It has wings and feathers"
+        },
+        {
+          "key": "fish",
+          "en": "fish",
+          "pt": "peixe",
+          "part_of_speech": "noun",
+          "emoji": "1f41f",
+          "example_en": "The fish lives in the river.",
+          "example_pt": "O peixe vive no rio.",
+          "distractors_en": [
+            "frog",
+            "crab",
+            "snake"
+          ],
+          "distractors_pt": [
+            "sapo",
+            "caranguejo",
+            "cobra"
+          ],
+          "crossword_clue": "It swims and lives in water"
+        },
+        {
+          "key": "horse",
+          "en": "horse",
+          "pt": "cavalo",
+          "part_of_speech": "noun",
+          "emoji": "1f40e",
+          "example_en": "He rides a horse on the farm.",
+          "example_pt": "Ele anda a cavalo na fazenda.",
+          "distractors_en": [
+            "camel",
+            "goat",
+            "zebra"
+          ],
+          "distractors_pt": [
+            "camelo",
+            "cabra",
+            "zebra"
+          ],
+          "crossword_clue": "A big animal that people ride"
+        },
+        {
+          "key": "cow",
+          "en": "cow",
+          "pt": "vaca",
+          "part_of_speech": "noun",
+          "emoji": "1f404",
+          "example_en": "The cow gives us milk.",
+          "example_pt": "A vaca nos dá leite.",
+          "distractors_en": [
+            "goat",
+            "sheep",
+            "llama"
+          ],
+          "distractors_pt": [
+            "cabra",
+            "ovelha",
+            "lhama"
+          ],
+          "crossword_clue": "A farm animal that says moo"
+        },
+        {
+          "key": "pig",
+          "en": "pig",
+          "pt": "porco",
+          "part_of_speech": "noun",
+          "emoji": "1f416",
+          "example_en": "The pig likes mud.",
+          "example_pt": "O porco gosta de lama.",
+          "distractors_en": [
+            "goat",
+            "lamb",
+            "hen"
+          ],
+          "distractors_pt": [
+            "cabra",
+            "cordeiro",
+            "galinha"
+          ],
+          "crossword_clue": "A pink farm animal that says oink"
+        },
+        {
+          "key": "duck",
+          "en": "duck",
+          "pt": "pato",
+          "part_of_speech": "noun",
+          "emoji": "1f986",
+          "example_en": "A duck swims in the lake.",
+          "example_pt": "Um pato nada no lago.",
+          "distractors_en": [
+            "goose",
+            "swan",
+            "hen"
+          ],
+          "distractors_pt": [
+            "ganso",
+            "cisne",
+            "galinha"
+          ],
+          "crossword_clue": "A bird that says quack"
+        },
+        {
+          "key": "mouse",
+          "en": "mouse",
+          "pt": "rato",
+          "part_of_speech": "noun",
+          "emoji": "1f401",
+          "example_en": "The cat runs after a mouse.",
+          "example_pt": "O gato corre atrás de um rato.",
+          "distractors_en": [
+            "frog",
+            "snail",
+            "bee"
+          ],
+          "distractors_pt": [
+            "sapo",
+            "caracol",
+            "abelha"
+          ],
+          "crossword_clue": "A small gray animal that likes cheese"
+        },
+        {
+          "key": "rabbit",
+          "en": "rabbit",
+          "pt": "coelho",
+          "part_of_speech": "noun",
+          "emoji": "1f407",
+          "example_en": "The rabbit has long ears.",
+          "example_pt": "O coelho tem orelhas longas.",
+          "distractors_en": [
+            "turtle",
+            "hamster",
+            "squirrel"
+          ],
+          "distractors_pt": [
+            "tartaruga",
+            "hamster",
+            "esquilo"
+          ],
+          "crossword_clue": "An animal with long ears that hops"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s03-x1",
+          "position": 1,
+          "en": "The dog is in the garden.",
+          "pt": "O cachorro está no jardim.",
+          "target_word_key": "dog"
+        },
+        {
+          "key": "l1-s03-x2",
+          "position": 2,
+          "en": "I have a black cat.",
+          "pt": "Eu tenho um gato preto.",
+          "target_word_key": "cat"
+        },
+        {
+          "key": "l1-s03-x3",
+          "position": 3,
+          "en": "The horse is very big.",
+          "pt": "O cavalo é muito grande.",
+          "target_word_key": "horse"
+        },
+        {
+          "key": "l1-s03-x4",
+          "position": 4,
+          "en": "Look at that duck!",
+          "pt": "Olhe aquele pato!",
+          "target_word_key": "duck"
+        },
+        {
+          "key": "l1-s03-x5",
+          "position": 5,
+          "en": "The pig eats a lot.",
+          "pt": "O porco come muito.",
+          "target_word_key": "pig"
+        }
+      ]
+    },
+    {
+      "key": "l1-s04",
+      "position": 4,
+      "title": "Família",
+      "words": [
+        {
+          "key": "mother",
+          "en": "mother",
+          "pt": "mãe",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My mother is a teacher.",
+          "example_pt": "Minha mãe é professora.",
+          "distractors_en": [
+            "aunt",
+            "wife",
+            "niece"
+          ],
+          "distractors_pt": [
+            "tia",
+            "esposa",
+            "sobrinha"
+          ],
+          "crossword_clue": "Your female parent"
+        },
+        {
+          "key": "father",
+          "en": "father",
+          "pt": "pai",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "His father works in a bank.",
+          "example_pt": "O pai dele trabalha em um banco.",
+          "distractors_en": [
+            "uncle",
+            "husband",
+            "nephew"
+          ],
+          "distractors_pt": [
+            "tio",
+            "marido",
+            "sobrinho"
+          ],
+          "crossword_clue": "Your male parent"
+        },
+        {
+          "key": "sister",
+          "en": "sister",
+          "pt": "irmã",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My sister is ten years old.",
+          "example_pt": "Minha irmã tem dez anos.",
+          "distractors_en": [
+            "cousin",
+            "aunt",
+            "niece"
+          ],
+          "distractors_pt": [
+            "prima",
+            "tia",
+            "sobrinha"
+          ],
+          "crossword_clue": "A girl with the same parents as you"
+        },
+        {
+          "key": "brother",
+          "en": "brother",
+          "pt": "irmão",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I play soccer with my brother.",
+          "example_pt": "Eu jogo futebol com meu irmão.",
+          "distractors_en": [
+            "cousin",
+            "uncle",
+            "nephew"
+          ],
+          "distractors_pt": [
+            "primo",
+            "tio",
+            "sobrinho"
+          ],
+          "crossword_clue": "A boy with the same parents as you"
+        },
+        {
+          "key": "son",
+          "en": "son",
+          "pt": "filho",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Their son is very tall.",
+          "example_pt": "O filho deles é muito alto.",
+          "distractors_en": [
+            "nephew",
+            "cousin",
+            "uncle"
+          ],
+          "distractors_pt": [
+            "sobrinho",
+            "primo",
+            "tio"
+          ],
+          "crossword_clue": "A boy is this to his mom and dad"
+        },
+        {
+          "key": "daughter",
+          "en": "daughter",
+          "pt": "filha",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our daughter loves to read.",
+          "example_pt": "Nossa filha adora ler.",
+          "distractors_en": [
+            "niece",
+            "cousin",
+            "aunt"
+          ],
+          "distractors_pt": [
+            "sobrinha",
+            "prima",
+            "tia"
+          ],
+          "crossword_clue": "A girl is this to her mom and dad"
+        },
+        {
+          "key": "baby",
+          "en": "baby",
+          "pt": "bebê",
+          "part_of_speech": "noun",
+          "emoji": "1f476",
+          "example_en": "The baby cries at night.",
+          "example_pt": "O bebê chora à noite.",
+          "distractors_en": [
+            "teen",
+            "adult",
+            "twin"
+          ],
+          "distractors_pt": [
+            "adolescente",
+            "adulto",
+            "gêmeo"
+          ],
+          "crossword_clue": "A very young child"
+        },
+        {
+          "key": "grandma",
+          "en": "grandma",
+          "pt": "avó",
+          "part_of_speech": "noun",
+          "emoji": "1f475",
+          "example_en": "My grandma makes great cakes.",
+          "example_pt": "Minha avó faz bolos ótimos.",
+          "distractors_en": [
+            "aunt",
+            "niece",
+            "cousin"
+          ],
+          "distractors_pt": [
+            "tia",
+            "sobrinha",
+            "prima"
+          ],
+          "crossword_clue": "The mother of your mom or dad"
+        },
+        {
+          "key": "child",
+          "en": "child",
+          "pt": "criança",
+          "part_of_speech": "noun",
+          "emoji": "1f9d2",
+          "example_en": "Every child likes to play.",
+          "example_pt": "Toda criança gosta de brincar.",
+          "distractors_en": [
+            "adult",
+            "teen",
+            "twin"
+          ],
+          "distractors_pt": [
+            "adulto",
+            "adolescente",
+            "gêmeo"
+          ],
+          "crossword_clue": "A young boy or girl"
+        },
+        {
+          "key": "family",
+          "en": "family",
+          "pt": "família",
+          "part_of_speech": "noun",
+          "emoji": "1f46a",
+          "example_en": "My family is very big.",
+          "example_pt": "Minha família é muito grande.",
+          "distractors_en": [
+            "class",
+            "team",
+            "crowd"
+          ],
+          "distractors_pt": [
+            "turma",
+            "equipe",
+            "multidão"
+          ],
+          "crossword_clue": "Your parents, brothers and sisters"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s04-x1",
+          "position": 1,
+          "en": "This is my mother.",
+          "pt": "Esta é minha mãe.",
+          "target_word_key": "mother"
+        },
+        {
+          "key": "l1-s04-x2",
+          "position": 2,
+          "en": "My father cooks dinner.",
+          "pt": "Meu pai faz o jantar.",
+          "target_word_key": "father"
+        },
+        {
+          "key": "l1-s04-x3",
+          "position": 3,
+          "en": "I love my little brother.",
+          "pt": "Eu amo meu irmão mais novo.",
+          "target_word_key": "brother"
+        },
+        {
+          "key": "l1-s04-x4",
+          "position": 4,
+          "en": "Her son goes to school.",
+          "pt": "O filho dela vai à escola.",
+          "target_word_key": "son"
+        },
+        {
+          "key": "l1-s04-x5",
+          "position": 5,
+          "en": "The baby has blue eyes.",
+          "pt": "O bebê tem olhos azuis.",
+          "target_word_key": "baby"
+        }
+      ]
+    },
+    {
+      "key": "l1-s05",
+      "position": 5,
+      "title": "Cores",
+      "words": [
+        {
+          "key": "red",
+          "en": "red",
+          "pt": "vermelho",
+          "part_of_speech": "adjective",
+          "emoji": "1f534",
+          "example_en": "She has a red bag.",
+          "example_pt": "Ela tem uma bolsa vermelha.",
+          "distractors_en": [
+            "pink",
+            "gold",
+            "silver"
+          ],
+          "distractors_pt": [
+            "rosa",
+            "dourado",
+            "prateado"
+          ],
+          "crossword_clue": "The color of blood"
+        },
+        {
+          "key": "blue",
+          "en": "blue",
+          "pt": "azul",
+          "part_of_speech": "adjective",
+          "emoji": "1f535",
+          "example_en": "The sky is blue today.",
+          "example_pt": "O céu está azul hoje.",
+          "distractors_en": [
+            "green",
+            "gray",
+            "purple"
+          ],
+          "distractors_pt": [
+            "verde",
+            "cinza",
+            "roxo"
+          ],
+          "crossword_clue": "The color of the sky on a clear day"
+        },
+        {
+          "key": "green",
+          "en": "green",
+          "pt": "verde",
+          "part_of_speech": "adjective",
+          "emoji": "1f7e2",
+          "example_en": "Grass is green.",
+          "example_pt": "A grama é verde.",
+          "distractors_en": [
+            "yellow",
+            "blue",
+            "brown"
+          ],
+          "distractors_pt": [
+            "amarelo",
+            "azul",
+            "marrom"
+          ],
+          "crossword_clue": "The color of grass and leaves"
+        },
+        {
+          "key": "yellow",
+          "en": "yellow",
+          "pt": "amarelo",
+          "part_of_speech": "adjective",
+          "emoji": "1f7e1",
+          "example_en": "I have a yellow shirt.",
+          "example_pt": "Eu tenho uma camisa amarela.",
+          "distractors_en": [
+            "red",
+            "green",
+            "white"
+          ],
+          "distractors_pt": [
+            "vermelho",
+            "verde",
+            "branco"
+          ],
+          "crossword_clue": "The color of a banana"
+        },
+        {
+          "key": "black",
+          "en": "black",
+          "pt": "preto",
+          "part_of_speech": "adjective",
+          "emoji": "26ab",
+          "example_en": "My cat is black.",
+          "example_pt": "Meu gato é preto.",
+          "distractors_en": [
+            "white",
+            "gray",
+            "brown"
+          ],
+          "distractors_pt": [
+            "branco",
+            "cinza",
+            "marrom"
+          ],
+          "crossword_clue": "The color of the night sky"
+        },
+        {
+          "key": "white",
+          "en": "white",
+          "pt": "branco",
+          "part_of_speech": "adjective",
+          "emoji": "26aa",
+          "example_en": "Snow is white and cold.",
+          "example_pt": "A neve é branca e fria.",
+          "distractors_en": [
+            "black",
+            "gray",
+            "pink"
+          ],
+          "distractors_pt": [
+            "preto",
+            "cinza",
+            "rosa"
+          ],
+          "crossword_clue": "The color of milk and snow"
+        },
+        {
+          "key": "pink",
+          "en": "pink",
+          "pt": "rosa",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "She paints her room pink.",
+          "example_pt": "Ela pinta o quarto de rosa.",
+          "distractors_en": [
+            "red",
+            "purple",
+            "brown"
+          ],
+          "distractors_pt": [
+            "vermelho",
+            "roxo",
+            "marrom"
+          ],
+          "crossword_clue": "A light red color, like a flamingo"
+        },
+        {
+          "key": "brown",
+          "en": "brown",
+          "pt": "marrom",
+          "part_of_speech": "adjective",
+          "emoji": "1f7e4",
+          "example_en": "The table is brown.",
+          "example_pt": "A mesa é marrom.",
+          "distractors_en": [
+            "black",
+            "gray",
+            "green"
+          ],
+          "distractors_pt": [
+            "preto",
+            "cinza",
+            "verde"
+          ],
+          "crossword_clue": "The color of chocolate"
+        },
+        {
+          "key": "gray",
+          "en": "gray",
+          "pt": "cinza",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "The sky is gray before rain.",
+          "example_pt": "O céu fica cinza antes da chuva.",
+          "distractors_en": [
+            "white",
+            "black",
+            "blue"
+          ],
+          "distractors_pt": [
+            "branco",
+            "preto",
+            "azul"
+          ],
+          "crossword_clue": "The color of an elephant"
+        },
+        {
+          "key": "purple",
+          "en": "purple",
+          "pt": "roxo",
+          "part_of_speech": "adjective",
+          "emoji": "1f7e3",
+          "example_en": "Grapes can be purple.",
+          "example_pt": "As uvas podem ser roxas.",
+          "distractors_en": [
+            "pink",
+            "blue",
+            "red"
+          ],
+          "distractors_pt": [
+            "rosa",
+            "azul",
+            "vermelho"
+          ],
+          "crossword_clue": "A mix of red and blue"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s05-x1",
+          "position": 1,
+          "en": "The car is red.",
+          "pt": "O carro é vermelho.",
+          "target_word_key": "red"
+        },
+        {
+          "key": "l1-s05-x2",
+          "position": 2,
+          "en": "I like the blue dress.",
+          "pt": "Eu gosto do vestido azul.",
+          "target_word_key": "blue"
+        },
+        {
+          "key": "l1-s05-x3",
+          "position": 3,
+          "en": "Her eyes are green.",
+          "pt": "Os olhos dela são verdes.",
+          "target_word_key": "green"
+        },
+        {
+          "key": "l1-s05-x4",
+          "position": 4,
+          "en": "The house has a yellow door.",
+          "pt": "A casa tem uma porta amarela.",
+          "target_word_key": "yellow"
+        },
+        {
+          "key": "l1-s05-x5",
+          "position": 5,
+          "en": "My new shoes are black.",
+          "pt": "Meus sapatos novos são pretos.",
+          "target_word_key": "black"
+        }
+      ]
+    },
+    {
+      "key": "l1-s06",
+      "position": 6,
+      "title": "Corpo",
+      "words": [
+        {
+          "key": "head",
+          "en": "head",
+          "pt": "cabeça",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My head hurts.",
+          "example_pt": "Minha cabeça dói.",
+          "distractors_en": [
+            "neck",
+            "chest",
+            "back"
+          ],
+          "distractors_pt": [
+            "pescoço",
+            "peito",
+            "costas"
+          ],
+          "crossword_clue": "The top part of your body"
+        },
+        {
+          "key": "eye",
+          "en": "eye",
+          "pt": "olho",
+          "part_of_speech": "noun",
+          "emoji": "1f441",
+          "example_en": "I have something in my eye.",
+          "example_pt": "Tenho algo no meu olho.",
+          "distractors_en": [
+            "lip",
+            "cheek",
+            "chin"
+          ],
+          "distractors_pt": [
+            "lábio",
+            "bochecha",
+            "queixo"
+          ],
+          "crossword_clue": "You see with it"
+        },
+        {
+          "key": "ear",
+          "en": "ear",
+          "pt": "orelha",
+          "part_of_speech": "noun",
+          "emoji": "1f442",
+          "example_en": "He has a pen behind his ear.",
+          "example_pt": "Ele tem uma caneta atrás da orelha.",
+          "distractors_en": [
+            "lip",
+            "chin",
+            "cheek"
+          ],
+          "distractors_pt": [
+            "lábio",
+            "queixo",
+            "bochecha"
+          ],
+          "crossword_clue": "You hear with it"
+        },
+        {
+          "key": "nose",
+          "en": "nose",
+          "pt": "nariz",
+          "part_of_speech": "noun",
+          "emoji": "1f443",
+          "example_en": "The clown has a red nose.",
+          "example_pt": "O palhaço tem um nariz vermelho.",
+          "distractors_en": [
+            "chin",
+            "cheek",
+            "lip"
+          ],
+          "distractors_pt": [
+            "queixo",
+            "bochecha",
+            "lábio"
+          ],
+          "crossword_clue": "You smell with it"
+        },
+        {
+          "key": "mouth",
+          "en": "mouth",
+          "pt": "boca",
+          "part_of_speech": "noun",
+          "emoji": "1f444",
+          "example_en": "Open your mouth, please.",
+          "example_pt": "Abra a boca, por favor.",
+          "distractors_en": [
+            "throat",
+            "chin",
+            "cheek"
+          ],
+          "distractors_pt": [
+            "garganta",
+            "queixo",
+            "bochecha"
+          ],
+          "crossword_clue": "You eat and talk with it"
+        },
+        {
+          "key": "hand",
+          "en": "hand",
+          "pt": "mão",
+          "part_of_speech": "noun",
+          "emoji": "270b",
+          "example_en": "Raise your hand to ask.",
+          "example_pt": "Levante a mão para perguntar.",
+          "distractors_en": [
+            "wrist",
+            "elbow",
+            "thumb"
+          ],
+          "distractors_pt": [
+            "pulso",
+            "cotovelo",
+            "polegar"
+          ],
+          "crossword_clue": "It has five fingers"
+        },
+        {
+          "key": "foot",
+          "en": "foot",
+          "pt": "pé",
+          "part_of_speech": "noun",
+          "emoji": "1f9b6",
+          "example_en": "My left foot is cold.",
+          "example_pt": "Meu pé esquerdo está frio.",
+          "distractors_en": [
+            "toe",
+            "heel",
+            "ankle"
+          ],
+          "distractors_pt": [
+            "dedo do pé",
+            "calcanhar",
+            "tornozelo"
+          ],
+          "crossword_clue": "You stand and walk on it"
+        },
+        {
+          "key": "arm",
+          "en": "arm",
+          "pt": "braço",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Her arm is very strong.",
+          "example_pt": "O braço dela é muito forte.",
+          "distractors_en": [
+            "elbow",
+            "wrist",
+            "chest"
+          ],
+          "distractors_pt": [
+            "cotovelo",
+            "pulso",
+            "peito"
+          ],
+          "crossword_clue": "It goes from your shoulder to your hand"
+        },
+        {
+          "key": "leg",
+          "en": "leg",
+          "pt": "perna",
+          "part_of_speech": "noun",
+          "emoji": "1f9b5",
+          "example_en": "My leg hurts after the game.",
+          "example_pt": "Minha perna dói depois do jogo.",
+          "distractors_en": [
+            "hip",
+            "ankle",
+            "thigh"
+          ],
+          "distractors_pt": [
+            "quadril",
+            "tornozelo",
+            "coxa"
+          ],
+          "crossword_clue": "The body part between the hip and the foot"
+        },
+        {
+          "key": "tooth",
+          "en": "tooth",
+          "pt": "dente",
+          "part_of_speech": "noun",
+          "emoji": "1f9b7",
+          "example_en": "The baby has one tooth.",
+          "example_pt": "O bebê tem um dente.",
+          "distractors_en": [
+            "tongue",
+            "lip",
+            "gum"
+          ],
+          "distractors_pt": [
+            "língua",
+            "lábio",
+            "gengiva"
+          ],
+          "crossword_clue": "Small and white, you bite with it"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s06-x1",
+          "position": 1,
+          "en": "Give me your hand.",
+          "pt": "Me dê sua mão.",
+          "target_word_key": "hand"
+        },
+        {
+          "key": "l1-s06-x2",
+          "position": 2,
+          "en": "My nose is cold.",
+          "pt": "Meu nariz está frio.",
+          "target_word_key": "nose"
+        },
+        {
+          "key": "l1-s06-x3",
+          "position": 3,
+          "en": "Close your left eye.",
+          "pt": "Feche o olho esquerdo.",
+          "target_word_key": "eye"
+        },
+        {
+          "key": "l1-s06-x4",
+          "position": 4,
+          "en": "The dog has a big head.",
+          "pt": "O cachorro tem uma cabeça grande.",
+          "target_word_key": "head"
+        },
+        {
+          "key": "l1-s06-x5",
+          "position": 5,
+          "en": "Her mouth is very small.",
+          "pt": "A boca dela é muito pequena.",
+          "target_word_key": "mouth"
+        }
+      ]
+    },
+    {
+      "key": "l1-s07",
+      "position": 7,
+      "title": "Casa",
+      "words": [
+        {
+          "key": "house",
+          "en": "house",
+          "pt": "casa",
+          "part_of_speech": "noun",
+          "emoji": "1f3e0",
+          "example_en": "Their house is near the park.",
+          "example_pt": "A casa deles fica perto do parque.",
+          "distractors_en": [
+            "barn",
+            "tent",
+            "hut"
+          ],
+          "distractors_pt": [
+            "celeiro",
+            "barraca",
+            "cabana"
+          ],
+          "crossword_clue": "A building where a family lives"
+        },
+        {
+          "key": "door",
+          "en": "door",
+          "pt": "porta",
+          "part_of_speech": "noun",
+          "emoji": "1f6aa",
+          "example_en": "Please close the door.",
+          "example_pt": "Por favor, feche a porta.",
+          "distractors_en": [
+            "gate",
+            "wall",
+            "roof"
+          ],
+          "distractors_pt": [
+            "portão",
+            "parede",
+            "telhado"
+          ],
+          "crossword_clue": "You open it to go into a room"
+        },
+        {
+          "key": "window",
+          "en": "window",
+          "pt": "janela",
+          "part_of_speech": "noun",
+          "emoji": "1fa9f",
+          "example_en": "The cat looks out the window.",
+          "example_pt": "O gato olha pela janela.",
+          "distractors_en": [
+            "wall",
+            "roof",
+            "floor"
+          ],
+          "distractors_pt": [
+            "parede",
+            "telhado",
+            "chão"
+          ],
+          "crossword_clue": "Glass in a wall that lets light in"
+        },
+        {
+          "key": "bed",
+          "en": "bed",
+          "pt": "cama",
+          "part_of_speech": "noun",
+          "emoji": "1f6cf",
+          "example_en": "My bed is soft.",
+          "example_pt": "Minha cama é macia.",
+          "distractors_en": [
+            "bench",
+            "rug",
+            "desk"
+          ],
+          "distractors_pt": [
+            "banco",
+            "tapete",
+            "escrivaninha"
+          ],
+          "crossword_clue": "You sleep on it at night"
+        },
+        {
+          "key": "chair",
+          "en": "chair",
+          "pt": "cadeira",
+          "part_of_speech": "noun",
+          "emoji": "1fa91",
+          "example_en": "Sit on this chair.",
+          "example_pt": "Sente nesta cadeira.",
+          "distractors_en": [
+            "stool",
+            "bench",
+            "desk"
+          ],
+          "distractors_pt": [
+            "banquinho",
+            "banco",
+            "escrivaninha"
+          ],
+          "crossword_clue": "A seat with a back for one person"
+        },
+        {
+          "key": "table",
+          "en": "table",
+          "pt": "mesa",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Dinner is on the table.",
+          "example_pt": "O jantar está na mesa.",
+          "distractors_en": [
+            "shelf",
+            "stool",
+            "bench"
+          ],
+          "distractors_pt": [
+            "prateleira",
+            "banquinho",
+            "banco"
+          ],
+          "crossword_clue": "Furniture with four legs where you eat"
+        },
+        {
+          "key": "sofa",
+          "en": "sofa",
+          "pt": "sofá",
+          "part_of_speech": "noun",
+          "emoji": "1f6cb",
+          "example_en": "We watch TV on the sofa.",
+          "example_pt": "Nós assistimos TV no sofá.",
+          "distractors_en": [
+            "bench",
+            "stool",
+            "shelf"
+          ],
+          "distractors_pt": [
+            "banco",
+            "banquinho",
+            "prateleira"
+          ],
+          "crossword_clue": "A long soft seat for two or more people"
+        },
+        {
+          "key": "key",
+          "en": "key",
+          "pt": "chave",
+          "part_of_speech": "noun",
+          "emoji": "1f511",
+          "example_en": "I can't find my key.",
+          "example_pt": "Não consigo achar minha chave.",
+          "distractors_en": [
+            "lock",
+            "coin",
+            "ring"
+          ],
+          "distractors_pt": [
+            "cadeado",
+            "moeda",
+            "anel"
+          ],
+          "crossword_clue": "You use it to open a lock"
+        },
+        {
+          "key": "toilet",
+          "en": "toilet",
+          "pt": "privada",
+          "part_of_speech": "noun",
+          "emoji": "1f6bd",
+          "example_en": "The toilet is next to the shower.",
+          "example_pt": "A privada fica ao lado do chuveiro.",
+          "distractors_en": [
+            "sink",
+            "bathtub",
+            "mirror"
+          ],
+          "distractors_pt": [
+            "pia",
+            "banheira",
+            "espelho"
+          ],
+          "crossword_clue": "You flush it in the bathroom"
+        },
+        {
+          "key": "bedroom",
+          "en": "bedroom",
+          "pt": "quarto",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My bedroom is small.",
+          "example_pt": "Meu quarto é pequeno.",
+          "distractors_en": [
+            "kitchen",
+            "garage",
+            "hall"
+          ],
+          "distractors_pt": [
+            "cozinha",
+            "garagem",
+            "corredor"
+          ],
+          "crossword_clue": "The room where you sleep"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s07-x1",
+          "position": 1,
+          "en": "The door is open.",
+          "pt": "A porta está aberta.",
+          "target_word_key": "door"
+        },
+        {
+          "key": "l1-s07-x2",
+          "position": 2,
+          "en": "My house has two floors.",
+          "pt": "Minha casa tem dois andares.",
+          "target_word_key": "house"
+        },
+        {
+          "key": "l1-s07-x3",
+          "position": 3,
+          "en": "The window is very big.",
+          "pt": "A janela é muito grande.",
+          "target_word_key": "window"
+        },
+        {
+          "key": "l1-s07-x4",
+          "position": 4,
+          "en": "Where is my key?",
+          "pt": "Onde está minha chave?",
+          "target_word_key": "key"
+        },
+        {
+          "key": "l1-s07-x5",
+          "position": 5,
+          "en": "The cat sleeps on my bed.",
+          "pt": "O gato dorme na minha cama.",
+          "target_word_key": "bed"
+        }
+      ]
+    },
+    {
+      "key": "l1-s08",
+      "position": 8,
+      "title": "Roupas",
+      "words": [
+        {
+          "key": "shirt",
+          "en": "shirt",
+          "pt": "camisa",
+          "part_of_speech": "noun",
+          "emoji": "1f455",
+          "example_en": "He wears a white shirt.",
+          "example_pt": "Ele usa uma camisa branca.",
+          "distractors_en": [
+            "jacket",
+            "vest",
+            "sweater"
+          ],
+          "distractors_pt": [
+            "jaqueta",
+            "colete",
+            "suéter"
+          ],
+          "crossword_clue": "You wear it on the top part of your body"
+        },
+        {
+          "key": "pants",
+          "en": "pants",
+          "pt": "calça",
+          "part_of_speech": "noun",
+          "emoji": "1f456",
+          "example_en": "These pants are too long.",
+          "example_pt": "Esta calça é comprida demais.",
+          "distractors_en": [
+            "shorts",
+            "boots",
+            "tights"
+          ],
+          "distractors_pt": [
+            "bermuda",
+            "botas",
+            "meia-calça"
+          ],
+          "crossword_clue": "You wear them on your legs"
+        },
+        {
+          "key": "dress",
+          "en": "dress",
+          "pt": "vestido",
+          "part_of_speech": "noun",
+          "emoji": "1f457",
+          "example_en": "She has a beautiful dress.",
+          "example_pt": "Ela tem um vestido lindo.",
+          "distractors_en": [
+            "blouse",
+            "jacket",
+            "robe"
+          ],
+          "distractors_pt": [
+            "blusa",
+            "jaqueta",
+            "roupão"
+          ],
+          "crossword_clue": "Top and skirt in one piece of clothing"
+        },
+        {
+          "key": "shoe",
+          "en": "shoe",
+          "pt": "sapato",
+          "part_of_speech": "noun",
+          "emoji": "1f45e",
+          "example_en": "My shoe is wet.",
+          "example_pt": "Meu sapato está molhado.",
+          "distractors_en": [
+            "boot",
+            "slipper",
+            "sandal"
+          ],
+          "distractors_pt": [
+            "bota",
+            "chinelo",
+            "sandália"
+          ],
+          "crossword_clue": "You wear it on your foot"
+        },
+        {
+          "key": "hat",
+          "en": "hat",
+          "pt": "chapéu",
+          "part_of_speech": "noun",
+          "emoji": "1f452",
+          "example_en": "Wear a hat in the sun.",
+          "example_pt": "Use um chapéu no sol.",
+          "distractors_en": [
+            "helmet",
+            "hood",
+            "crown"
+          ],
+          "distractors_pt": [
+            "capacete",
+            "capuz",
+            "coroa"
+          ],
+          "crossword_clue": "You wear it on your head"
+        },
+        {
+          "key": "sock",
+          "en": "sock",
+          "pt": "meia",
+          "part_of_speech": "noun",
+          "emoji": "1f9e6",
+          "example_en": "I can't find my other sock.",
+          "example_pt": "Não acho minha outra meia.",
+          "distractors_en": [
+            "boot",
+            "slipper",
+            "belt"
+          ],
+          "distractors_pt": [
+            "bota",
+            "chinelo",
+            "cinto"
+          ],
+          "crossword_clue": "You wear it under your shoe"
+        },
+        {
+          "key": "coat",
+          "en": "coat",
+          "pt": "casaco",
+          "part_of_speech": "noun",
+          "emoji": "1f9e5",
+          "example_en": "Take your coat, it is cold.",
+          "example_pt": "Leve seu casaco, está frio.",
+          "distractors_en": [
+            "vest",
+            "belt",
+            "robe"
+          ],
+          "distractors_pt": [
+            "colete",
+            "cinto",
+            "roupão"
+          ],
+          "crossword_clue": "Warm clothes you wear over others in winter"
+        },
+        {
+          "key": "scarf",
+          "en": "scarf",
+          "pt": "cachecol",
+          "part_of_speech": "noun",
+          "emoji": "1f9e3",
+          "example_en": "Her scarf is long and red.",
+          "example_pt": "O cachecol dela é longo e vermelho.",
+          "distractors_en": [
+            "belt",
+            "tie",
+            "hood"
+          ],
+          "distractors_pt": [
+            "cinto",
+            "gravata",
+            "capuz"
+          ],
+          "crossword_clue": "You wear it around your neck in winter"
+        },
+        {
+          "key": "glove",
+          "en": "glove",
+          "pt": "luva",
+          "part_of_speech": "noun",
+          "emoji": "1f9e4",
+          "example_en": "Put a glove on each hand.",
+          "example_pt": "Coloque uma luva em cada mão.",
+          "distractors_en": [
+            "ring",
+            "sock",
+            "sleeve"
+          ],
+          "distractors_pt": [
+            "anel",
+            "meia",
+            "manga"
+          ],
+          "crossword_clue": "You wear it on your hand"
+        },
+        {
+          "key": "skirt",
+          "en": "skirt",
+          "pt": "saia",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "She wears a short skirt.",
+          "example_pt": "Ela usa uma saia curta.",
+          "distractors_en": [
+            "blouse",
+            "shorts",
+            "apron"
+          ],
+          "distractors_pt": [
+            "blusa",
+            "bermuda",
+            "avental"
+          ],
+          "crossword_clue": "Clothes from the waist down, with no legs"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s08-x1",
+          "position": 1,
+          "en": "I like your new hat.",
+          "pt": "Eu gosto do seu chapéu novo.",
+          "target_word_key": "hat"
+        },
+        {
+          "key": "l1-s08-x2",
+          "position": 2,
+          "en": "This dress is too big.",
+          "pt": "Este vestido é grande demais.",
+          "target_word_key": "dress"
+        },
+        {
+          "key": "l1-s08-x3",
+          "position": 3,
+          "en": "Where is my other shoe?",
+          "pt": "Onde está meu outro sapato?",
+          "target_word_key": "shoe"
+        },
+        {
+          "key": "l1-s08-x4",
+          "position": 4,
+          "en": "His shirt is very clean.",
+          "pt": "A camisa dele está muito limpa.",
+          "target_word_key": "shirt"
+        },
+        {
+          "key": "l1-s08-x5",
+          "position": 5,
+          "en": "Your coat is on the chair.",
+          "pt": "Seu casaco está na cadeira.",
+          "target_word_key": "coat"
+        }
+      ]
+    },
+    {
+      "key": "l1-s09",
+      "position": 9,
+      "title": "Escola",
+      "words": [
+        {
+          "key": "book",
+          "en": "book",
+          "pt": "livro",
+          "part_of_speech": "noun",
+          "emoji": "1f4d6",
+          "example_en": "I read a book every week.",
+          "example_pt": "Eu leio um livro toda semana.",
+          "distractors_en": [
+            "magazine",
+            "notebook",
+            "map"
+          ],
+          "distractors_pt": [
+            "revista",
+            "caderno",
+            "mapa"
+          ],
+          "crossword_clue": "It has many pages for you to read"
+        },
+        {
+          "key": "pen",
+          "en": "pen",
+          "pt": "caneta",
+          "part_of_speech": "noun",
+          "emoji": "1f58a",
+          "example_en": "Can I use your pen?",
+          "example_pt": "Posso usar sua caneta?",
+          "distractors_en": [
+            "marker",
+            "chalk",
+            "brush"
+          ],
+          "distractors_pt": [
+            "marcador",
+            "giz",
+            "pincel"
+          ],
+          "crossword_clue": "You write with it in ink"
+        },
+        {
+          "key": "pencil",
+          "en": "pencil",
+          "pt": "lápis",
+          "part_of_speech": "noun",
+          "emoji": "270f",
+          "example_en": "Write your name with a pencil.",
+          "example_pt": "Escreva seu nome a lápis.",
+          "distractors_en": [
+            "crayon",
+            "chalk",
+            "marker"
+          ],
+          "distractors_pt": [
+            "giz de cera",
+            "giz",
+            "marcador"
+          ],
+          "crossword_clue": "You write with it and can erase it"
+        },
+        {
+          "key": "school",
+          "en": "school",
+          "pt": "escola",
+          "part_of_speech": "noun",
+          "emoji": "1f3eb",
+          "example_en": "Our school has a big library.",
+          "example_pt": "Nossa escola tem uma biblioteca grande.",
+          "distractors_en": [
+            "office",
+            "store",
+            "museum"
+          ],
+          "distractors_pt": [
+            "escritório",
+            "loja",
+            "museu"
+          ],
+          "crossword_clue": "Children go there to learn"
+        },
+        {
+          "key": "teacher",
+          "en": "teacher",
+          "pt": "professor",
+          "part_of_speech": "noun",
+          "emoji": "1f9d1-200d-1f3eb",
+          "example_en": "Our teacher is very kind.",
+          "example_pt": "Nossa professora é muito gentil.",
+          "distractors_en": [
+            "nurse",
+            "pilot",
+            "cook"
+          ],
+          "distractors_pt": [
+            "enfermeiro",
+            "piloto",
+            "cozinheiro"
+          ],
+          "crossword_clue": "The person who gives the class"
+        },
+        {
+          "key": "student",
+          "en": "student",
+          "pt": "aluno",
+          "part_of_speech": "noun",
+          "emoji": "1f9d1-200d-1f393",
+          "example_en": "Each student has a desk.",
+          "example_pt": "Cada aluno tem uma carteira.",
+          "distractors_en": [
+            "doctor",
+            "driver",
+            "farmer"
+          ],
+          "distractors_pt": [
+            "médico",
+            "motorista",
+            "fazendeiro"
+          ],
+          "crossword_clue": "A person who learns at school"
+        },
+        {
+          "key": "homework",
+          "en": "homework",
+          "pt": "lição de casa",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I do my homework after lunch.",
+          "example_pt": "Eu faço a lição de casa depois do almoço.",
+          "distractors_en": [
+            "recess",
+            "exam",
+            "uniform"
+          ],
+          "distractors_pt": [
+            "recreio",
+            "prova",
+            "uniforme"
+          ],
+          "crossword_clue": "School work that you do at home"
+        },
+        {
+          "key": "ruler",
+          "en": "ruler",
+          "pt": "régua",
+          "part_of_speech": "noun",
+          "emoji": "1f4cf",
+          "example_en": "Draw a line with a ruler.",
+          "example_pt": "Desenhe uma linha com uma régua.",
+          "distractors_en": [
+            "eraser",
+            "stapler",
+            "glue"
+          ],
+          "distractors_pt": [
+            "borracha",
+            "grampeador",
+            "cola"
+          ],
+          "crossword_clue": "You use it to draw straight lines"
+        },
+        {
+          "key": "backpack",
+          "en": "backpack",
+          "pt": "mochila",
+          "part_of_speech": "noun",
+          "emoji": "1f392",
+          "example_en": "My backpack is very heavy.",
+          "example_pt": "Minha mochila está muito pesada.",
+          "distractors_en": [
+            "purse",
+            "basket",
+            "wallet"
+          ],
+          "distractors_pt": [
+            "bolsa",
+            "cesta",
+            "carteira"
+          ],
+          "crossword_clue": "A bag you carry on your back"
+        },
+        {
+          "key": "class",
+          "en": "class",
+          "pt": "aula",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our English class starts at nine.",
+          "example_pt": "Nossa aula de inglês começa às nove.",
+          "distractors_en": [
+            "break",
+            "test",
+            "trip"
+          ],
+          "distractors_pt": [
+            "intervalo",
+            "teste",
+            "passeio"
+          ],
+          "crossword_clue": "A lesson at school"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s09-x1",
+          "position": 1,
+          "en": "Open your book.",
+          "pt": "Abra seu livro.",
+          "target_word_key": "book"
+        },
+        {
+          "key": "l1-s09-x2",
+          "position": 2,
+          "en": "The teacher has a red pen.",
+          "pt": "O professor tem uma caneta vermelha.",
+          "target_word_key": "pen"
+        },
+        {
+          "key": "l1-s09-x3",
+          "position": 3,
+          "en": "My school is near my house.",
+          "pt": "Minha escola fica perto da minha casa.",
+          "target_word_key": "school"
+        },
+        {
+          "key": "l1-s09-x4",
+          "position": 4,
+          "en": "This pencil is not mine.",
+          "pt": "Este lápis não é meu.",
+          "target_word_key": "pencil"
+        },
+        {
+          "key": "l1-s09-x5",
+          "position": 5,
+          "en": "The class is very good.",
+          "pt": "A aula é muito boa.",
+          "target_word_key": "class"
+        }
+      ]
+    },
+    {
+      "key": "l1-s10",
+      "position": 10,
+      "title": "Natureza e clima",
+      "words": [
+        {
+          "key": "sun",
+          "en": "sun",
+          "pt": "sol",
+          "part_of_speech": "noun",
+          "emoji": "2600",
+          "example_en": "The sun is hot today.",
+          "example_pt": "O sol está quente hoje.",
+          "distractors_en": [
+            "moon",
+            "star",
+            "sky"
+          ],
+          "distractors_pt": [
+            "lua",
+            "estrela",
+            "céu"
+          ],
+          "crossword_clue": "The big star we see during the day"
+        },
+        {
+          "key": "moon",
+          "en": "moon",
+          "pt": "lua",
+          "part_of_speech": "noun",
+          "emoji": "1f319",
+          "example_en": "The moon is full tonight.",
+          "example_pt": "A lua está cheia hoje à noite.",
+          "distractors_en": [
+            "sun",
+            "star",
+            "planet"
+          ],
+          "distractors_pt": [
+            "sol",
+            "estrela",
+            "planeta"
+          ],
+          "crossword_clue": "It shines in the sky at night"
+        },
+        {
+          "key": "star",
+          "en": "star",
+          "pt": "estrela",
+          "part_of_speech": "noun",
+          "emoji": "2b50",
+          "example_en": "I can see a bright star.",
+          "example_pt": "Eu consigo ver uma estrela brilhante.",
+          "distractors_en": [
+            "moon",
+            "cloud",
+            "comet"
+          ],
+          "distractors_pt": [
+            "lua",
+            "nuvem",
+            "cometa"
+          ],
+          "crossword_clue": "A small light in the night sky"
+        },
+        {
+          "key": "rain",
+          "en": "rain",
+          "pt": "chuva",
+          "part_of_speech": "noun",
+          "emoji": "1f327",
+          "example_en": "I love the sound of rain.",
+          "example_pt": "Eu adoro o som da chuva.",
+          "distractors_en": [
+            "snow",
+            "wind",
+            "fog"
+          ],
+          "distractors_pt": [
+            "neve",
+            "vento",
+            "neblina"
+          ],
+          "crossword_clue": "Water that falls from clouds"
+        },
+        {
+          "key": "cloud",
+          "en": "cloud",
+          "pt": "nuvem",
+          "part_of_speech": "noun",
+          "emoji": "2601",
+          "example_en": "That cloud looks like a dog.",
+          "example_pt": "Aquela nuvem parece um cachorro.",
+          "distractors_en": [
+            "fog",
+            "smoke",
+            "storm"
+          ],
+          "distractors_pt": [
+            "neblina",
+            "fumaça",
+            "tempestade"
+          ],
+          "crossword_clue": "A white or gray shape in the sky"
+        },
+        {
+          "key": "snow",
+          "en": "snow",
+          "pt": "neve",
+          "part_of_speech": "noun",
+          "emoji": "1f328",
+          "example_en": "Kids play in the snow.",
+          "example_pt": "As crianças brincam na neve.",
+          "distractors_en": [
+            "rain",
+            "ice",
+            "hail"
+          ],
+          "distractors_pt": [
+            "chuva",
+            "gelo",
+            "granizo"
+          ],
+          "crossword_clue": "Cold white flakes that fall in winter"
+        },
+        {
+          "key": "tree",
+          "en": "tree",
+          "pt": "árvore",
+          "part_of_speech": "noun",
+          "emoji": "1f333",
+          "example_en": "A bird lives in that tree.",
+          "example_pt": "Um pássaro mora naquela árvore.",
+          "distractors_en": [
+            "bush",
+            "grass",
+            "plant"
+          ],
+          "distractors_pt": [
+            "arbusto",
+            "grama",
+            "planta"
+          ],
+          "crossword_clue": "A tall plant with a trunk and leaves"
+        },
+        {
+          "key": "flower",
+          "en": "flower",
+          "pt": "flor",
+          "part_of_speech": "noun",
+          "emoji": "1f337",
+          "example_en": "She gives me a flower.",
+          "example_pt": "Ela me dá uma flor.",
+          "distractors_en": [
+            "leaf",
+            "seed",
+            "grass"
+          ],
+          "distractors_pt": [
+            "folha",
+            "semente",
+            "grama"
+          ],
+          "crossword_clue": "The colorful part of a plant"
+        },
+        {
+          "key": "sea",
+          "en": "sea",
+          "pt": "mar",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The sea is blue and calm.",
+          "example_pt": "O mar está azul e calmo.",
+          "distractors_en": [
+            "lake",
+            "river",
+            "pool"
+          ],
+          "distractors_pt": [
+            "lago",
+            "rio",
+            "piscina"
+          ],
+          "crossword_clue": "A big area of salt water"
+        },
+        {
+          "key": "wind",
+          "en": "wind",
+          "pt": "vento",
+          "part_of_speech": "noun",
+          "emoji": "1f32c",
+          "example_en": "The wind is very strong.",
+          "example_pt": "O vento está muito forte.",
+          "distractors_en": [
+            "rain",
+            "fog",
+            "heat"
+          ],
+          "distractors_pt": [
+            "chuva",
+            "neblina",
+            "calor"
+          ],
+          "crossword_clue": "Moving air that you can feel"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s10-x1",
+          "position": 1,
+          "en": "The sun is very hot.",
+          "pt": "O sol está muito quente.",
+          "target_word_key": "sun"
+        },
+        {
+          "key": "l1-s10-x2",
+          "position": 2,
+          "en": "Look at the moon!",
+          "pt": "Olhe a lua!",
+          "target_word_key": "moon"
+        },
+        {
+          "key": "l1-s10-x3",
+          "position": 3,
+          "en": "The flower is yellow.",
+          "pt": "A flor é amarela.",
+          "target_word_key": "flower"
+        },
+        {
+          "key": "l1-s10-x4",
+          "position": 4,
+          "en": "That tree is very old.",
+          "pt": "Aquela árvore é muito velha.",
+          "target_word_key": "tree"
+        },
+        {
+          "key": "l1-s10-x5",
+          "position": 5,
+          "en": "I like the snow.",
+          "pt": "Eu gosto da neve.",
+          "target_word_key": "snow"
+        }
+      ]
+    },
+    {
+      "key": "l1-s11",
+      "position": 11,
+      "title": "Ações do dia a dia",
+      "words": [
+        {
+          "key": "eat",
+          "en": "eat",
+          "pt": "comer",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "We eat dinner at eight.",
+          "example_pt": "Nós comemos o jantar às oito.",
+          "distractors_en": [
+            "drink",
+            "cook",
+            "sell"
+          ],
+          "distractors_pt": [
+            "beber",
+            "cozinhar",
+            "vender"
+          ],
+          "crossword_clue": "Put food in your mouth"
+        },
+        {
+          "key": "drink",
+          "en": "drink",
+          "pt": "beber",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Drink a lot of water.",
+          "example_pt": "Beba bastante água.",
+          "distractors_en": [
+            "eat",
+            "pour",
+            "taste"
+          ],
+          "distractors_pt": [
+            "comer",
+            "servir",
+            "provar"
+          ],
+          "crossword_clue": "What you do with juice or water"
+        },
+        {
+          "key": "sleep",
+          "en": "sleep",
+          "pt": "dormir",
+          "part_of_speech": "verb",
+          "emoji": "1f634",
+          "example_en": "Babies sleep a lot.",
+          "example_pt": "Bebês dormem muito.",
+          "distractors_en": [
+            "dream",
+            "sit",
+            "wait"
+          ],
+          "distractors_pt": [
+            "sonhar",
+            "sentar",
+            "esperar"
+          ],
+          "crossword_clue": "What you do in bed at night"
+        },
+        {
+          "key": "run",
+          "en": "run",
+          "pt": "correr",
+          "part_of_speech": "verb",
+          "emoji": "1f3c3",
+          "example_en": "I run in the park.",
+          "example_pt": "Eu corro no parque.",
+          "distractors_en": [
+            "jump",
+            "swim",
+            "walk"
+          ],
+          "distractors_pt": [
+            "pular",
+            "nadar",
+            "andar"
+          ],
+          "crossword_clue": "Move very fast on your feet"
+        },
+        {
+          "key": "walk",
+          "en": "walk",
+          "pt": "andar",
+          "part_of_speech": "verb",
+          "emoji": "1f6b6",
+          "example_en": "I walk to school.",
+          "example_pt": "Eu ando até a escola.",
+          "distractors_en": [
+            "run",
+            "jump",
+            "crawl"
+          ],
+          "distractors_pt": [
+            "correr",
+            "pular",
+            "engatinhar"
+          ],
+          "crossword_clue": "Move on foot, but not fast"
+        },
+        {
+          "key": "swim",
+          "en": "swim",
+          "pt": "nadar",
+          "part_of_speech": "verb",
+          "emoji": "1f3ca",
+          "example_en": "Fish swim in the sea.",
+          "example_pt": "Os peixes nadam no mar.",
+          "distractors_en": [
+            "dive",
+            "float",
+            "sail"
+          ],
+          "distractors_pt": [
+            "mergulhar",
+            "boiar",
+            "velejar"
+          ],
+          "crossword_clue": "Move in water with your arms and legs"
+        },
+        {
+          "key": "read",
+          "en": "read",
+          "pt": "ler",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I read before bed.",
+          "example_pt": "Eu leio antes de dormir.",
+          "distractors_en": [
+            "write",
+            "draw",
+            "sing"
+          ],
+          "distractors_pt": [
+            "escrever",
+            "desenhar",
+            "cantar"
+          ],
+          "crossword_clue": "What you do with a book"
+        },
+        {
+          "key": "write",
+          "en": "write",
+          "pt": "escrever",
+          "part_of_speech": "verb",
+          "emoji": "270d",
+          "example_en": "Write your name here.",
+          "example_pt": "Escreva seu nome aqui.",
+          "distractors_en": [
+            "read",
+            "draw",
+            "paint"
+          ],
+          "distractors_pt": [
+            "ler",
+            "desenhar",
+            "pintar"
+          ],
+          "crossword_clue": "Put words on paper with a pen"
+        },
+        {
+          "key": "cook",
+          "en": "cook",
+          "pt": "cozinhar",
+          "part_of_speech": "verb",
+          "emoji": "1f373",
+          "example_en": "My dad likes to cook.",
+          "example_pt": "Meu pai gosta de cozinhar.",
+          "distractors_en": [
+            "clean",
+            "serve",
+            "shop"
+          ],
+          "distractors_pt": [
+            "limpar",
+            "servir",
+            "fazer compras"
+          ],
+          "crossword_clue": "Make food hot and ready to eat"
+        },
+        {
+          "key": "sit",
+          "en": "sit",
+          "pt": "sentar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Please sit here.",
+          "example_pt": "Por favor, sente aqui.",
+          "distractors_en": [
+            "stand",
+            "lie",
+            "kneel"
+          ],
+          "distractors_pt": [
+            "ficar de pé",
+            "deitar",
+            "ajoelhar"
+          ],
+          "crossword_clue": "Rest on a chair"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s11-x1",
+          "position": 1,
+          "en": "I eat a lot of fruit.",
+          "pt": "Eu como muita fruta.",
+          "target_word_key": "eat"
+        },
+        {
+          "key": "l1-s11-x2",
+          "position": 2,
+          "en": "Cats sleep all day.",
+          "pt": "Gatos dormem o dia todo.",
+          "target_word_key": "sleep"
+        },
+        {
+          "key": "l1-s11-x3",
+          "position": 3,
+          "en": "Can you swim?",
+          "pt": "Você sabe nadar?",
+          "target_word_key": "swim"
+        },
+        {
+          "key": "l1-s11-x4",
+          "position": 4,
+          "en": "They read a lot of books.",
+          "pt": "Eles leem muitos livros.",
+          "target_word_key": "read"
+        },
+        {
+          "key": "l1-s11-x5",
+          "position": 5,
+          "en": "Let's cook pasta.",
+          "pt": "Vamos cozinhar macarrão.",
+          "target_word_key": "cook"
+        }
+      ]
+    },
+    {
+      "key": "l1-s12",
+      "position": 12,
+      "title": "Pessoas e cumprimentos",
+      "words": [
+        {
+          "key": "hello",
+          "en": "hello",
+          "pt": "olá",
+          "part_of_speech": "interjection",
+          "emoji": null,
+          "example_en": "Hello, how are you?",
+          "example_pt": "Olá, como vai você?",
+          "distractors_en": [
+            "goodbye",
+            "sorry",
+            "wow"
+          ],
+          "distractors_pt": [
+            "adeus",
+            "desculpa",
+            "nossa"
+          ],
+          "crossword_clue": "A word you say when you meet someone"
+        },
+        {
+          "key": "bye",
+          "en": "bye",
+          "pt": "tchau",
+          "part_of_speech": "interjection",
+          "emoji": null,
+          "example_en": "Bye, see you tomorrow!",
+          "example_pt": "Tchau, até amanhã!",
+          "distractors_en": [
+            "hi",
+            "welcome",
+            "sorry"
+          ],
+          "distractors_pt": [
+            "oi",
+            "bem-vindo",
+            "desculpa"
+          ],
+          "crossword_clue": "A word you say when you leave"
+        },
+        {
+          "key": "please",
+          "en": "please",
+          "pt": "por favor",
+          "part_of_speech": "adverb",
+          "emoji": null,
+          "example_en": "Close the window, please.",
+          "example_pt": "Feche a janela, por favor.",
+          "distractors_en": [
+            "maybe",
+            "again",
+            "soon"
+          ],
+          "distractors_pt": [
+            "talvez",
+            "de novo",
+            "logo"
+          ],
+          "crossword_clue": "A polite word to ask for something"
+        },
+        {
+          "key": "thanks",
+          "en": "thanks",
+          "pt": "obrigado",
+          "part_of_speech": "interjection",
+          "emoji": null,
+          "example_en": "Thanks for the gift.",
+          "example_pt": "Obrigado pelo presente.",
+          "distractors_en": [
+            "sorry",
+            "hello",
+            "oops"
+          ],
+          "distractors_pt": [
+            "desculpa",
+            "olá",
+            "ops"
+          ],
+          "crossword_clue": "What you say when someone helps you"
+        },
+        {
+          "key": "man",
+          "en": "man",
+          "pt": "homem",
+          "part_of_speech": "noun",
+          "emoji": "1f468",
+          "example_en": "That man is my uncle.",
+          "example_pt": "Aquele homem é meu tio.",
+          "distractors_en": [
+            "lady",
+            "aunt",
+            "kid"
+          ],
+          "distractors_pt": [
+            "senhora",
+            "tia",
+            "criança"
+          ],
+          "crossword_clue": "An adult male person"
+        },
+        {
+          "key": "woman",
+          "en": "woman",
+          "pt": "mulher",
+          "part_of_speech": "noun",
+          "emoji": "1f469",
+          "example_en": "The woman at the door is my aunt.",
+          "example_pt": "A mulher na porta é minha tia.",
+          "distractors_en": [
+            "man",
+            "boy",
+            "uncle"
+          ],
+          "distractors_pt": [
+            "homem",
+            "menino",
+            "tio"
+          ],
+          "crossword_clue": "An adult female person"
+        },
+        {
+          "key": "boy",
+          "en": "boy",
+          "pt": "menino",
+          "part_of_speech": "noun",
+          "emoji": "1f466",
+          "example_en": "The boy has a red ball.",
+          "example_pt": "O menino tem uma bola vermelha.",
+          "distractors_en": [
+            "girl",
+            "man",
+            "baby"
+          ],
+          "distractors_pt": [
+            "menina",
+            "homem",
+            "bebê"
+          ],
+          "crossword_clue": "A young male child"
+        },
+        {
+          "key": "girl",
+          "en": "girl",
+          "pt": "menina",
+          "part_of_speech": "noun",
+          "emoji": "1f467",
+          "example_en": "That girl is my friend.",
+          "example_pt": "Aquela menina é minha amiga.",
+          "distractors_en": [
+            "boy",
+            "lady",
+            "baby"
+          ],
+          "distractors_pt": [
+            "menino",
+            "senhora",
+            "bebê"
+          ],
+          "crossword_clue": "A young female child"
+        },
+        {
+          "key": "friend",
+          "en": "friend",
+          "pt": "amigo",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Tom is my best friend.",
+          "example_pt": "Tom é meu melhor amigo.",
+          "distractors_en": [
+            "enemy",
+            "stranger",
+            "cousin"
+          ],
+          "distractors_pt": [
+            "inimigo",
+            "estranho",
+            "primo"
+          ],
+          "crossword_clue": "A person you like and trust"
+        },
+        {
+          "key": "smile",
+          "en": "smile",
+          "pt": "sorrir",
+          "part_of_speech": "verb",
+          "emoji": "1f60a",
+          "example_en": "Smile for the photo!",
+          "example_pt": "Sorria para a foto!",
+          "distractors_en": [
+            "cry",
+            "shout",
+            "yawn"
+          ],
+          "distractors_pt": [
+            "chorar",
+            "gritar",
+            "bocejar"
+          ],
+          "crossword_clue": "Show you are happy with your lips"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l1-s12-x1",
+          "position": 1,
+          "en": "Hello, my name is Ana.",
+          "pt": "Olá, meu nome é Ana.",
+          "target_word_key": "hello"
+        },
+        {
+          "key": "l1-s12-x2",
+          "position": 2,
+          "en": "That man is very tall.",
+          "pt": "Aquele homem é muito alto.",
+          "target_word_key": "man"
+        },
+        {
+          "key": "l1-s12-x3",
+          "position": 3,
+          "en": "The girl has a blue bag.",
+          "pt": "A menina tem uma bolsa azul.",
+          "target_word_key": "girl"
+        },
+        {
+          "key": "l1-s12-x4",
+          "position": 4,
+          "en": "Thanks for the help!",
+          "pt": "Obrigado pela ajuda!",
+          "target_word_key": "thanks"
+        },
+        {
+          "key": "l1-s12-x5",
+          "position": 5,
+          "en": "He is a good friend.",
+          "pt": "Ele é um bom amigo.",
+          "target_word_key": "friend"
+        }
+      ]
+    }
+  ]
+}
