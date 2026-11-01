@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Espécime tipográfico BitEnglish</title>
+<link rel="stylesheet" href="../../../../../src/styles/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;600;700&display=swap">
+<style>
+  body { margin: 0; background: var(--bt-color-bg-canvas); color: var(--bt-color-fg-default); font-family: var(--bt-font-family-body); }
+  main { padding: 32px; max-width: 1080px; }
+  .kicker { font: var(--bt-typography-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--bt-color-fg-muted); margin: 0 0 8px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--bt-color-border-default); }
+  .meta { font: var(--bt-typography-caption); color: var(--bt-color-fg-muted); }
+  .meta b { display: block; font: var(--bt-typography-label); color: var(--bt-color-fg-default); }
+  .cover { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  .card { background: var(--bt-color-bg-surface); border: 1px solid var(--bt-color-border-default); border-radius: var(--bt-radius-card); box-shadow: var(--bt-shadow-pixel-sm); padding: var(--bt-space-card-padding); }
+  .glyphs { font-size: 28px; line-height: 1.5; word-spacing: 6px; margin: 8px 0 0; }
+  .px { font-family: var(--bt-font-family-display); }
+  .nu { font-family: var(--bt-font-family-body); }
+  .check { font: var(--bt-typography-body-sm); color: var(--bt-color-fg-success); margin-top: 8px; }
+  .check.fail { color: var(--bt-color-fg-danger); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Tipografia · BitEnglish</p>
+  <div style="font: var(--bt-typography-display)">Inglês de verdade, um bit por dia.</div>
+  <p style="font: var(--bt-typography-body-lg); color: var(--bt-color-fg-muted); margin: 8px 0 0">Pixelify Sans para títulos, números e HUD. Nunito para todo o resto. Ambas SIL OFL 1.1.</p>
+
+  <div class="cover">
+    <div class="card">
+      <p class="kicker">Pixelify Sans — display</p>
+      <p class="glyphs px" id="g1"></p>
+      <div class="check" id="c1"></div>
+    </div>
+    <div class="card">
+      <p class="kicker">Nunito — texto</p>
+      <p class="glyphs nu" id="g2"></p>
+      <div class="check" id="c2"></div>
+    </div>
+  </div>
+
+  <div id="scale"></div>
+</main>
+<script>
+  const SET = 'á à â ã é ê í ó ô õ ú ü ç Á À Â Ã É Ê Í Ó Ô Õ Ú Ü Ç 0 1 2 3 4 5 6 7 8 9 . , ; : ! ? … ( ) [ ] / – — " “ ” ‘ ’ « » @ # % & + = R$ º ª';
+  document.getElementById('g1').textContent = SET;
+  document.getElementById('g2').textContent = SET;
+  const levels = [
+    ['display', 'Inglês de verdade.'], ['h1', 'Turmas e ranking'], ['h2', 'Nível 2 · Etapa 5'],
+    ['h3', 'Meta do dia concluída'], ['title', 'Revisões pendentes'],
+    ['body-lg', 'Você está a 3 palavras de concluir a etapa. Que tal mais uma rodada?'],
+    ['body', 'Ação, atenção e constância: jogue um pouco por dia e veja o vocabulário crescer. Não precisa ser perfeito.'],
+    ['body-sm', 'Sequência protegida: você ganhou um protetor por jogar 7 dias seguidos.'],
+    ['caption', 'Atualizado há 2 min · Turma Relâmpago'],
+    ['label', 'Código da turma'], ['button', 'Continuar'],
+    ['number-xl', '1.250'], ['number-lg', '+50 XP'], ['number', '12 dias'], ['number-sm', '8.420 XP'],
+  ];
+  const cs = getComputedStyle(document.documentElement);
+  const v = (n, p) => cs.getPropertyValue(`--bt-typography-${n}-${p}`).trim();
+  const wrap = document.getElementById('scale');
+  for (const [n, text] of levels) {
+    const fam = /pixelify/i.test(v(n, 'font-family')) ? 'Pixelify Sans' : 'Nunito';
+    const row = document.createElement('div');
+    row.className = 'row';
+    const rem = parseFloat(v(n, 'font-size'));
+    row.innerHTML = `<div class="meta"><b>typography.${n}</b>${fam} · ${rem * 16}px / ${v(n, 'line-height')} · peso ${v(n, 'font-weight')} · tracking ${v(n, 'letter-spacing')}</div>` +
+      `<div style="font: var(--bt-typography-${n}); letter-spacing: var(--bt-typography-${n}-letter-spacing)">${text}</div>`;
+    wrap.append(row);
+  }
+  // Cobertura: o glifo vem da fonte da marca se a largura não muda quando o fallback muda (monospace × serif).
+  async function coverage(family, weight, el) {
+    await document.fonts.load(`${weight} 40px "${family}"`, SET);
+    const ctx = document.createElement('canvas').getContext('2d');
+    const chars = [...SET.replace(/\s/g, '').replace('R$', 'R$')];
+    const missing = [];
+    for (const ch of chars) {
+      ctx.font = `${weight} 40px "${family}", monospace`; const a = ctx.measureText(ch).width;
+      ctx.font = `${weight} 40px "${family}", serif`; const b = ctx.measureText(ch).width;
+      if (Math.abs(a - b) > 0.01) missing.push(ch);
+    }
+    el.textContent = missing.length ? `Faltando na fonte: ${missing.join(' ')}` : `${chars.length} glifos verificados: todos vêm de ${family}.`;
+    if (missing.length) el.classList.add('fail');
+    console.log(family, missing.length ? 'FALTANDO ' + missing.join('') : 'cobertura completa', chars.length);
+  }
+  document.fonts.ready.then(() => Promise.all([
+    coverage('Pixelify Sans', 700, document.getElementById('c1')),
+    coverage('Nunito', 400, document.getElementById('c2')),
+  ])).then(() => document.body.dataset.done = '1');
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# next.config.ts DO ANEXO (com assertValidEnv do projeto) — build na PoC — 2026-10-29
+src/lib/env.ts copiado (somente leitura) do projeto; zod 4.6.7
+
+## 1) env válida (Supabase https fictício)
+▲ Next.js 16.4.3 (Turbopack)
+✓ Compiled successfully in 3.6s
+  Running TypeScript ...
+  Finished TypeScript in 9.1s ...
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/csp-report
+├ ƒ /api/me
+├ ƒ /entrar
+├ ƒ /inicio
+├ ○ /manifest.webmanifest
+├ ○ /offline
+├ ○ /termos
+└ ƒ /xss-demo
+ƒ Proxy (Middleware)
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+exit=0
+
+## 2) NEXT_PUBLIC_SUPABASE_URL com curinga (env do projeto aceita? buildCsp deve recusar)
+  - NEXT_PUBLIC_SUPABASE_URL: deve ser uma URL http(s) válida
+exit=1
+
+## 3) Cabeçalhos com o next.config do anexo (build da etapa 1)
+$ curl -sI http://localhost:3107/
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://examplenotarealref00.supabase.co wss://examplenotarealref00.supabase.co; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+Cache-Control: s-maxage=31536000
+$ curl -sI http://localhost:3107/entrar
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-SQ9cE/rXw0KFBrOP9WSTNw==' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://examplenotarealref00.supabase.co wss://examplenotarealref00.supabase.co; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+$ curl -sI http://localhost:3107/sw.js
+HTTP/1.1 200 OK
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), screen-wake-lock=(), xr-spatial-tracking=(), browsing-topics=(), fullscreen=(self)
+Cache-Control: no-cache, no-store, must-revalidate
+Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'

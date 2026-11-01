@@ -1,0 +1,46 @@
+# .gitleaks.toml — regras extras do BitEnglish (estende as regras padrão do gitleaks).
+# Origem: docs/seguranca/threat-model.md §9.4 (lead-seguranca), SR-IN-36. Usado pelo job `secrets` de
+# .github/workflows/security.yml e pelo hook local opcional (README).
+title = "bitenglish"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Chave secreta do Supabase (formato novo sb_secret_)"
+regex = '''sb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "JWT legado do Supabase com role service_role (payload base64)"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*(?:c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}'''
+keywords = ["eyj"]
+
+[[rules]]
+id = "vapid-private-key"
+description = "Chave privada VAPID atribuída em env/config"
+regex = '''(?i)VAPID_PRIVATE_KEY\s*[=:]\s*["']?([A-Za-z0-9_-]{43})\b'''
+secretGroup = 1
+keywords = ["vapid_private_key"]
+
+[[rules]]
+id = "cron-secret"
+description = "CRON_SECRET atribuído em env/config"
+regex = '''(?i)CRON_SECRET\s*[=:]\s*["']?([A-Za-z0-9_+/=-]{32,})'''
+secretGroup = 1
+keywords = ["cron_secret"]
+
+[allowlist]
+description = "Valores claramente fictícios de exemplo"
+regexTarget = "match"
+regexes = [
+  '''(?i)example''',
+  '''(?i)not[_-]?a[_-]?(real|secret)''',
+  # Fixtures inválidas de src/lib/env.test.ts: JWT legado truncado ("eyJhbGciOiJIUzI1NiJ9.legacy-anon" e
+  # "...legacy-service-role") que a validação de env deve recusar. Não é credencial. Mantido estreito de propósito
+  # (não é allowlist de arquivo) para que um segredo de verdade no mesmo arquivo ainda seja detectado.
+  '''eyJhbGciOiJIUzI1NiJ9\.legacy-(anon|service-role)''',
+]
+paths = ['''(^|/)\.env\.example$''']

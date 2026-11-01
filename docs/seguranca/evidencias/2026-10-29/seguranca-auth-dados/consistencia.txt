@@ -1,0 +1,33 @@
+Comando: python -I -X utf8 <scratchpad>/tm_check.py docs/seguranca/threat-model.md docs/seguranca/lgpd.md
+Script (fora do repositório): tm_check.py sha256=03d062b522e8fe0bf47079740af7c917f86277190cf1d56a5076e0876b6aa07c
+Data: 2026-10-30T00:12:09Z
+Checagens: títulos e ordem exatos; 6 slots únicos (6.9/6.10/8/9 só com o marcador; 7.2/7.3 após a tabela); IDs T-* únicos e com prefixo da seção; prob./impacto válidos e risco inerente = matriz; residual <= inerente; STRIDE válido; donos em {lead-dados, lead-frontend, lead-infra} (2 donos exigem divisão explícita); toda ameaça com mitigação e >= 1 SR existente; SR únicos e nas faixas DA 01-99, FE 01-49, IN 01-29; nenhum ID das faixas SR-FE-50..69/SR-IN-30..69; prioridade, dono, onda, 'Como verificar' e Ref. preenchidos; coluna Ameaças de cada SR = inverso das referências; todo SR citado por >= 1 ameaça; 7.4 com critérios 1-6 e SRs existentes; ausência de 'a definir'/TBD/TODO; padrões de segredo; caracteres invisíveis; DFD flowchart com subgraphs e >= 10 fluxos; lgpd.md com sequenceDiagram e retenção messages 180 d / game_sessions 90 d.
+
+=== Checagem de consistência — O0-SE-01.1 ===
+Arquivos: docs/seguranca/threat-model.md ; docs/seguranca/lgpd.md
+Ameaças: 97 | por seção: 6.1=15, 6.2=16, 6.3=9, 6.4=15, 6.5=11, 6.6=5, 6.7=9, 6.8=6, 6.11=11
+Risco inerente: Baixo=25, Médio=27, Alto=28, Crítico=17
+Risco residual: Baixo=87, Médio=10, Alto=0, Crítico=0
+SR: 106 | DA/Must=54, DA/Should=7, FE/Must=29, FE/Should=4, IN/Must=10, IN/Should=2
+Fluxos DFD: 18 | Critérios 7.4: 6
+Residual Médio: ['T-ADM-04', 'T-AUT-01', 'T-AUT-02', 'T-AUT-04', 'T-AUT-13', 'T-CHAT-06', 'T-CHAT-07', 'T-CHAT-09', 'T-IA-03', 'T-XP-04']
+Erros: 0
+RESULTADO: OK
+exit code: 0
+
+=== Teste negativo (cópias mutadas fora do repositório: ref inexistente, slot com texto, matriz errada, ID na faixa reservada; lgpd com TBD/a definir/TODO) — esperado FALHOU ===
+  ERRO: seção '## 8. Cabeçalhos recomendados para Next.js' deveria conter só o slot; contém: ['<!-- SLOT:8 -->', 'texto extra']
+  ERRO: T-XP-03: risco inerente 'Alto' diverge da matriz (Médio)
+  ERRO: SR-FE-55 fora da faixa reservada FE 1..49
+  ERRO: T-AUT-06 referencia SR-DA-99, que não existe
+  ERRO: T-AUT-14 referencia SR-FE-33, que não existe
+  ERRO: SR-DA-10: coluna Ameaças ['T-AUT-06'] difere das ameaças que o citam []
+  ERRO: SR-DA-10 não é referenciado por nenhuma ameaça
+  ERRO: SR-FE-55: coluna Ameaças ['T-AUT-14'] difere das ameaças que o citam []
+  ERRO: SR-FE-55 não é referenciado por nenhuma ameaça
+  ERRO: uso de ID reservado ao outro sub: SR-FE-55
+RESULTADO: FALHOU
+  ERRO: lgpd.md:246: termo proibido 'a definir'
+  ERRO: lgpd.md:246: termo proibido 'TBD'
+  ERRO: lgpd.md:246: termo proibido 'TODO'
+RESULTADO: FALHOU

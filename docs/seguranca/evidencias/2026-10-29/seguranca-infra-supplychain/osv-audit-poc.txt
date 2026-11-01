@@ -1,0 +1,22 @@
+# OSV-Scanner 2.7.0 e pnpm audit — teste dos comandos do CI sobre o lockfile da PoC (scratchpad) — 2026-10-29
+
+$ docker run --rm -v <poc>:/src ghcr.io/google/osv-scanner@sha256:4f3b… scan source --lockfile /src/pnpm-lock.yaml --format table
+Starting filesystem walk for root: /
+Scanned /src/pnpm-lock.yaml file and found 86 packages
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 63.673467ms elapsed, 63.674086ms wall time
+
+No issues found
+exit=0
+
+$ pnpm audit --prod --audit-level high
+No known vulnerabilities found
+exit=0
+
+## Só com package.json + pnpm-lock.yaml (sem node_modules), como no job dependencies
+$ pnpm audit --prod --audit-level high
+No known vulnerabilities found
+exit=0
+$ pnpm audit signatures
+
+86 packages have verified registry signatures
+exit=0

@@ -1,0 +1,55 @@
+# Checagem de consistência pós-consolidação (lead-seguranca, 2026-10-29)
+$ python -I -X utf8 check.py docs/seguranca/threat-model.md docs/seguranca/lgpd.md
+ameaças=139 por área={'AUT': 15, 'RLS': 16, 'XP': 9, 'CHAT': 15, 'ADM': 11, 'INV': 5, 'PUSH': 9, 'IA': 6, 'HDR': 18, 'SC': 10, 'PLT': 14, 'LGPD': 11}
+risco inerente={'Crítico': 25, 'Alto': 48, 'Baixo': 29, 'Médio': 37} residual={'Médio': 17, 'Baixo': 122}
+SR=159 DA-Must=54 DA-Should=7 FE-Must=47 FE-Should=6 IN-Must=39 IN-Should=6
+mermaid blocks: tm=1 lgpd=1
+ERROS=0
+AVISOS(rastreabilidade inversa)=0
+exit=0
+
+# Teste negativo (cópia mutada: requisitos removidos de T-XP-01 e 'a definir' inserido)
+ameaças=139 por área={'AUT': 15, 'RLS': 16, 'XP': 9, 'CHAT': 15, 'ADM': 11, 'INV': 5, 'PUSH': 9, 'IA': 6, 'HDR': 18, 'SC': 10, 'PLT': 14, 'LGPD': 11}
+risco inerente={'Crítico': 25, 'Alto': 48, 'Baixo': 29, 'Médio': 37} residual={'Médio': 17, 'Baixo': 122}
+SR=159 DA-Must=54 DA-Should=7 FE-Must=47 FE-Should=6 IN-Must=39 IN-Should=6
+mermaid blocks: tm=1 lgpd=1
+ERROS=2
+  E T-XP-01 sem requisito
+  E threat-model: termo proibido 'a definir'
+AVISOS(rastreabilidade inversa)=2
+  W SR-DA-24 lista T-XP-01, mas T-XP-01 não lista SR-DA-24
+  W SR-DA-25 lista T-XP-01, mas T-XP-01 não lista SR-DA-25
+exit=1
+
+# Mermaid (minlag/mermaid-cli@sha256:99c983b3ab4e14033f2880bc1b9de17e5090b4515dabd63fe9cf8c0ae6130956, tag 11.4.2)
+threat-model DFD -> dfd-threat-model.svg exit=0; lgpd sequenceDiagram -> exclusao-conta-lgpd.svg exit=0
+
+# Env sentinela do job client-bundle contra src/lib/env.ts do projeto: ENV OK
+# pnpm audit signatures sem node_modules (package.json + pnpm-lock.yaml do projeto): 571 packages have verified registry signatures, exit=0
+# pnpm audit --prod --audit-level high (lockfile do projeto): No known vulnerabilities found
+
+# Matcher do src/proxy.ts (§8.7) após ajuste do lead-seguranca (exclui api/cron/), testado com next@16.4.3 unstable_doesMiddlewareMatch
+/api/cron/streak-reminder => false
+/inicio => true
+/admin/pessoas => true
+/api/push/subscribe => true
+/_next/static/chunks/a.js => false
+/sw.js => false
+/ => true
+/brand/logo.svg => false
+
+# SBOM: pnpm sbom --sbom-format cyclonedx --lockfile-only --prod (package.json + pnpm-lock.yaml do projeto, pnpm 12.11.2) -> CycloneDX 1.7, 93 componentes
+
+# Checagem final após SR-IN-63 e ajuste do matcher
+ameaças=139 por área={'AUT': 15, 'RLS': 16, 'XP': 9, 'CHAT': 15, 'ADM': 11, 'INV': 5, 'PUSH': 9, 'IA': 6, 'HDR': 18, 'SC': 10, 'PLT': 14, 'LGPD': 11}
+risco inerente={'Crítico': 25, 'Alto': 48, 'Baixo': 29, 'Médio': 37} residual={'Médio': 17, 'Baixo': 122}
+SR=160 DA-Must=54 DA-Should=7 FE-Must=47 FE-Should=6 IN-Must=39 IN-Should=7
+mermaid blocks: tm=1 lgpd=1
+ERROS=0
+AVISOS(rastreabilidade inversa)=0
+exit=0
+
+# Reexecução pelo lead-seguranca (cópia de security.yml + dependabot.yml.proposto num repo git descartável)
+actionlint 1.7.12 (rhysd/actionlint@sha256:b1934ee5...): exit=0, 0 erros
+zizmor 1.31.1 --offline --persona=auditor (ghcr.io/zizmorcore/zizmor@sha256:42d409db...): No findings to report, exit=0
+YAML do threat-model §9.2 idêntico byte a byte à evidência security.yml (sha256 181de75a5247d0e2...)

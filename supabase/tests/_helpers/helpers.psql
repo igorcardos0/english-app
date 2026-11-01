@@ -1,0 +1,469 @@
+-- =====================================================================================
+-- BitEnglish · helpers da suíte pgTAP (incluído por \ir em cada *.test.sql)
+--
+-- Extensão .psql de propósito: `supabase test db` roda pg_prove só sobre *.sql/*.pg, então
+-- este arquivo nunca é executado como teste; o \ir é resolvido pelo psql do container do
+-- pg_prove relativo ao arquivo que o inclui (supabase/tests/<arquivo>.test.sql).
+--
+-- Tudo aqui é criado DENTRO da transação do arquivo de teste (begin … rollback): o schema
+-- `tests`, as funções, os usuários e o conteúdo somem no rollback. Nenhuma migration é tocada.
+--
+-- Papéis simulados (como o PostgREST faz): `set role` + `request.jwt.claims`.
+--   tests.authenticate_as('A')                 → role authenticated, sub = A, aal1 (admin: aal2), sessão em auth.sessions, sem amr
+--   tests.authenticate_as('A', '{"amr":[…]}')  → claims extras (ex.: amr para delete_my_account)
+--   tests.authenticate_anon() / tests.authenticate_service() / tests.clear_auth() (volta a postgres)
+-- Estado manipulado "como postgres": funções SECURITY DEFINER (dono postgres, bypass de RLS)
+-- que limpam os claims durante a execução (para os triggers de guarda verem auth.uid() nulo).
+-- =====================================================================================
+
+create extension if not exists pgtap with schema extensions;
+
+create schema tests;
+grant usage on schema tests to anon, authenticated, service_role;
+
+create table tests.users (key text primary key, id uuid not null unique, email text not null);
+create table tests.kv (k text primary key, v text);
+
+-- -------------------------------------------------------------------------------------
+-- Execução como sistema (postgres, sem claims) a partir de qualquer papel
+-- -------------------------------------------------------------------------------------
+create function tests.sys_exec(p_sql text)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_claims text := current_setting('request.jwt.claims', true);
+  v_n integer;
+begin
+  perform set_config('request.jwt.claims', '', true);
+  execute p_sql;
+  get diagnostics v_n = row_count;
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+  return v_n;
+end;
+$$;
+
+create function tests.sys_count(p_sql text)
+returns bigint
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_claims text := current_setting('request.jwt.claims', true);
+  v_n bigint;
+begin
+  perform set_config('request.jwt.claims', '', true);
+  execute p_sql into v_n;
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+  return v_n;
+end;
+$$;
+
+create function tests.sys_value(p_sql text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_claims text := current_setting('request.jwt.claims', true);
+  v text;
+begin
+  perform set_config('request.jwt.claims', '', true);
+  execute p_sql into v;
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+  return v;
+end;
+$$;
+
+-- Executa SQL com o papel/claims ATUAIS (RLS aplicada) e devolve o nº de linhas afetadas.
+-- Usado para provar "0 linhas afetadas" em UPDATE/DELETE barrados pela RLS.
+create function tests.rowcount(p_sql text)
+returns integer
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_n integer;
+begin
+  execute p_sql;
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+create function tests.set(p_k text, p_v text)
+returns void language sql security definer set search_path = '' as $$
+  insert into tests.kv (k, v) values (p_k, p_v) on conflict (k) do update set v = excluded.v;
+$$;
+
+create function tests.get(p_k text)
+returns text language sql security definer stable set search_path = '' as $$
+  select v from tests.kv where k = p_k;
+$$;
+
+-- -------------------------------------------------------------------------------------
+-- Usuários (auth.users → trigger handle_new_user cria profiles/streaks/user_stats)
+-- -------------------------------------------------------------------------------------
+create function tests.create_user(p_key text, p_display_name text default null, p_meta jsonb default null)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_id uuid := gen_random_uuid();
+  v_email text := lower(regexp_replace(p_key, '[^A-Za-z0-9]', '', 'g')) || '-'
+                  || substr(replace(v_id::text, '-', ''), 1, 10) || '@bitenglish.test';
+  v_claims text := current_setting('request.jwt.claims', true);
+begin
+  perform set_config('request.jwt.claims', '', true);
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+                          raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+  values ('00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', v_email, '', now(),
+          '{"provider":"email","providers":["email"]}'::jsonb,
+          coalesce(p_meta, jsonb_build_object(
+            'display_name', coalesce(p_display_name, 'Teste ' || p_key),
+            'terms_version', '2026-10', 'adult_confirmed', true)),
+          now(), now());
+  insert into tests.users (key, id, email) values (p_key, v_id, v_email);
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+  return v_id;
+end;
+$$;
+
+create function tests.uid(p_key text)
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v uuid;
+begin
+  select u.id into v from tests.users u where u.key = p_key;
+  if v is null then
+    raise exception 'tests.uid: usuário de teste % não existe', p_key;
+  end if;
+  return v;
+end;
+$$;
+
+create function tests.email(p_key text)
+returns text language sql stable security definer set search_path = '' as $$
+  select u.email from tests.users u where u.key = p_key;
+$$;
+
+create function tests.make_admin(p_key text)
+returns void language sql security definer set search_path = '' as $$
+  select tests.sys_exec(format('update public.profiles set role = %L where id = %L', 'admin', tests.uid(p_key)));
+$$;
+
+-- Deixa o banco com exatamente os admins indicados (independe do seed).
+create function tests.only_admins(variadic p_keys text[])
+returns void language sql security definer set search_path = '' as $$
+  select tests.sys_exec(format(
+    'update public.profiles set role = case when id = any (%L::uuid[]) then %L::public.app_role else %L::public.app_role end
+      where role = %L or id = any (%L::uuid[])',
+    (select array_agg(tests.uid(k)) from unnest(p_keys) k), 'admin', 'student', 'admin',
+    (select array_agg(tests.uid(k)) from unnest(p_keys) k)));
+$$;
+
+create function tests.ban(p_key text)
+returns void language sql security definer set search_path = '' as $$
+  select tests.sys_exec(format(
+    'insert into public.bans (user_id, kind, reason) values (%L, %L, %L)', tests.uid(p_key), 'ban', 'teste pgTAP'));
+$$;
+
+create function tests.suspend(p_key text, p_until timestamptz default now() + interval '1 day')
+returns void language sql security definer set search_path = '' as $$
+  select tests.sys_exec(format(
+    'insert into public.bans (user_id, kind, reason, expires_at) values (%L, %L, %L, %L)',
+    tests.uid(p_key), 'suspension', 'teste pgTAP', p_until));
+  select tests.sys_exec(format('update public.profiles set suspended_until = %L where id = %L', p_until, tests.uid(p_key)));
+$$;
+
+-- -------------------------------------------------------------------------------------
+-- Autenticação simulada
+-- -------------------------------------------------------------------------------------
+-- Sessão do GoTrue simulada: linha em auth.sessions com o id do claim session_id
+-- (is_admin() exige sessão viva com aal2 — D-A3, SR-DA-16).
+create function tests.create_session(p_user uuid, p_aal text default 'aal1', p_not_after timestamptz default null)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v uuid := gen_random_uuid();
+begin
+  -- conta já excluída (JWT ainda válido): as sessões dela sumiram em cascata; devolve um id sem linha
+  if exists (select 1 from auth.users u where u.id = p_user) then
+    insert into auth.sessions (id, user_id, aal, not_after, created_at, updated_at)
+    values (v, p_user, p_aal::auth.aal_level, p_not_after, now(), now());
+  end if;
+  return v;
+end;
+$$;
+
+create function tests.role_of(p_user uuid)
+returns text language sql stable security definer set search_path = '' as $$
+  select p.role::text from public.profiles p where p.id = p_user;
+$$;
+
+-- MFA do admin nos testes (D-A3): quem tem role = admin no momento da chamada entra, por padrão, como
+-- o GoTrue emite o JWT depois do TOTP verificado: aal = aal2 e sessão aal2 existente em auth.sessions.
+-- Alunos entram com aal1. Casos negativos passam o claim explícito:
+--   tests.authenticate_as('ADM', '{"aal":"aal1"}')                  → admin sem MFA (sessão aal1)
+--   tests.authenticate_as('ADM', '{"aal":"aal2","session_id":"<uuid sem linha>"}') → sessão encerrada/revogada
+create function tests.authenticate_as(p_key text, p_extra jsonb default '{}'::jsonb)
+returns void
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_id uuid := tests.uid(p_key);
+  v_extra jsonb := coalesce(p_extra, '{}'::jsonb);
+  v_aal text := coalesce(v_extra ->> 'aal', case when tests.role_of(v_id) = 'admin' then 'aal2' else 'aal1' end);
+  -- session_id explícito (inclusive null) = o teste controla; senão cria a sessão como o GoTrue
+  v_sid text := case when v_extra ? 'session_id' then v_extra ->> 'session_id' else tests.create_session(v_id, v_aal)::text end;
+begin
+  perform set_config('request.jwt.claims', (jsonb_build_object(
+      'sub', v_id, 'role', 'authenticated', 'aud', 'authenticated', 'email', tests.email(p_key),
+      'aal', v_aal, 'session_id', v_sid, 'is_anonymous', false) || (v_extra - 'aal' - 'session_id'))::text, true);
+  perform set_config('role', 'authenticated', true);
+end;
+$$;
+
+-- claim amr de login por senha há p_age_seconds (formato real do GoTrue local).
+create function tests.amr_password(p_age_seconds integer)
+returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object('amr', jsonb_build_array(jsonb_build_object(
+    'method', 'password', 'timestamp', floor(extract(epoch from now()))::bigint - p_age_seconds)));
+$$;
+
+create function tests.authenticate_anon()
+returns void language plpgsql set search_path = '' as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  perform set_config('role', 'anon', true);
+end;
+$$;
+
+create function tests.authenticate_service()
+returns void language plpgsql set search_path = '' as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  perform set_config('role', 'service_role', true);
+end;
+$$;
+
+create function tests.clear_auth()
+returns void language plpgsql set search_path = '' as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end;
+$$;
+
+-- -------------------------------------------------------------------------------------
+-- Conteúdo sintético (apaga o conteúdo existente — inclusive o do seed — dentro da transação)
+--   L1 (pos 1, publicado): S1 l1-s01 (tw01..tw20, 5 frases) · S2 l1-s02 (tw21..tw30, 5 frases)
+--                          S3 l1-s03 (NÃO publicada; tw31..tw34)
+--   L2 (pos 2, NÃO publicado): S4 l2-s01 (publicada; tw35..tw38)
+--   tw39 publicada fora de etapa; tw40 não publicada fora de etapa
+-- -------------------------------------------------------------------------------------
+create function tests.seed_content()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_claims text := current_setting('request.jwt.claims', true);
+  v_l1 uuid; v_l2 uuid; v_s1 uuid; v_s2 uuid; v_s3 uuid; v_s4 uuid;
+  i integer;
+begin
+  perform set_config('request.jwt.claims', '', true);
+  delete from public.content_reports;
+  delete from public.levels;
+  delete from public.words;
+
+  insert into public.levels (code, position, cefr, title, published) values ('L1', 1, 'A1', 'Nivel teste 1', true) returning id into v_l1;
+  insert into public.levels (code, position, cefr, title, published) values ('L2', 2, 'A1', 'Nivel teste 2', false) returning id into v_l2;
+  insert into public.stages (level_id, key, position, title, published) values (v_l1, 'l1-s01', 1, 'Etapa 1', true) returning id into v_s1;
+  insert into public.stages (level_id, key, position, title, published) values (v_l1, 'l1-s02', 2, 'Etapa 2', true) returning id into v_s2;
+  insert into public.stages (level_id, key, position, title, published) values (v_l1, 'l1-s03', 3, 'Etapa 3', false) returning id into v_s3;
+  insert into public.stages (level_id, key, position, title, published) values (v_l2, 'l2-s01', 1, 'Etapa 4', true) returning id into v_s4;
+
+  for i in 1..40 loop
+    insert into public.words (key, en, pt, part_of_speech, example_en, example_pt, distractors_en, distractors_pt, crossword_clue, published)
+    values ('tw' || lpad(i::text, 2, '0'), 'word' || i, 'palavra' || i, 'noun', 'Example ' || i, 'Exemplo ' || i,
+            array['xa', 'xb', 'xc'], array['ya', 'yb', 'yc'], 'pista ' || i, i <> 40);
+  end loop;
+
+  insert into public.stage_words (stage_id, word_id, position)
+  select case when n <= 20 then v_s1 when n <= 30 then v_s2 when n <= 34 then v_s3 else v_s4 end,
+         w.id,
+         case when n <= 20 then n when n <= 30 then n - 20 when n <= 34 then n - 30 else n - 34 end
+    from generate_series(1, 38) n
+    join public.words w on w.key = 'tw' || lpad(n::text, 2, '0');
+
+  for i in 1..5 loop
+    insert into public.sentences (key, stage_id, position, en, pt, published)
+    values ('ts1' || i, v_s1, i, 'Sentence one ' || i, 'Frase um ' || i, true),
+           ('ts2' || i, v_s2, i, 'Sentence two ' || i, 'Frase dois ' || i, true);
+  end loop;
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+end;
+$$;
+
+create function tests.stage(p_key text)
+returns uuid language sql stable security definer set search_path = '' as $$
+  select s.id from public.stages s where s.key = p_key;
+$$;
+
+create function tests.level(p_code text)
+returns uuid language sql stable security definer set search_path = '' as $$
+  select l.id from public.levels l where l.code = p_code;
+$$;
+
+create function tests.word(p_key text)
+returns uuid language sql stable security definer set search_path = '' as $$
+  select w.id from public.words w where w.key = p_key;
+$$;
+
+create function tests.sentence(p_key text)
+returns uuid language sql stable security definer set search_path = '' as $$
+  select s.id from public.sentences s where s.key = p_key;
+$$;
+
+-- p_word_results a partir de 'tw01:1,tw02:0' (1 = correct true, 0 = false)
+create function tests.wr(p_spec text)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'word_id', (select w.id from public.words w where w.key = split_part(t, ':', 1)),
+           'correct', split_part(t, ':', 2) = '1') order by o), '[]'::jsonb)
+    from unnest(string_to_array(nullif(p_spec, ''), ',')) with ordinality as x(t, o);
+$$;
+
+-- Lista 'tw01:1,…' para as palavras tw<a>..tw<b> (todas corretas, ou erradas com p_ok = false)
+create function tests.wr_range(p_from integer, p_to integer, p_ok boolean default true)
+returns jsonb language sql stable set search_path = '' as $$
+  select tests.wr(string_agg('tw' || lpad(n::text, 2, '0') || ':' || case when p_ok then '1' else '0' end, ',' order by n))
+    from generate_series(p_from, p_to) n;
+$$;
+
+create function tests.backdate_session(p_session uuid, p_seconds numeric)
+returns void language sql security definer set search_path = '' as $$
+  update public.game_sessions set started_at = now() - make_interval(secs => p_seconds) where id = p_session;
+$$;
+
+-- Fluxo completo como o usuário autenticado no momento: start → backdate → complete.
+create function tests.play(
+  p_stage_key text, p_game text, p_items integer, p_correct integer, p_wrong integer,
+  p_seconds numeric default 120, p_results jsonb default '[]'::jsonb, p_mode public.session_mode default 'stage')
+returns jsonb
+language plpgsql
+set search_path = ''
+as $$
+declare
+  v_sid uuid;
+begin
+  v_sid := (public.start_game_session(
+              case when p_stage_key is null then null else tests.stage(p_stage_key) end, p_game, p_mode) ->> 'session_id')::uuid;
+  perform tests.backdate_session(v_sid, p_seconds);
+  return public.complete_game_session(v_sid, p_correct, p_wrong, p_items, p_results);
+end;
+$$;
+
+-- Marca uma etapa como concluída para o usuário (estado sintético).
+create function tests.complete_stage(p_user_key text, p_stage_key text)
+returns void language sql security definer set search_path = '' as $$
+  insert into public.stage_progress (user_id, stage_id, game_types_completed, completed_at)
+  values (tests.uid(p_user_key), tests.stage(p_stage_key), array['hangman', 'memory', 'scramble'], now())
+  on conflict (user_id, stage_id) do update set game_types_completed = excluded.game_types_completed, completed_at = excluded.completed_at;
+$$;
+
+-- Turma sintética com código fixo (o trigger cria a sala de chat da turma).
+create function tests.create_class(p_name text, p_code text)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  v uuid;
+  v_claims text := current_setting('request.jwt.claims', true);
+begin
+  perform set_config('request.jwt.claims', '', true);
+  insert into public.classes (name, emblem_symbol, emblem_color, invite_code)
+  values (p_name, 'lightning', 'full', p_code) returning id into v;
+  perform set_config('request.jwt.claims', coalesce(v_claims, ''), true);
+  return v;
+end;
+$$;
+
+create function tests.class_id(p_name text)
+returns uuid language sql stable security definer set search_path = '' as $$
+  select c.id from public.classes c where c.name = p_name;
+$$;
+
+create function tests.add_member(p_user_key text, p_class_name text)
+returns void language sql security definer set search_path = '' as $$
+  insert into public.class_members (user_id, class_id) values (tests.uid(p_user_key), tests.class_id(p_class_name))
+  on conflict (user_id) do update set class_id = excluded.class_id;
+$$;
+
+create function tests.class_room(p_class_name text)
+returns uuid language sql stable security definer set search_path = '' as $$
+  select r.id from public.chat_rooms r where r.class_id = tests.class_id(p_class_name);
+$$;
+
+create function tests.general_room()
+returns uuid language sql stable security definer set search_path = '' as $$
+  select r.id from public.chat_rooms r where r.kind = 'general';
+$$;
+
+-- DM sintética entre dois usuários (sem passar pela RPC).
+create function tests.dm_room(p_a text, p_b text)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  v_a uuid := tests.uid(p_a);
+  v_b uuid := tests.uid(p_b);
+  v_key text := least(v_a, v_b)::text || ':' || greatest(v_a, v_b)::text;
+  v uuid;
+begin
+  select r.id into v from public.chat_rooms r where r.direct_key = v_key;
+  if v is null then
+    insert into public.chat_rooms (kind, direct_key) values ('direct', v_key) returning id into v;
+    insert into public.chat_members (room_id, user_id) values (v, v_a), (v, v_b);
+  end if;
+  return v;
+end;
+$$;
+
+-- Mensagem sintética gravada sem passar pelo trigger de moderação (estado de teste).
+create function tests.put_message(p_room uuid, p_sender_key text, p_body text, p_created_at timestamptz default now())
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare
+  v uuid;
+begin
+  alter table public.messages disable trigger messages_before_insert;
+  insert into public.messages (room_id, sender_id, body, created_at)
+  values (p_room, case when p_sender_key is null then null else tests.uid(p_sender_key) end, p_body, p_created_at)
+  returning id into v;
+  alter table public.messages enable trigger messages_before_insert;
+  return v;
+end;
+$$;
+
+grant select on tests.users, tests.kv to anon, authenticated, service_role;
+grant execute on all functions in schema tests to anon, authenticated, service_role;
+
+-- app_today() é interna (sem EXECUTE para authenticated): espelho para uso nas asserções como aluno.
+create function tests.today()
+returns date language sql stable security definer set search_path = '' as $$
+  select public.app_today();
+$$;
+grant execute on function tests.today() to anon, authenticated, service_role;

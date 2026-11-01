@@ -1,0 +1,17 @@
+# check-client-bundle.mjs — 2026-10-29
+
+## 1) Bundle real da PoC (variante A): .next/static, CANARY_VALUES = valores fictícios de servidor usados no build
+arquivos verificados: 14; falhas: 0
+exit=0
+
+## 2) Controle negativo (arquivo plantado com segredos FICTÍCIOS): deve falhar
+::error file=neg\static\leak.js::supabase-secret-key encontrado (sb_secret_ex…)
+::error file=neg\static\leak.js::anthropic-api-key encontrado (sk-ant-api03…)
+::error file=neg\static\leak.js::JWT legado com role=service_role no bundle
+::error file=neg\static\leak.js::valor sentinela de segredo de servidor encontrado no bundle
+::warning file=neg\static\leak.js::nome de variável de servidor no bundle: CRON_SECRET
+arquivos verificados: 1; falhas: 4
+exit=1
+
+## 3) Os valores sentinela FINAIS do job client-bundle (com EXAMPLE, para a allowlist do gitleaks) passam na validação de env do projeto (src/lib/env.ts do lead-infra, só leitura)
+parseServerEnv(env do job client-bundle, valores finais) => VÁLIDO

@@ -1,0 +1,73 @@
+import re, sys, collections
+tm = open(sys.argv[1], encoding="utf-8").read()
+lg = open(sys.argv[2], encoding="utf-8").read()
+errs = []; warn = []
+OWNERS = {"lead-dados", "lead-frontend", "lead-infra"}
+threats = {}; srs = {}
+def cells(line): return [c.strip() for c in line.strip()[1:-1].split(" | ")]
+for ln, line in enumerate(tm.splitlines(), 1):
+    m = re.match(r"^\| (T-[A-Z]+-\d+) \|", line)
+    if m:
+        c = cells(line)
+        if len(c) != 11: errs.append(f"L{ln} {m.group(1)}: {len(c)} colunas (esperado 11)")
+        tid = m.group(1)
+        if tid in threats: errs.append(f"ameaça duplicada {tid}")
+        threats[tid] = dict(line=ln, risk_in=c[6] if len(c)>6 else "", mit=c[7] if len(c)>7 else "", reqs=set(re.findall(r"SR-(?:DA|FE|IN)-\d+", c[8] if len(c)>8 else "")), owner=c[9] if len(c)>9 else "", res=c[10] if len(c)>10 else "")
+        continue
+    m = re.match(r"^\| (SR-(DA|FE|IN)-(\d+)) \|", line)
+    if m:
+        c = cells(line); sid = m.group(1)
+        if len(c) != 8: errs.append(f"L{ln} {sid}: {len(c)} colunas (esperado 8)")
+        if sid in srs: errs.append(f"SR duplicado {sid}")
+        srs[sid] = dict(line=ln, area=m.group(2), n=int(m.group(3)), prio=c[2], owner=c[3], onda=c[4], thr=set(re.findall(r"T-[A-Z]+-\d+", c[5])), verify=c[6])
+RISK = {"Baixo","Médio","Alto","Crítico"}
+for tid, d in threats.items():
+    if not d["mit"]: errs.append(f"{tid} sem mitigação")
+    if not d["reqs"]: errs.append(f"{tid} sem requisito")
+    for r in d["reqs"]:
+        if r not in srs: errs.append(f"{tid} cita {r} inexistente")
+    owners = set(re.findall(r"lead-[a-z]+", d["owner"]))
+    if not owners or not owners <= OWNERS: errs.append(f"{tid} dono inválido: {d['owner']}")
+    if d["risk_in"] not in RISK or d["res"] not in RISK: errs.append(f"{tid} risco inválido {d['risk_in']}/{d['res']}")
+cited = collections.Counter(r for d in threats.values() for r in d["reqs"])
+for sid, d in srs.items():
+    if d["owner"] not in OWNERS: errs.append(f"{sid} dono inválido {d['owner']}")
+    if d["prio"] not in ("Must","Should"): errs.append(f"{sid} prioridade {d['prio']}")
+    if not re.fullmatch(r"[0-5]", d["onda"]): errs.append(f"{sid} onda {d['onda']}")
+    if len(d["verify"]) < 25: errs.append(f"{sid} 'Como verificar' curto")
+    if not cited[sid]: errs.append(f"{sid} não citado por nenhuma ameaça")
+    for t in d["thr"]:
+        if t not in threats: errs.append(f"{sid} cita ameaça inexistente {t}")
+        elif sid not in threats[t]["reqs"]: warn.append(f"{sid} lista {t}, mas {t} não lista {sid}")
+    a, n = d["area"], d["n"]
+    ok = (a=="DA" and 1<=n<=99) or (a=="FE" and 1<=n<=69) or (a=="IN" and 1<=n<=69)
+    if not ok: errs.append(f"{sid} fora da faixa")
+for t, d in threats.items():
+    for r in d["reqs"]:
+        if r in srs and t not in srs[r]["thr"]: warn.append(f"{t} cita {r}, mas {r} não lista {t}")
+# referências soltas a SR/T no texto inteiro
+for doc, txt in (("threat-model", tm), ("lgpd", lg)):
+    for r in set(re.findall(r"SR-(?:DA|FE|IN)-\d+", txt)):
+        if r not in srs: errs.append(f"{doc}: referência a {r} inexistente")
+    for r in set(re.findall(r"\bT-[A-Z]+-\d+\b", txt)):
+        if r not in threats: errs.append(f"{doc}: referência a ameaça {r} inexistente")
+    for bad in re.findall(r"(?i:\ba definir\b)|\bTBD\b|\bTODO\b", txt): errs.append(f"{doc}: termo proibido '{bad}'")
+    if txt.count("```") % 2: errs.append(f"{doc}: cercas de código desbalanceadas")
+    if "SLOT:" in txt or "BEGIN:" in txt or "END:" in txt: errs.append(f"{doc}: marcador de consolidação remanescente")
+for h in ["## 0.","## 1.","## 2.","## 3.","## 4.","## 5.","## 6.","### 6.1 ","### 6.2 ","### 6.3 ","### 6.4 ","### 6.5 ","### 6.6 ","### 6.7 ","### 6.8 ","### 6.9 ","### 6.10 ","### 6.11 ","## 7.","### 7.1 ","### 7.2 ","### 7.3 ","### 7.4 ","## 8.","## 9.","## 10.","## 11."]:
+    if not re.search(rf"(?m)^{re.escape(h)}", tm): errs.append(f"título ausente {h}")
+# secrets-like patterns
+for doc, txt in (("threat-model", tm), ("lgpd", lg)):
+    for pat in [r"sb_secret_[A-Za-z0-9]{20,}", r"sk-ant-api\d{2}-[A-Za-z0-9_-]{20,}", r"eyJ[A-Za-z0-9_-]{20,}\.eyJ"]:
+        for m in re.findall(pat, txt):
+            if "EXAMPLE" not in m and "example" not in m: errs.append(f"{doc}: possível segredo {m[:12]}****")
+area = collections.Counter((d["area"], d["prio"]) for d in srs.values())
+risk_in = collections.Counter(d["risk_in"] for d in threats.values()); risk_res = collections.Counter(d["res"] for d in threats.values())
+pref = collections.Counter(t.split("-")[1] for t in threats)
+print(f"ameaças={len(threats)} por área={dict(pref)}")
+print(f"risco inerente={dict(risk_in)} residual={dict(risk_res)}")
+print(f"SR={len(srs)} " + " ".join(f"{a}-{p}={n}" for (a,p),n in sorted(area.items())))
+print(f"mermaid blocks: tm={tm.count('```mermaid')} lgpd={lg.count('```mermaid')}")
+print(f"ERROS={len(errs)}"); [print("  E", e) for e in errs]
+print(f"AVISOS(rastreabilidade inversa)={len(warn)}"); [print("  W", w) for w in warn[:80]]
+sys.exit(1 if errs else 0)

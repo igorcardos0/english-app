@@ -1,0 +1,9 @@
+# actionlint 1.7.12 sobre a cópia FINAL do workflow (evidencias/.../security.yml) — 2026-10-29
+$ docker run --rm -v <ci>:/repo -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color=false -verbose .github/workflows/security.yml
+verbose: Linting .github/workflows/security.yml
+verbose: Using project at /repo
+verbose: Found 0 parse errors in 1 ms for .github/workflows/security.yml
+verbose: Found total 0 errors in 52 ms for .github/workflows/security.yml
+exit=0
+shellcheck 0.11.0 e pyflakes estão embutidos na imagem (blocos run: verificados pelo actionlint)
+sha256 do arquivo validado: 181de75a5247d0e29ac498a273319402fed0c763cc5661b6d2d3b2859b1bb4a1

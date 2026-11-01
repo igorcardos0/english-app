@@ -1,0 +1,53 @@
+# Gate SQL de banco — validação das consultas em postgres:17-alpine local (fixtures fictícias) — 2026-10-29
+imagem: postgres@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b (postgres:17-alpine)
+Esperado: (1) bad_table; (2) bad_view; (3) bad_definer(); (4) bad_anon(). NÃO devem aparecer: ok_*, join_class_by_code (allowlist), funções do pgcrypto (extensão).
+
+## Saída
+-- 1 tabela de public sem RLS
+public.bad_table
+-- 2 view de public sem security_invoker
+public.bad_view
+-- 3 SECURITY DEFINER sem search_path fixo
+bad_definer()
+-- 4 função de public executável por anon fora da allowlist
+bad_anon()
+
+## Consultas (gate-queries.sql)
+-- As 4 consultas do gate (mesmo texto usado no teste pgTAP proposto). Cada linha retornada = 1 problema.
+\echo '-- 1 tabela de public sem RLS'
+select format('%I.%I', n.nspname, c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+ where n.nspname = 'public' and c.relkind in ('r','p') and not c.relrowsecurity
+   and not exists (select 1 from pg_depend d where d.classid = 'pg_class'::regclass and d.objid = c.oid and d.deptype = 'e');
+\echo '-- 2 view de public sem security_invoker'
+select format('%I.%I', n.nspname, c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace
+ where n.nspname = 'public' and c.relkind = 'v'
+   and not coalesce(c.reloptions && array['security_invoker=true','security_invoker=on','security_invoker=1'], false)
+   and not exists (select 1 from pg_depend d where d.classid = 'pg_class'::regclass and d.objid = c.oid and d.deptype = 'e');
+\echo '-- 3 SECURITY DEFINER sem search_path fixo'
+select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+ where n.nspname = 'public' and p.prosecdef
+   and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) cfg where cfg like 'search_path=%')
+   and not exists (select 1 from pg_depend d where d.classid = 'pg_proc'::regclass and d.objid = p.oid and d.deptype = 'e');
+\echo '-- 4 função de public executável por anon fora da allowlist'
+select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+ where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'EXECUTE')
+   and p.proname <> all (array['join_class_by_code'])  -- allowlist mantida pelo lead-dados (vazia por padrão)
+   and not exists (select 1 from pg_depend d where d.classid = 'pg_proc'::regclass and d.objid = p.oid and d.deptype = 'e');
+
+## Fixtures (fixtures.sql)
+-- Fixtures FICTÍCIAS que imitam o Supabase (papéis + default privileges) para validar as consultas do gate.
+create role anon nologin; create role authenticated nologin;
+alter default privileges in schema public grant execute on functions to anon, authenticated; -- igual ao Supabase
+create extension if not exists pgcrypto schema public; -- funções de extensão em public devem ser ignoradas
+-- BONS
+create table public.ok_table(id int primary key); alter table public.ok_table enable row level security;
+create view public.ok_view with (security_invoker = true) as select id from public.ok_table;
+create function public.ok_definer() returns int language sql security definer set search_path = '' as $$ select 1 $$;
+revoke execute on function public.ok_definer() from public, anon;
+create function public.join_class_by_code(code text) returns int language sql security invoker set search_path = '' as $$ select 1 $$;
+-- RUINS
+create table public.bad_table(id int);
+create view public.bad_view as select id from public.ok_table;
+create function public.bad_definer() returns int language sql security definer as $$ select 1 $$;
+revoke execute on function public.bad_definer() from public, anon;
+create function public.bad_anon() returns int language sql as $$ select 1 $$;

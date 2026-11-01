@@ -1,0 +1,55 @@
+# gitleaks v8.30.1 — teste do comando do CI num repositório git DESCARTÁVEL (scratchpad) — 2026-10-29
+Histórico: commit 'leak' com 4 segredos ALEATÓRIOS gerados na hora (nunca usados em lugar nenhum), removidos no commit seguinte;
+.env.example com valores 'EXAMPLE_not_a_real_key' (devem ser ignorados pela allowlist).
+
+$ docker run --rm -v <repo>:/repo -w /repo ghcr.io/gitleaks/gitleaks@sha256:c00b… git --config .gitleaks.toml --redact --no-banner --exit-code 1 --report-format sarif --report-path /tmp/gitleaks.sarif .
+Secret:      REDACTED
+RuleID:      supabase-service-role-jwt
+File:        leaked.env
+Commit:      74dbed0c6243861f6cd983c1bbb8e862b55b77d7
+Secret:      REDACTED
+RuleID:      cron-secret
+File:        leaked.env
+Commit:      74dbed0c6243861f6cd983c1bbb8e862b55b77d7
+Secret:      REDACTED
+RuleID:      vapid-private-key
+File:        leaked.env
+Commit:      74dbed0c6243861f6cd983c1bbb8e862b55b77d7
+Secret:      REDACTED
+RuleID:      jwt
+File:        leaked.env
+Commit:      74dbed0c6243861f6cd983c1bbb8e862b55b77d7
+Secret:      REDACTED
+RuleID:      supabase-secret-key
+File:        leaked.env
+Commit:      74dbed0c6243861f6cd983c1bbb8e862b55b77d7
+12:08AM INF 3 commits scanned.
+12:08AM INF scanned ~1745 bytes (1.75 KB) in 1.25s
+12:08AM WRN leaks found: 5
+exit=1
+
+## dir (árvore de trabalho atual, sem histórico) — o leak já foi removido, deve passar
+12:08AM INF scanned ~0 bytes (0) in 26.3ms
+12:08AM INF no leaks found
+exit=0
+
+## Reexecução após remover 'docs/' da allowlist (versão final proposta = gitleaks.toml.proposto)
+12:08AM INF 4 commits scanned.
+12:08AM INF scanned ~1782 bytes (1.78 KB) in 1.18s
+12:08AM WRN leaks found: 5
+exit=1 (esperado 1: 5 achados só no commit de leak; .env.example com EXAMPLE ignorado)
+
+## gitleaks (config proposta) sobre a própria pasta de evidências — deve dar zero
+12:30AM INF scanned ~96419 bytes (96.42 KB) in 218ms
+12:30AM INF no leaks found
+exit=0
+
+## gitleaks (config proposta) sobre o anexo + todas as evidências (versão final) — deve dar zero
+12:44AM INF scanned ~220781 bytes (220.78 KB) in 568ms
+12:44AM INF no leaks found
+exit=0
+
+## gitleaks com as regras PADRÃO (sem .gitleaks.toml) sobre o anexo + evidências
+12:44AM INF scanned ~220781 bytes (220.78 KB) in 482ms
+12:44AM INF no leaks found
+exit=0

@@ -1,0 +1,2940 @@
+{
+  "schema_version": "1.1.0",
+  "level": {
+    "code": "L5",
+    "position": 5,
+    "cefr": "B1",
+    "title": "Mais longe",
+    "description": "Carreira, opiniões, sociedade e futuro."
+  },
+  "stages": [
+    {
+      "key": "l5-s01",
+      "position": 1,
+      "title": "Carreira",
+      "words": [
+        {
+          "key": "career",
+          "en": "career",
+          "pt": "carreira",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "She wants a career in science.",
+          "example_pt": "Ela quer uma carreira na ciência.",
+          "distractors_en": [
+            "hobby",
+            "habit",
+            "trip"
+          ],
+          "distractors_pt": [
+            "passatempo",
+            "hábito",
+            "viagem"
+          ],
+          "crossword_clue": "The jobs you do over your working life"
+        },
+        {
+          "key": "skill",
+          "en": "skill",
+          "pt": "habilidade",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Speaking English is a useful skill.",
+          "example_pt": "Falar inglês é uma habilidade útil.",
+          "distractors_en": [
+            "habit",
+            "rule",
+            "task"
+          ],
+          "distractors_pt": [
+            "hábito",
+            "regra",
+            "tarefa"
+          ],
+          "crossword_clue": "Something you can do well after practice"
+        },
+        {
+          "key": "hire",
+          "en": "hire",
+          "pt": "contratar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "The company will hire two new workers.",
+          "example_pt": "A empresa vai contratar dois novos funcionários.",
+          "distractors_en": [
+            "dismiss",
+            "promote",
+            "retire"
+          ],
+          "distractors_pt": [
+            "demitir",
+            "promover",
+            "aposentar"
+          ],
+          "crossword_clue": "Give someone a job"
+        },
+        {
+          "key": "quit",
+          "en": "quit",
+          "pt": "pedir demissão",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "He decided to quit his job.",
+          "example_pt": "Ele decidiu pedir demissão do emprego.",
+          "distractors_en": [
+            "apply",
+            "start",
+            "stay"
+          ],
+          "distractors_pt": [
+            "candidatar-se",
+            "começar",
+            "ficar"
+          ],
+          "crossword_clue": "Leave your job because you want to"
+        },
+        {
+          "key": "earn",
+          "en": "earn",
+          "pt": "ganhar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Nurses should earn more money.",
+          "example_pt": "Enfermeiros deveriam ganhar mais dinheiro.",
+          "distractors_en": [
+            "spend",
+            "owe",
+            "lose"
+          ],
+          "distractors_pt": [
+            "gastar",
+            "dever",
+            "perder"
+          ],
+          "crossword_clue": "Get money for the work you do"
+        },
+        {
+          "key": "employee",
+          "en": "employee",
+          "pt": "funcionário",
+          "part_of_speech": "noun",
+          "emoji": "1f9d1-200d-1f4bc",
+          "example_en": "Every employee gets a day off.",
+          "example_pt": "Todo funcionário ganha um dia de folga.",
+          "distractors_en": [
+            "customer",
+            "visitor",
+            "owner"
+          ],
+          "distractors_pt": [
+            "cliente",
+            "visitante",
+            "dono"
+          ],
+          "crossword_clue": "A person who works for a company"
+        },
+        {
+          "key": "deal",
+          "en": "deal",
+          "pt": "acordo",
+          "part_of_speech": "noun",
+          "emoji": "1f91d",
+          "example_en": "We made a deal with the new client.",
+          "example_pt": "Nós fechamos um acordo com o novo cliente.",
+          "distractors_en": [
+            "fight",
+            "debt",
+            "mistake"
+          ],
+          "distractors_pt": [
+            "briga",
+            "dívida",
+            "erro"
+          ],
+          "crossword_clue": "When two sides agree to do business"
+        },
+        {
+          "key": "growth",
+          "en": "growth",
+          "pt": "crescimento",
+          "part_of_speech": "noun",
+          "emoji": "1f4c8",
+          "example_en": "The company had fast growth last year.",
+          "example_pt": "A empresa teve um crescimento rápido no ano passado.",
+          "distractors_en": [
+            "loss",
+            "drop",
+            "crisis"
+          ],
+          "distractors_pt": [
+            "perda",
+            "queda",
+            "crise"
+          ],
+          "crossword_clue": "When something gets bigger over time"
+        },
+        {
+          "key": "target",
+          "en": "target",
+          "pt": "meta",
+          "part_of_speech": "noun",
+          "emoji": "1f3af",
+          "example_en": "Our sales target is very high.",
+          "example_pt": "Nossa meta de vendas é muito alta.",
+          "distractors_en": [
+            "rule",
+            "limit",
+            "reward"
+          ],
+          "distractors_pt": [
+            "regra",
+            "limite",
+            "recompensa"
+          ],
+          "crossword_clue": "A result you plan to reach"
+        },
+        {
+          "key": "leader",
+          "en": "leader",
+          "pt": "líder",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "A good leader listens to the team.",
+          "example_pt": "Um bom líder escuta a equipe.",
+          "distractors_en": [
+            "follower",
+            "member",
+            "guest"
+          ],
+          "distractors_pt": [
+            "seguidor",
+            "membro",
+            "convidado"
+          ],
+          "crossword_clue": "The person who guides a group"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s01-x1",
+          "position": 1,
+          "en": "Her career started in a bank.",
+          "pt": "A carreira dela começou em um banco.",
+          "target_word_key": "career"
+        },
+        {
+          "key": "l5-s01-x2",
+          "position": 2,
+          "en": "They will hire a new manager.",
+          "pt": "Eles vão contratar um novo gerente.",
+          "target_word_key": "hire"
+        },
+        {
+          "key": "l5-s01-x3",
+          "position": 3,
+          "en": "You should learn a new skill.",
+          "pt": "Você deveria aprender uma nova habilidade.",
+          "target_word_key": "skill"
+        },
+        {
+          "key": "l5-s01-x4",
+          "position": 4,
+          "en": "She is a natural leader.",
+          "pt": "Ela é uma líder nata.",
+          "target_word_key": "leader"
+        },
+        {
+          "key": "l5-s01-x5",
+          "position": 5,
+          "en": "We closed a big deal.",
+          "pt": "Nós fechamos um grande negócio.",
+          "target_word_key": "deal"
+        }
+      ]
+    },
+    {
+      "key": "l5-s02",
+      "position": 2,
+      "title": "Meio ambiente",
+      "words": [
+        {
+          "key": "environment",
+          "en": "environment",
+          "pt": "meio ambiente",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "We must protect the environment.",
+          "example_pt": "Nós devemos proteger o meio ambiente.",
+          "distractors_en": [
+            "economy",
+            "industry",
+            "traffic"
+          ],
+          "distractors_pt": [
+            "economia",
+            "indústria",
+            "trânsito"
+          ],
+          "crossword_clue": "The air, water and land around us"
+        },
+        {
+          "key": "pollution",
+          "en": "pollution",
+          "pt": "poluição",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Air pollution is a big problem in cities.",
+          "example_pt": "A poluição do ar é um grande problema nas cidades.",
+          "distractors_en": [
+            "traffic",
+            "noise",
+            "weather"
+          ],
+          "distractors_pt": [
+            "trânsito",
+            "barulho",
+            "tempo"
+          ],
+          "crossword_clue": "Dirty air, water or land"
+        },
+        {
+          "key": "recycle",
+          "en": "recycle",
+          "pt": "reciclar",
+          "part_of_speech": "verb",
+          "emoji": "267b",
+          "example_en": "We recycle paper and glass.",
+          "example_pt": "Nós reciclamos papel e vidro.",
+          "distractors_en": [
+            "burn",
+            "throw",
+            "buy"
+          ],
+          "distractors_pt": [
+            "queimar",
+            "jogar",
+            "comprar"
+          ],
+          "crossword_clue": "Use old things again to make new ones"
+        },
+        {
+          "key": "plastic",
+          "en": "plastic",
+          "pt": "plástico",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "This bottle is made of plastic.",
+          "example_pt": "Esta garrafa é feita de plástico.",
+          "distractors_en": [
+            "glass",
+            "metal",
+            "wood"
+          ],
+          "distractors_pt": [
+            "vidro",
+            "metal",
+            "madeira"
+          ],
+          "crossword_clue": "A light material used for bags and bottles"
+        },
+        {
+          "key": "energy",
+          "en": "energy",
+          "pt": "energia",
+          "part_of_speech": "noun",
+          "emoji": "26a1",
+          "example_en": "Solar energy comes from the sun.",
+          "example_pt": "A energia solar vem do sol.",
+          "distractors_en": [
+            "fuel",
+            "smoke",
+            "heat"
+          ],
+          "distractors_pt": [
+            "combustível",
+            "fumaça",
+            "calor"
+          ],
+          "crossword_clue": "Power that makes machines and lights work"
+        },
+        {
+          "key": "climate",
+          "en": "climate",
+          "pt": "clima",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The climate is changing fast.",
+          "example_pt": "O clima está mudando rápido.",
+          "distractors_en": [
+            "season",
+            "landscape",
+            "soil"
+          ],
+          "distractors_pt": [
+            "estação",
+            "paisagem",
+            "solo"
+          ],
+          "crossword_clue": "The usual weather in a place over many years"
+        },
+        {
+          "key": "planet",
+          "en": "planet",
+          "pt": "planeta",
+          "part_of_speech": "noun",
+          "emoji": "1f30d",
+          "example_en": "Earth is the only planet we have.",
+          "example_pt": "A Terra é o único planeta que nós temos.",
+          "distractors_en": [
+            "star",
+            "moon",
+            "comet"
+          ],
+          "distractors_pt": [
+            "estrela",
+            "lua",
+            "cometa"
+          ],
+          "crossword_clue": "Earth and Mars are two of them"
+        },
+        {
+          "key": "plant",
+          "en": "plant",
+          "pt": "planta",
+          "part_of_speech": "noun",
+          "emoji": "1f331",
+          "example_en": "This plant needs a lot of water.",
+          "example_pt": "Esta planta precisa de muita água.",
+          "distractors_en": [
+            "rock",
+            "insect",
+            "mushroom"
+          ],
+          "distractors_pt": [
+            "pedra",
+            "inseto",
+            "cogumelo"
+          ],
+          "crossword_clue": "A living thing that grows in the ground"
+        },
+        {
+          "key": "protect",
+          "en": "protect",
+          "pt": "proteger",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Trees protect us from the heat.",
+          "example_pt": "As árvores nos protegem do calor.",
+          "distractors_en": [
+            "destroy",
+            "ignore",
+            "attack"
+          ],
+          "distractors_pt": [
+            "destruir",
+            "ignorar",
+            "atacar"
+          ],
+          "crossword_clue": "Keep something safe from harm"
+        },
+        {
+          "key": "waste",
+          "en": "waste",
+          "pt": "desperdício",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Food waste is a serious problem.",
+          "example_pt": "O desperdício de comida é um problema sério.",
+          "distractors_en": [
+            "profit",
+            "saving",
+            "harvest"
+          ],
+          "distractors_pt": [
+            "lucro",
+            "economia",
+            "colheita"
+          ],
+          "crossword_clue": "Using too much of something for no reason"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s02-x1",
+          "position": 1,
+          "en": "Plastic is bad for the ocean.",
+          "pt": "O plástico faz mal ao oceano.",
+          "target_word_key": "plastic"
+        },
+        {
+          "key": "l5-s02-x2",
+          "position": 2,
+          "en": "We should save energy at home.",
+          "pt": "Nós devemos economizar energia em casa.",
+          "target_word_key": "energy"
+        },
+        {
+          "key": "l5-s02-x3",
+          "position": 3,
+          "en": "Our planet is in danger.",
+          "pt": "Nosso planeta está em perigo.",
+          "target_word_key": "planet"
+        },
+        {
+          "key": "l5-s02-x4",
+          "position": 4,
+          "en": "Can we recycle this box?",
+          "pt": "Nós podemos reciclar esta caixa?",
+          "target_word_key": "recycle"
+        },
+        {
+          "key": "l5-s02-x5",
+          "position": 5,
+          "en": "The climate has changed a lot.",
+          "pt": "O clima mudou muito.",
+          "target_word_key": "climate"
+        }
+      ]
+    },
+    {
+      "key": "l5-s03",
+      "position": 3,
+      "title": "Emoções e opiniões",
+      "words": [
+        {
+          "key": "opinion",
+          "en": "opinion",
+          "pt": "opinião",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "In my opinion, the movie is too long.",
+          "example_pt": "Na minha opinião, o filme é longo demais.",
+          "distractors_en": [
+            "fact",
+            "rule",
+            "answer"
+          ],
+          "distractors_pt": [
+            "fato",
+            "regra",
+            "resposta"
+          ],
+          "crossword_clue": "What you think about something"
+        },
+        {
+          "key": "agree",
+          "en": "agree",
+          "pt": "concordar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I agree with you.",
+          "example_pt": "Eu concordo com você.",
+          "distractors_en": [
+            "argue",
+            "refuse",
+            "doubt"
+          ],
+          "distractors_pt": [
+            "discutir",
+            "recusar",
+            "duvidar"
+          ],
+          "crossword_clue": "Have the same opinion as someone"
+        },
+        {
+          "key": "believe",
+          "en": "believe",
+          "pt": "acreditar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I believe that you can win.",
+          "example_pt": "Eu acredito que você pode ganhar.",
+          "distractors_en": [
+            "doubt",
+            "forget",
+            "deny"
+          ],
+          "distractors_pt": [
+            "duvidar",
+            "esquecer",
+            "negar"
+          ],
+          "crossword_clue": "Think that something is true"
+        },
+        {
+          "key": "proud",
+          "en": "proud",
+          "pt": "orgulhoso",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "My parents are proud of me.",
+          "example_pt": "Meus pais estão orgulhosos de mim.",
+          "distractors_en": [
+            "ashamed",
+            "jealous",
+            "bored"
+          ],
+          "distractors_pt": [
+            "envergonhado",
+            "ciumento",
+            "entediado"
+          ],
+          "crossword_clue": "Happy about something good that you did"
+        },
+        {
+          "key": "lonely",
+          "en": "lonely",
+          "pt": "solitário",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "He feels lonely in the big city.",
+          "example_pt": "Ele se sente sozinho na cidade grande.",
+          "distractors_en": [
+            "popular",
+            "busy",
+            "excited"
+          ],
+          "distractors_pt": [
+            "popular",
+            "ocupado",
+            "animado"
+          ],
+          "crossword_clue": "Sad because you have no friends near you"
+        },
+        {
+          "key": "upset",
+          "en": "upset",
+          "pt": "chateado",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "She was upset about the news.",
+          "example_pt": "Ela ficou chateada com a notícia.",
+          "distractors_en": [
+            "relaxed",
+            "thankful",
+            "calm"
+          ],
+          "distractors_pt": [
+            "relaxado",
+            "grato",
+            "calmo"
+          ],
+          "crossword_clue": "Unhappy and a little angry"
+        },
+        {
+          "key": "confused",
+          "en": "confused",
+          "pt": "confuso",
+          "part_of_speech": "adjective",
+          "emoji": "1f615",
+          "example_en": "I am confused by this map.",
+          "example_pt": "Estou confuso com este mapa.",
+          "distractors_en": [
+            "sure",
+            "calm",
+            "ready"
+          ],
+          "distractors_pt": [
+            "certo",
+            "calmo",
+            "pronto"
+          ],
+          "crossword_clue": "Not able to understand or think clearly"
+        },
+        {
+          "key": "shocked",
+          "en": "shocked",
+          "pt": "chocado",
+          "part_of_speech": "adjective",
+          "emoji": "1f631",
+          "example_en": "We were shocked by the price.",
+          "example_pt": "Nós ficamos chocados com o preço.",
+          "distractors_en": [
+            "bored",
+            "pleased",
+            "sleepy"
+          ],
+          "distractors_pt": [
+            "entediado",
+            "satisfeito",
+            "sonolento"
+          ],
+          "crossword_clue": "Very surprised by something bad"
+        },
+        {
+          "key": "relieved",
+          "en": "relieved",
+          "pt": "aliviado",
+          "part_of_speech": "adjective",
+          "emoji": "1f60c",
+          "example_en": "I was relieved when the exam ended.",
+          "example_pt": "Fiquei aliviado quando a prova acabou.",
+          "distractors_en": [
+            "nervous",
+            "angry",
+            "worried"
+          ],
+          "distractors_pt": [
+            "nervoso",
+            "bravo",
+            "preocupado"
+          ],
+          "crossword_clue": "Happy because a problem is over"
+        },
+        {
+          "key": "think",
+          "en": "think",
+          "pt": "pensar",
+          "part_of_speech": "verb",
+          "emoji": "1f914",
+          "example_en": "I think about my future a lot.",
+          "example_pt": "Eu penso muito no meu futuro.",
+          "distractors_en": [
+            "forget",
+            "ignore",
+            "sleep"
+          ],
+          "distractors_pt": [
+            "esquecer",
+            "ignorar",
+            "dormir"
+          ],
+          "crossword_clue": "Use your mind to have ideas"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s03-x1",
+          "position": 1,
+          "en": "We don't agree on this.",
+          "pt": "Nós não concordamos nisso.",
+          "target_word_key": "agree"
+        },
+        {
+          "key": "l5-s03-x2",
+          "position": 2,
+          "en": "I am very proud of you.",
+          "pt": "Eu estou muito orgulhoso de você.",
+          "target_word_key": "proud"
+        },
+        {
+          "key": "l5-s03-x3",
+          "position": 3,
+          "en": "What is your opinion?",
+          "pt": "Qual é a sua opinião?",
+          "target_word_key": "opinion"
+        },
+        {
+          "key": "l5-s03-x4",
+          "position": 4,
+          "en": "She seems a bit confused.",
+          "pt": "Ela parece um pouco confusa.",
+          "target_word_key": "confused"
+        },
+        {
+          "key": "l5-s03-x5",
+          "position": 5,
+          "en": "I can't believe it!",
+          "pt": "Eu não acredito!",
+          "target_word_key": "believe"
+        }
+      ]
+    },
+    {
+      "key": "l5-s04",
+      "position": 4,
+      "title": "Notícias",
+      "words": [
+        {
+          "key": "news",
+          "en": "news",
+          "pt": "notícias",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Did you hear the news?",
+          "example_pt": "Você ouviu as notícias?",
+          "distractors_en": [
+            "story",
+            "joke",
+            "advice"
+          ],
+          "distractors_pt": [
+            "história",
+            "piada",
+            "conselho"
+          ],
+          "crossword_clue": "New information about recent events"
+        },
+        {
+          "key": "newspaper",
+          "en": "newspaper",
+          "pt": "jornal",
+          "part_of_speech": "noun",
+          "emoji": "1f4f0",
+          "example_en": "My grandpa reads the newspaper every day.",
+          "example_pt": "Meu avô lê o jornal todo dia.",
+          "distractors_en": [
+            "magazine",
+            "book",
+            "letter"
+          ],
+          "distractors_pt": [
+            "revista",
+            "livro",
+            "carta"
+          ],
+          "crossword_clue": "Printed pages with the news of the day"
+        },
+        {
+          "key": "article",
+          "en": "article",
+          "pt": "artigo",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I read an article about space.",
+          "example_pt": "Eu li um artigo sobre o espaço.",
+          "distractors_en": [
+            "chapter",
+            "poem",
+            "ad"
+          ],
+          "distractors_pt": [
+            "capítulo",
+            "poema",
+            "anúncio"
+          ],
+          "crossword_clue": "A piece of writing in a newspaper"
+        },
+        {
+          "key": "report",
+          "en": "report",
+          "pt": "reportagem",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I saw a report about the fire on TV.",
+          "example_pt": "Eu vi uma reportagem sobre o incêndio na TV.",
+          "distractors_en": [
+            "rumor",
+            "joke",
+            "poem"
+          ],
+          "distractors_pt": [
+            "boato",
+            "piada",
+            "poema"
+          ],
+          "crossword_clue": "A story that gives the facts about an event"
+        },
+        {
+          "key": "fact",
+          "en": "fact",
+          "pt": "fato",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "That is a fact, not an opinion.",
+          "example_pt": "Isso é um fato, não uma opinião.",
+          "distractors_en": [
+            "lie",
+            "guess",
+            "dream"
+          ],
+          "distractors_pt": [
+            "mentira",
+            "palpite",
+            "sonho"
+          ],
+          "crossword_clue": "Something that is true"
+        },
+        {
+          "key": "rumor",
+          "en": "rumor",
+          "pt": "boato",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Don't believe every rumor you hear.",
+          "example_pt": "Não acredite em todo boato que você ouve.",
+          "distractors_en": [
+            "fact",
+            "report",
+            "truth"
+          ],
+          "distractors_pt": [
+            "fato",
+            "reportagem",
+            "verdade"
+          ],
+          "crossword_clue": "A story people tell that may not be true"
+        },
+        {
+          "key": "press",
+          "en": "press",
+          "pt": "imprensa",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The press asked the coach many questions.",
+          "example_pt": "A imprensa fez muitas perguntas ao treinador.",
+          "distractors_en": [
+            "public",
+            "police",
+            "crowd"
+          ],
+          "distractors_pt": [
+            "público",
+            "polícia",
+            "multidão"
+          ],
+          "crossword_clue": "Newspapers, magazines and reporters as a group"
+        },
+        {
+          "key": "world",
+          "en": "world",
+          "pt": "mundo",
+          "part_of_speech": "noun",
+          "emoji": "1f30e",
+          "example_en": "This news is important for the world.",
+          "example_pt": "Esta notícia é importante para o mundo.",
+          "distractors_en": [
+            "country",
+            "city",
+            "town"
+          ],
+          "distractors_pt": [
+            "país",
+            "cidade",
+            "vila"
+          ],
+          "crossword_clue": "Earth and all the people on it"
+        },
+        {
+          "key": "television",
+          "en": "television",
+          "pt": "televisão",
+          "part_of_speech": "noun",
+          "emoji": "1f4fa",
+          "example_en": "We watched the game on television.",
+          "example_pt": "Nós assistimos ao jogo na televisão.",
+          "distractors_en": [
+            "radio",
+            "computer",
+            "phone"
+          ],
+          "distractors_pt": [
+            "rádio",
+            "computador",
+            "celular"
+          ],
+          "crossword_clue": "A box with a screen that shows programs"
+        },
+        {
+          "key": "microphone",
+          "en": "microphone",
+          "pt": "microfone",
+          "part_of_speech": "noun",
+          "emoji": "1f3a4",
+          "example_en": "The reporter held the microphone.",
+          "example_pt": "O repórter segurou o microfone.",
+          "distractors_en": [
+            "speaker",
+            "camera",
+            "headset"
+          ],
+          "distractors_pt": [
+            "alto-falante",
+            "câmera",
+            "fone"
+          ],
+          "crossword_clue": "You speak into it to make your voice louder"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s04-x1",
+          "position": 1,
+          "en": "The news was not good.",
+          "pt": "As notícias não eram boas.",
+          "target_word_key": "news"
+        },
+        {
+          "key": "l5-s04-x2",
+          "position": 2,
+          "en": "Who wrote this article?",
+          "pt": "Quem escreveu este artigo?",
+          "target_word_key": "article"
+        },
+        {
+          "key": "l5-s04-x3",
+          "position": 3,
+          "en": "Is that a fact?",
+          "pt": "Isso é um fato?",
+          "target_word_key": "fact"
+        },
+        {
+          "key": "l5-s04-x4",
+          "position": 4,
+          "en": "The world is changing fast.",
+          "pt": "O mundo está mudando rápido.",
+          "target_word_key": "world"
+        },
+        {
+          "key": "l5-s04-x5",
+          "position": 5,
+          "en": "I heard a strange rumor.",
+          "pt": "Eu ouvi um boato estranho.",
+          "target_word_key": "rumor"
+        }
+      ]
+    },
+    {
+      "key": "l5-s05",
+      "position": 5,
+      "title": "Bem-estar",
+      "words": [
+        {
+          "key": "health",
+          "en": "health",
+          "pt": "saúde",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Sleep is important for your health.",
+          "example_pt": "O sono é importante para a sua saúde.",
+          "distractors_en": [
+            "wealth",
+            "beauty",
+            "luck"
+          ],
+          "distractors_pt": [
+            "riqueza",
+            "beleza",
+            "sorte"
+          ],
+          "crossword_clue": "How well your body and mind are"
+        },
+        {
+          "key": "stress",
+          "en": "stress",
+          "pt": "estresse",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Too much work causes stress.",
+          "example_pt": "Trabalho demais causa estresse.",
+          "distractors_en": [
+            "peace",
+            "rest",
+            "joy"
+          ],
+          "distractors_pt": [
+            "paz",
+            "descanso",
+            "alegria"
+          ],
+          "crossword_clue": "A feeling of worry from too much pressure"
+        },
+        {
+          "key": "relax",
+          "en": "relax",
+          "pt": "relaxar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I like to relax on the weekend.",
+          "example_pt": "Eu gosto de relaxar no fim de semana.",
+          "distractors_en": [
+            "worry",
+            "hurry",
+            "work"
+          ],
+          "distractors_pt": [
+            "preocupar-se",
+            "apressar-se",
+            "trabalhar"
+          ],
+          "crossword_clue": "Rest and become calm"
+        },
+        {
+          "key": "diet",
+          "en": "diet",
+          "pt": "dieta",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "A good diet has many vegetables.",
+          "example_pt": "Uma boa dieta tem muitos legumes.",
+          "distractors_en": [
+            "menu",
+            "meal",
+            "recipe"
+          ],
+          "distractors_pt": [
+            "cardápio",
+            "refeição",
+            "receita"
+          ],
+          "crossword_clue": "The food you usually eat"
+        },
+        {
+          "key": "habit",
+          "en": "habit",
+          "pt": "hábito",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Reading is a good habit.",
+          "example_pt": "Ler é um bom hábito.",
+          "distractors_en": [
+            "skill",
+            "hobby",
+            "rule"
+          ],
+          "distractors_pt": [
+            "habilidade",
+            "passatempo",
+            "regra"
+          ],
+          "crossword_clue": "Something you do often without thinking"
+        },
+        {
+          "key": "balance",
+          "en": "balance",
+          "pt": "equilíbrio",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Try to find a balance between work and fun.",
+          "example_pt": "Tente encontrar um equilíbrio entre trabalho e diversão.",
+          "distractors_en": [
+            "pressure",
+            "conflict",
+            "speed"
+          ],
+          "distractors_pt": [
+            "pressão",
+            "conflito",
+            "velocidade"
+          ],
+          "crossword_clue": "When things are equal and stable"
+        },
+        {
+          "key": "massage",
+          "en": "massage",
+          "pt": "massagem",
+          "part_of_speech": "noun",
+          "emoji": "1f486",
+          "example_en": "A massage helps my back pain.",
+          "example_pt": "Uma massagem ajuda na minha dor nas costas.",
+          "distractors_en": [
+            "exercise",
+            "shower",
+            "stretch"
+          ],
+          "distractors_pt": [
+            "exercício",
+            "chuveiro",
+            "alongamento"
+          ],
+          "crossword_clue": "Rubbing the body to make the muscles soft"
+        },
+        {
+          "key": "sauna",
+          "en": "sauna",
+          "pt": "sauna",
+          "part_of_speech": "noun",
+          "emoji": "1f9d6",
+          "example_en": "The hotel has a sauna and a pool.",
+          "example_pt": "O hotel tem uma sauna e uma piscina.",
+          "distractors_en": [
+            "pool",
+            "gym",
+            "garden"
+          ],
+          "distractors_pt": [
+            "piscina",
+            "academia",
+            "jardim"
+          ],
+          "crossword_clue": "A hot room where you sit and sweat"
+        },
+        {
+          "key": "nap",
+          "en": "nap",
+          "pt": "cochilo",
+          "part_of_speech": "noun",
+          "emoji": "1f4a4",
+          "example_en": "I take a short nap after lunch.",
+          "example_pt": "Eu tiro um cochilo depois do almoço.",
+          "distractors_en": [
+            "snack",
+            "walk",
+            "break"
+          ],
+          "distractors_pt": [
+            "lanche",
+            "caminhada",
+            "pausa"
+          ],
+          "crossword_clue": "A short sleep during the day"
+        },
+        {
+          "key": "bath",
+          "en": "bath",
+          "pt": "banho",
+          "part_of_speech": "noun",
+          "emoji": "1f6c0",
+          "example_en": "A hot bath helps me sleep.",
+          "example_pt": "Um banho quente me ajuda a dormir.",
+          "distractors_en": [
+            "meal",
+            "walk",
+            "drink"
+          ],
+          "distractors_pt": [
+            "refeição",
+            "passeio",
+            "bebida"
+          ],
+          "crossword_clue": "You sit in warm water to wash your body"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s05-x1",
+          "position": 1,
+          "en": "Stress is bad for your health.",
+          "pt": "O estresse faz mal para a saúde.",
+          "target_word_key": "health"
+        },
+        {
+          "key": "l5-s05-x2",
+          "position": 2,
+          "en": "You need to relax more.",
+          "pt": "Você precisa relaxar mais.",
+          "target_word_key": "relax"
+        },
+        {
+          "key": "l5-s05-x3",
+          "position": 3,
+          "en": "I started a new diet.",
+          "pt": "Eu comecei uma dieta nova.",
+          "target_word_key": "diet"
+        },
+        {
+          "key": "l5-s05-x4",
+          "position": 4,
+          "en": "He has a bad habit.",
+          "pt": "Ele tem um mau hábito.",
+          "target_word_key": "habit"
+        },
+        {
+          "key": "l5-s05-x5",
+          "position": 5,
+          "en": "The baby needs a nap.",
+          "pt": "O bebê precisa de um cochilo.",
+          "target_word_key": "nap"
+        }
+      ]
+    },
+    {
+      "key": "l5-s06",
+      "position": 6,
+      "title": "Cultura",
+      "words": [
+        {
+          "key": "culture",
+          "en": "culture",
+          "pt": "cultura",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Food is an important part of our culture.",
+          "example_pt": "A comida é uma parte importante da nossa cultura.",
+          "distractors_en": [
+            "nature",
+            "science",
+            "sport"
+          ],
+          "distractors_pt": [
+            "natureza",
+            "ciência",
+            "esporte"
+          ],
+          "crossword_clue": "The ideas, art and way of life of a group"
+        },
+        {
+          "key": "tradition",
+          "en": "tradition",
+          "pt": "tradição",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Eating cake on birthdays is a tradition.",
+          "example_pt": "Comer bolo em aniversários é uma tradição.",
+          "distractors_en": [
+            "rule",
+            "law",
+            "trend"
+          ],
+          "distractors_pt": [
+            "regra",
+            "lei",
+            "tendência"
+          ],
+          "crossword_clue": "Something people have done for many years"
+        },
+        {
+          "key": "custom",
+          "en": "custom",
+          "pt": "costume",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "It is a local custom to shake hands.",
+          "example_pt": "É um costume local apertar as mãos.",
+          "distractors_en": [
+            "trend",
+            "fashion",
+            "mistake"
+          ],
+          "distractors_pt": [
+            "tendência",
+            "moda",
+            "erro"
+          ],
+          "crossword_clue": "The usual way people do things in a place"
+        },
+        {
+          "key": "festival",
+          "en": "festival",
+          "pt": "festival",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The music festival lasts three days.",
+          "example_pt": "O festival de música dura três dias.",
+          "distractors_en": [
+            "meeting",
+            "class",
+            "market"
+          ],
+          "distractors_pt": [
+            "reunião",
+            "aula",
+            "mercado"
+          ],
+          "crossword_clue": "A big event with music, food or art"
+        },
+        {
+          "key": "museum",
+          "en": "museum",
+          "pt": "museu",
+          "part_of_speech": "noun",
+          "emoji": "1f3db",
+          "example_en": "The museum has old paintings.",
+          "example_pt": "O museu tem pinturas antigas.",
+          "distractors_en": [
+            "library",
+            "theater",
+            "school"
+          ],
+          "distractors_pt": [
+            "biblioteca",
+            "teatro",
+            "escola"
+          ],
+          "crossword_clue": "A building where you see art and old objects"
+        },
+        {
+          "key": "history",
+          "en": "history",
+          "pt": "história",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I love learning about history.",
+          "example_pt": "Eu adoro aprender sobre história.",
+          "distractors_en": [
+            "science",
+            "geography",
+            "math"
+          ],
+          "distractors_pt": [
+            "ciência",
+            "geografia",
+            "matemática"
+          ],
+          "crossword_clue": "The study of the past"
+        },
+        {
+          "key": "castle",
+          "en": "castle",
+          "pt": "castelo",
+          "part_of_speech": "noun",
+          "emoji": "1f3f0",
+          "example_en": "The king lived in a big castle.",
+          "example_pt": "O rei morava num grande castelo.",
+          "distractors_en": [
+            "tower",
+            "bridge",
+            "farm"
+          ],
+          "distractors_pt": [
+            "torre",
+            "ponte",
+            "fazenda"
+          ],
+          "crossword_clue": "A large old building with high stone walls"
+        },
+        {
+          "key": "crown",
+          "en": "crown",
+          "pt": "coroa",
+          "part_of_speech": "noun",
+          "emoji": "1f451",
+          "example_en": "The queen wears a gold crown.",
+          "example_pt": "A rainha usa uma coroa de ouro.",
+          "distractors_en": [
+            "hat",
+            "ring",
+            "necklace"
+          ],
+          "distractors_pt": [
+            "chapéu",
+            "anel",
+            "colar"
+          ],
+          "crossword_clue": "A king wears it on his head"
+        },
+        {
+          "key": "vase",
+          "en": "vase",
+          "pt": "vaso",
+          "part_of_speech": "noun",
+          "emoji": "1f3fa",
+          "example_en": "This old vase is very valuable.",
+          "example_pt": "Este vaso antigo é muito valioso.",
+          "distractors_en": [
+            "bowl",
+            "jar",
+            "cup"
+          ],
+          "distractors_pt": [
+            "tigela",
+            "pote",
+            "xícara"
+          ],
+          "crossword_clue": "A pot for flowers or a work of art"
+        },
+        {
+          "key": "legend",
+          "en": "legend",
+          "pt": "lenda",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "There is an old legend about this lake.",
+          "example_pt": "Existe uma lenda antiga sobre este lago.",
+          "distractors_en": [
+            "fact",
+            "report",
+            "recipe"
+          ],
+          "distractors_pt": [
+            "fato",
+            "reportagem",
+            "receita"
+          ],
+          "crossword_clue": "An old story that may not be true"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s06-x1",
+          "position": 1,
+          "en": "The festival was a big success.",
+          "pt": "O festival foi um grande sucesso.",
+          "target_word_key": "festival"
+        },
+        {
+          "key": "l5-s06-x2",
+          "position": 2,
+          "en": "This castle is very old.",
+          "pt": "Este castelo é muito antigo.",
+          "target_word_key": "castle"
+        },
+        {
+          "key": "l5-s06-x3",
+          "position": 3,
+          "en": "We visited the museum.",
+          "pt": "Nós visitamos o museu.",
+          "target_word_key": "museum"
+        },
+        {
+          "key": "l5-s06-x4",
+          "position": 4,
+          "en": "She studies history at college.",
+          "pt": "Ela estuda história na faculdade.",
+          "target_word_key": "history"
+        },
+        {
+          "key": "l5-s06-x5",
+          "position": 5,
+          "en": "It is an old tradition.",
+          "pt": "É uma tradição antiga.",
+          "target_word_key": "tradition"
+        }
+      ]
+    },
+    {
+      "key": "l5-s07",
+      "position": 7,
+      "title": "Internet",
+      "words": [
+        {
+          "key": "website",
+          "en": "website",
+          "pt": "site",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our school has a new website.",
+          "example_pt": "Nossa escola tem um site novo.",
+          "distractors_en": [
+            "app",
+            "channel",
+            "magazine"
+          ],
+          "distractors_pt": [
+            "aplicativo",
+            "canal",
+            "revista"
+          ],
+          "crossword_clue": "A group of pages on the internet"
+        },
+        {
+          "key": "online",
+          "en": "online",
+          "pt": "online",
+          "part_of_speech": "adverb",
+          "emoji": null,
+          "example_en": "I buy most things online.",
+          "example_pt": "Eu compro a maioria das coisas pela internet.",
+          "distractors_en": [
+            "offline",
+            "abroad",
+            "outside"
+          ],
+          "distractors_pt": [
+            "offline",
+            "no exterior",
+            "lá fora"
+          ],
+          "crossword_clue": "On the internet"
+        },
+        {
+          "key": "download",
+          "en": "download",
+          "pt": "baixar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "You can download the file for free.",
+          "example_pt": "Você pode baixar o arquivo de graça.",
+          "distractors_en": [
+            "upload",
+            "delete",
+            "print"
+          ],
+          "distractors_pt": [
+            "enviar",
+            "apagar",
+            "imprimir"
+          ],
+          "crossword_clue": "Copy something from the internet to your device"
+        },
+        {
+          "key": "search",
+          "en": "search",
+          "pt": "pesquisar",
+          "part_of_speech": "verb",
+          "emoji": "1f50d",
+          "example_en": "Search for the answer on the web.",
+          "example_pt": "Pesquise a resposta na internet.",
+          "distractors_en": [
+            "hide",
+            "lose",
+            "close"
+          ],
+          "distractors_pt": [
+            "esconder",
+            "perder",
+            "fechar"
+          ],
+          "crossword_clue": "Look for something on the internet"
+        },
+        {
+          "key": "link",
+          "en": "link",
+          "pt": "link",
+          "part_of_speech": "noun",
+          "emoji": "1f517",
+          "example_en": "Click the link to see the video.",
+          "example_pt": "Clique no link para ver o vídeo.",
+          "distractors_en": [
+            "button",
+            "page",
+            "tab"
+          ],
+          "distractors_pt": [
+            "botão",
+            "página",
+            "aba"
+          ],
+          "crossword_clue": "Words you click to go to another page"
+        },
+        {
+          "key": "share",
+          "en": "share",
+          "pt": "compartilhar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Share this photo with your friends.",
+          "example_pt": "Compartilhe esta foto com seus amigos.",
+          "distractors_en": [
+            "hide",
+            "delete",
+            "keep"
+          ],
+          "distractors_pt": [
+            "esconder",
+            "apagar",
+            "guardar"
+          ],
+          "crossword_clue": "Let other people see or use something"
+        },
+        {
+          "key": "post",
+          "en": "post",
+          "pt": "publicar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "She will post the photos tonight.",
+          "example_pt": "Ela vai publicar as fotos hoje à noite.",
+          "distractors_en": [
+            "delete",
+            "hide",
+            "copy"
+          ],
+          "distractors_pt": [
+            "apagar",
+            "esconder",
+            "copiar"
+          ],
+          "crossword_clue": "Put a photo or a message on social media"
+        },
+        {
+          "key": "user",
+          "en": "user",
+          "pt": "usuário",
+          "part_of_speech": "noun",
+          "emoji": "1f464",
+          "example_en": "Each user has a profile.",
+          "example_pt": "Cada usuário tem um perfil.",
+          "distractors_en": [
+            "owner",
+            "seller",
+            "guest"
+          ],
+          "distractors_pt": [
+            "dono",
+            "vendedor",
+            "convidado"
+          ],
+          "crossword_clue": "A person who uses an app or a website"
+        },
+        {
+          "key": "privacy",
+          "en": "privacy",
+          "pt": "privacidade",
+          "part_of_speech": "noun",
+          "emoji": "1f512",
+          "example_en": "Check your privacy settings.",
+          "example_pt": "Confira suas configurações de privacidade.",
+          "distractors_en": [
+            "speed",
+            "access",
+            "storage"
+          ],
+          "distractors_pt": [
+            "velocidade",
+            "acesso",
+            "armazenamento"
+          ],
+          "crossword_clue": "Keeping your personal life secret from others"
+        },
+        {
+          "key": "like",
+          "en": "like",
+          "pt": "curtir",
+          "part_of_speech": "verb",
+          "emoji": "1f44d",
+          "example_en": "Like the page to follow us.",
+          "example_pt": "Curta a página para nos seguir.",
+          "distractors_en": [
+            "block",
+            "report",
+            "ignore"
+          ],
+          "distractors_pt": [
+            "bloquear",
+            "denunciar",
+            "ignorar"
+          ],
+          "crossword_clue": "Click a thumbs up to show you enjoy a post"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s07-x1",
+          "position": 1,
+          "en": "Visit our website.",
+          "pt": "Visite o nosso site.",
+          "target_word_key": "website"
+        },
+        {
+          "key": "l5-s07-x2",
+          "position": 2,
+          "en": "Can I share your post?",
+          "pt": "Posso compartilhar sua publicação?",
+          "target_word_key": "share"
+        },
+        {
+          "key": "l5-s07-x3",
+          "position": 3,
+          "en": "The link does not work.",
+          "pt": "O link não funciona.",
+          "target_word_key": "link"
+        },
+        {
+          "key": "l5-s07-x4",
+          "position": 4,
+          "en": "Never share your password online.",
+          "pt": "Nunca compartilhe sua senha online.",
+          "target_word_key": "online"
+        },
+        {
+          "key": "l5-s07-x5",
+          "position": 5,
+          "en": "I will download the app.",
+          "pt": "Eu vou baixar o aplicativo.",
+          "target_word_key": "download"
+        }
+      ]
+    },
+    {
+      "key": "l5-s08",
+      "position": 8,
+      "title": "Consumo",
+      "words": [
+        {
+          "key": "customer",
+          "en": "customer",
+          "pt": "cliente",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The customer wants to speak to the manager.",
+          "example_pt": "O cliente quer falar com o gerente.",
+          "distractors_en": [
+            "seller",
+            "owner",
+            "worker"
+          ],
+          "distractors_pt": [
+            "vendedor",
+            "dono",
+            "operário"
+          ],
+          "crossword_clue": "A person who buys from a store"
+        },
+        {
+          "key": "product",
+          "en": "product",
+          "pt": "produto",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "This new product sells very well.",
+          "example_pt": "Este produto novo vende muito bem.",
+          "distractors_en": [
+            "service",
+            "price",
+            "market"
+          ],
+          "distractors_pt": [
+            "serviço",
+            "preço",
+            "mercado"
+          ],
+          "crossword_clue": "Something that is made to be sold"
+        },
+        {
+          "key": "brand",
+          "en": "brand",
+          "pt": "marca",
+          "part_of_speech": "noun",
+          "emoji": "2122",
+          "example_en": "What brand is your phone?",
+          "example_pt": "Qual é a marca do seu celular?",
+          "distractors_en": [
+            "model",
+            "size",
+            "price"
+          ],
+          "distractors_pt": [
+            "modelo",
+            "tamanho",
+            "preço"
+          ],
+          "crossword_clue": "The name a company gives to its products"
+        },
+        {
+          "key": "sale",
+          "en": "sale",
+          "pt": "liquidação",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The store has a big sale this week.",
+          "example_pt": "A loja está com uma grande liquidação nesta semana.",
+          "distractors_en": [
+            "fee",
+            "debt",
+            "loss"
+          ],
+          "distractors_pt": [
+            "taxa",
+            "dívida",
+            "prejuízo"
+          ],
+          "crossword_clue": "A time when things in a shop cost less"
+        },
+        {
+          "key": "discount",
+          "en": "discount",
+          "pt": "desconto",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Students get a ten percent discount.",
+          "example_pt": "Estudantes ganham dez por cento de desconto.",
+          "distractors_en": [
+            "tax",
+            "fee",
+            "tip"
+          ],
+          "distractors_pt": [
+            "imposto",
+            "taxa",
+            "gorjeta"
+          ],
+          "crossword_clue": "Money taken off the usual price"
+        },
+        {
+          "key": "refund",
+          "en": "refund",
+          "pt": "reembolso",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I asked for a refund.",
+          "example_pt": "Eu pedi um reembolso.",
+          "distractors_en": [
+            "receipt",
+            "loan",
+            "bill"
+          ],
+          "distractors_pt": [
+            "recibo",
+            "empréstimo",
+            "conta"
+          ],
+          "crossword_clue": "Money a store gives back to you"
+        },
+        {
+          "key": "label",
+          "en": "label",
+          "pt": "etiqueta",
+          "part_of_speech": "noun",
+          "emoji": "1f3f7",
+          "example_en": "Read the label before you buy.",
+          "example_pt": "Leia a etiqueta antes de comprar.",
+          "distractors_en": [
+            "receipt",
+            "ticket",
+            "box"
+          ],
+          "distractors_pt": [
+            "recibo",
+            "bilhete",
+            "caixa"
+          ],
+          "crossword_clue": "A small paper with facts about a product"
+        },
+        {
+          "key": "factory",
+          "en": "factory",
+          "pt": "fábrica",
+          "part_of_speech": "noun",
+          "emoji": "1f3ed",
+          "example_en": "My uncle works in a car factory.",
+          "example_pt": "Meu tio trabalha numa fábrica de carros.",
+          "distractors_en": [
+            "office",
+            "farm",
+            "store"
+          ],
+          "distractors_pt": [
+            "escritório",
+            "fazenda",
+            "loja"
+          ],
+          "crossword_clue": "A building where machines make things"
+        },
+        {
+          "key": "wallet",
+          "en": "wallet",
+          "pt": "carteira",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I left my wallet at home.",
+          "example_pt": "Eu deixei minha carteira em casa.",
+          "distractors_en": [
+            "backpack",
+            "basket",
+            "box"
+          ],
+          "distractors_pt": [
+            "mochila",
+            "cesta",
+            "caixa"
+          ],
+          "crossword_clue": "A small case for your money and cards"
+        },
+        {
+          "key": "ad",
+          "en": "ad",
+          "pt": "anúncio",
+          "part_of_speech": "noun",
+          "emoji": "1f4e3",
+          "example_en": "I saw an ad for a new phone.",
+          "example_pt": "Eu vi um anúncio de um celular novo.",
+          "distractors_en": [
+            "review",
+            "article",
+            "receipt"
+          ],
+          "distractors_pt": [
+            "avaliação",
+            "artigo",
+            "recibo"
+          ],
+          "crossword_clue": "A short message that tries to sell you something"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s08-x1",
+          "position": 1,
+          "en": "The customer is always right.",
+          "pt": "O cliente tem sempre razão.",
+          "target_word_key": "customer"
+        },
+        {
+          "key": "l5-s08-x2",
+          "position": 2,
+          "en": "Is this shirt on sale?",
+          "pt": "Esta camisa está em liquidação?",
+          "target_word_key": "sale"
+        },
+        {
+          "key": "l5-s08-x3",
+          "position": 3,
+          "en": "Can I get a discount?",
+          "pt": "Posso ganhar um desconto?",
+          "target_word_key": "discount"
+        },
+        {
+          "key": "l5-s08-x4",
+          "position": 4,
+          "en": "This brand is very popular.",
+          "pt": "Esta marca é muito popular.",
+          "target_word_key": "brand"
+        },
+        {
+          "key": "l5-s08-x5",
+          "position": 5,
+          "en": "I found my wallet.",
+          "pt": "Eu achei minha carteira.",
+          "target_word_key": "wallet"
+        }
+      ]
+    },
+    {
+      "key": "l5-s09",
+      "position": 9,
+      "title": "Sociedade",
+      "words": [
+        {
+          "key": "society",
+          "en": "society",
+          "pt": "sociedade",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Every society needs good schools.",
+          "example_pt": "Toda sociedade precisa de boas escolas.",
+          "distractors_en": [
+            "company",
+            "team",
+            "class"
+          ],
+          "distractors_pt": [
+            "empresa",
+            "equipe",
+            "turma"
+          ],
+          "crossword_clue": "All the people who live together in a country"
+        },
+        {
+          "key": "community",
+          "en": "community",
+          "pt": "comunidade",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our community built a new park.",
+          "example_pt": "Nossa comunidade construiu um parque novo.",
+          "distractors_en": [
+            "company",
+            "army",
+            "crowd"
+          ],
+          "distractors_pt": [
+            "empresa",
+            "exército",
+            "multidão"
+          ],
+          "crossword_clue": "A group of people who live in the same area"
+        },
+        {
+          "key": "citizen",
+          "en": "citizen",
+          "pt": "cidadão",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "A good citizen respects the law.",
+          "example_pt": "Um bom cidadão respeita a lei.",
+          "distractors_en": [
+            "tourist",
+            "stranger",
+            "guest"
+          ],
+          "distractors_pt": [
+            "turista",
+            "estranho",
+            "convidado"
+          ],
+          "crossword_clue": "A person who belongs to a country"
+        },
+        {
+          "key": "law",
+          "en": "law",
+          "pt": "lei",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "It is against the law to drive fast here.",
+          "example_pt": "É contra a lei dirigir rápido aqui.",
+          "distractors_en": [
+            "tip",
+            "wish",
+            "habit"
+          ],
+          "distractors_pt": [
+            "dica",
+            "desejo",
+            "hábito"
+          ],
+          "crossword_clue": "A rule that everyone in a country must follow"
+        },
+        {
+          "key": "rights",
+          "en": "rights",
+          "pt": "direitos",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Children have rights too.",
+          "example_pt": "As crianças também têm direitos.",
+          "distractors_en": [
+            "duties",
+            "chores",
+            "taxes"
+          ],
+          "distractors_pt": [
+            "deveres",
+            "tarefas",
+            "impostos"
+          ],
+          "crossword_clue": "Things that every person should be free to have"
+        },
+        {
+          "key": "justice",
+          "en": "justice",
+          "pt": "justiça",
+          "part_of_speech": "noun",
+          "emoji": "2696",
+          "example_en": "The judge wants justice for all.",
+          "example_pt": "O juiz quer justiça para todos.",
+          "distractors_en": [
+            "crime",
+            "power",
+            "luck"
+          ],
+          "distractors_pt": [
+            "crime",
+            "poder",
+            "sorte"
+          ],
+          "crossword_clue": "Fair treatment for all people"
+        },
+        {
+          "key": "peace",
+          "en": "peace",
+          "pt": "paz",
+          "part_of_speech": "noun",
+          "emoji": "1f54a",
+          "example_en": "We all want peace in the world.",
+          "example_pt": "Todos nós queremos paz no mundo.",
+          "distractors_en": [
+            "war",
+            "anger",
+            "noise"
+          ],
+          "distractors_pt": [
+            "guerra",
+            "raiva",
+            "barulho"
+          ],
+          "crossword_clue": "A time without war or fighting"
+        },
+        {
+          "key": "neighborhood",
+          "en": "neighborhood",
+          "pt": "bairro",
+          "part_of_speech": "noun",
+          "emoji": "1f3d8",
+          "example_en": "My neighborhood is quiet and safe.",
+          "example_pt": "Meu bairro é tranquilo e seguro.",
+          "distractors_en": [
+            "country",
+            "state",
+            "island"
+          ],
+          "distractors_pt": [
+            "país",
+            "estado",
+            "ilha"
+          ],
+          "crossword_clue": "The area of a city where you live"
+        },
+        {
+          "key": "group",
+          "en": "group",
+          "pt": "grupo",
+          "part_of_speech": "noun",
+          "emoji": "1f465",
+          "example_en": "Our group meets every Monday.",
+          "example_pt": "Nosso grupo se reúne toda segunda-feira.",
+          "distractors_en": [
+            "person",
+            "leader",
+            "guest"
+          ],
+          "distractors_pt": [
+            "pessoa",
+            "líder",
+            "convidado"
+          ],
+          "crossword_clue": "A number of people together"
+        },
+        {
+          "key": "volunteer",
+          "en": "volunteer",
+          "pt": "voluntário",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "She works as a volunteer at the hospital.",
+          "example_pt": "Ela trabalha como voluntária no hospital.",
+          "distractors_en": [
+            "boss",
+            "client",
+            "tourist"
+          ],
+          "distractors_pt": [
+            "chefe",
+            "cliente",
+            "turista"
+          ],
+          "crossword_clue": "A person who works for free to help others"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s09-x1",
+          "position": 1,
+          "en": "We live in a free society.",
+          "pt": "Nós vivemos numa sociedade livre.",
+          "target_word_key": "society"
+        },
+        {
+          "key": "l5-s09-x2",
+          "position": 2,
+          "en": "Nobody is above the law.",
+          "pt": "Ninguém está acima da lei.",
+          "target_word_key": "law"
+        },
+        {
+          "key": "l5-s09-x3",
+          "position": 3,
+          "en": "Our neighborhood has a new school.",
+          "pt": "Nosso bairro tem uma escola nova.",
+          "target_word_key": "neighborhood"
+        },
+        {
+          "key": "l5-s09-x4",
+          "position": 4,
+          "en": "The group will meet at noon.",
+          "pt": "O grupo vai se reunir ao meio-dia.",
+          "target_word_key": "group"
+        },
+        {
+          "key": "l5-s09-x5",
+          "position": 5,
+          "en": "They fight for peace.",
+          "pt": "Eles lutam pela paz.",
+          "target_word_key": "peace"
+        }
+      ]
+    },
+    {
+      "key": "l5-s10",
+      "position": 10,
+      "title": "Ciência",
+      "words": [
+        {
+          "key": "science",
+          "en": "science",
+          "pt": "ciência",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Science helps us understand the world.",
+          "example_pt": "A ciência nos ajuda a entender o mundo.",
+          "distractors_en": [
+            "history",
+            "art",
+            "music"
+          ],
+          "distractors_pt": [
+            "história",
+            "arte",
+            "música"
+          ],
+          "crossword_clue": "The study of nature through tests and facts"
+        },
+        {
+          "key": "theory",
+          "en": "theory",
+          "pt": "teoria",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "His theory was wrong.",
+          "example_pt": "A teoria dele estava errada.",
+          "distractors_en": [
+            "fact",
+            "rule",
+            "story"
+          ],
+          "distractors_pt": [
+            "fato",
+            "regra",
+            "história"
+          ],
+          "crossword_clue": "An idea that tries to explain something"
+        },
+        {
+          "key": "prove",
+          "en": "prove",
+          "pt": "provar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Can you prove it?",
+          "example_pt": "Você consegue provar isso?",
+          "distractors_en": [
+            "guess",
+            "doubt",
+            "hide"
+          ],
+          "distractors_pt": [
+            "adivinhar",
+            "duvidar",
+            "esconder"
+          ],
+          "crossword_clue": "Show that something is true"
+        },
+        {
+          "key": "data",
+          "en": "data",
+          "pt": "dados",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "We need more data to decide.",
+          "example_pt": "Nós precisamos de mais dados para decidir.",
+          "distractors_en": [
+            "money",
+            "time",
+            "luck"
+          ],
+          "distractors_pt": [
+            "dinheiro",
+            "tempo",
+            "sorte"
+          ],
+          "crossword_clue": "Facts and numbers that you collect"
+        },
+        {
+          "key": "result",
+          "en": "result",
+          "pt": "resultado",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The result of the test was good.",
+          "example_pt": "O resultado do teste foi bom.",
+          "distractors_en": [
+            "cause",
+            "reason",
+            "question"
+          ],
+          "distractors_pt": [
+            "causa",
+            "motivo",
+            "pergunta"
+          ],
+          "crossword_clue": "What happens at the end of something"
+        },
+        {
+          "key": "atom",
+          "en": "atom",
+          "pt": "átomo",
+          "part_of_speech": "noun",
+          "emoji": "269b",
+          "example_en": "An atom is too small to see.",
+          "example_pt": "Um átomo é pequeno demais para ver.",
+          "distractors_en": [
+            "planet",
+            "cell",
+            "stone"
+          ],
+          "distractors_pt": [
+            "planeta",
+            "célula",
+            "pedra"
+          ],
+          "crossword_clue": "The smallest part of a chemical element"
+        },
+        {
+          "key": "magnet",
+          "en": "magnet",
+          "pt": "ímã",
+          "part_of_speech": "noun",
+          "emoji": "1f9f2",
+          "example_en": "The magnet sticks to the fridge.",
+          "example_pt": "O ímã gruda na geladeira.",
+          "distractors_en": [
+            "battery",
+            "coin",
+            "wire"
+          ],
+          "distractors_pt": [
+            "bateria",
+            "moeda",
+            "fio"
+          ],
+          "crossword_clue": "A piece of metal that pulls iron to it"
+        },
+        {
+          "key": "rocket",
+          "en": "rocket",
+          "pt": "foguete",
+          "part_of_speech": "noun",
+          "emoji": "1f680",
+          "example_en": "The rocket flew into space.",
+          "example_pt": "O foguete voou para o espaço.",
+          "distractors_en": [
+            "plane",
+            "balloon",
+            "satellite"
+          ],
+          "distractors_pt": [
+            "avião",
+            "balão",
+            "satélite"
+          ],
+          "crossword_clue": "It flies into space with fire under it"
+        },
+        {
+          "key": "microscope",
+          "en": "microscope",
+          "pt": "microscópio",
+          "part_of_speech": "noun",
+          "emoji": "1f52c",
+          "example_en": "We used a microscope in class.",
+          "example_pt": "Nós usamos um microscópio na aula.",
+          "distractors_en": [
+            "telescope",
+            "camera",
+            "ruler"
+          ],
+          "distractors_pt": [
+            "telescópio",
+            "câmera",
+            "régua"
+          ],
+          "crossword_clue": "You use it to see very tiny things"
+        },
+        {
+          "key": "experiment",
+          "en": "experiment",
+          "pt": "experimento",
+          "part_of_speech": "noun",
+          "emoji": "1f9ea",
+          "example_en": "The experiment took three hours.",
+          "example_pt": "O experimento levou três horas.",
+          "distractors_en": [
+            "lesson",
+            "meeting",
+            "trip"
+          ],
+          "distractors_pt": [
+            "aula",
+            "reunião",
+            "viagem"
+          ],
+          "crossword_clue": "A test scientists do to learn something new"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s10-x1",
+          "position": 1,
+          "en": "I love science class.",
+          "pt": "Eu adoro a aula de ciências.",
+          "target_word_key": "science"
+        },
+        {
+          "key": "l5-s10-x2",
+          "position": 2,
+          "en": "The result was a surprise.",
+          "pt": "O resultado foi uma surpresa.",
+          "target_word_key": "result"
+        },
+        {
+          "key": "l5-s10-x3",
+          "position": 3,
+          "en": "This theory is very old.",
+          "pt": "Esta teoria é muito antiga.",
+          "target_word_key": "theory"
+        },
+        {
+          "key": "l5-s10-x4",
+          "position": 4,
+          "en": "We can prove it.",
+          "pt": "Nós podemos provar isso.",
+          "target_word_key": "prove"
+        },
+        {
+          "key": "l5-s10-x5",
+          "position": 5,
+          "en": "The rocket is ready to launch.",
+          "pt": "O foguete está pronto para o lançamento.",
+          "target_word_key": "rocket"
+        }
+      ]
+    },
+    {
+      "key": "l5-s11",
+      "position": 11,
+      "title": "Arte",
+      "words": [
+        {
+          "key": "art",
+          "en": "art",
+          "pt": "arte",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "She studies art in college.",
+          "example_pt": "Ela estuda arte na faculdade.",
+          "distractors_en": [
+            "math",
+            "law",
+            "sport"
+          ],
+          "distractors_pt": [
+            "matemática",
+            "direito",
+            "esporte"
+          ],
+          "crossword_clue": "Paintings, music and other beautiful things people make"
+        },
+        {
+          "key": "artist",
+          "en": "artist",
+          "pt": "artista",
+          "part_of_speech": "noun",
+          "emoji": "1f9d1-200d-1f3a8",
+          "example_en": "The artist painted the wall.",
+          "example_pt": "O artista pintou o muro.",
+          "distractors_en": [
+            "doctor",
+            "lawyer",
+            "banker"
+          ],
+          "distractors_pt": [
+            "médico",
+            "advogado",
+            "banqueiro"
+          ],
+          "crossword_clue": "A person who paints or draws"
+        },
+        {
+          "key": "painting",
+          "en": "painting",
+          "pt": "pintura",
+          "part_of_speech": "noun",
+          "emoji": "1f5bc",
+          "example_en": "This painting is very famous.",
+          "example_pt": "Esta pintura é muito famosa.",
+          "distractors_en": [
+            "photo",
+            "statue",
+            "poster"
+          ],
+          "distractors_pt": [
+            "foto",
+            "estátua",
+            "pôster"
+          ],
+          "crossword_clue": "A picture made with paint"
+        },
+        {
+          "key": "poem",
+          "en": "poem",
+          "pt": "poema",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "He wrote a poem for his wife.",
+          "example_pt": "Ele escreveu um poema para a esposa.",
+          "distractors_en": [
+            "song",
+            "letter",
+            "speech"
+          ],
+          "distractors_pt": [
+            "canção",
+            "carta",
+            "discurso"
+          ],
+          "crossword_clue": "Short writing with lines that often rhyme"
+        },
+        {
+          "key": "novel",
+          "en": "novel",
+          "pt": "romance",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I am reading a long novel.",
+          "example_pt": "Eu estou lendo um romance longo.",
+          "distractors_en": [
+            "poem",
+            "magazine",
+            "diary"
+          ],
+          "distractors_pt": [
+            "poema",
+            "revista",
+            "diário"
+          ],
+          "crossword_clue": "A long book that tells a made-up story"
+        },
+        {
+          "key": "brush",
+          "en": "brush",
+          "pt": "pincel",
+          "part_of_speech": "noun",
+          "emoji": "1f58c",
+          "example_en": "Clean the brush after you paint.",
+          "example_pt": "Limpe o pincel depois de pintar.",
+          "distractors_en": [
+            "pencil",
+            "pen",
+            "crayon"
+          ],
+          "distractors_pt": [
+            "lápis",
+            "caneta",
+            "giz de cera"
+          ],
+          "crossword_clue": "A tool with hair at the end for painting"
+        },
+        {
+          "key": "ballet",
+          "en": "ballet",
+          "pt": "balé",
+          "part_of_speech": "noun",
+          "emoji": "1fa70",
+          "example_en": "My daughter takes ballet classes.",
+          "example_pt": "Minha filha faz aulas de balé.",
+          "distractors_en": [
+            "opera",
+            "yoga",
+            "karate"
+          ],
+          "distractors_pt": [
+            "ópera",
+            "ioga",
+            "caratê"
+          ],
+          "crossword_clue": "A kind of dance with soft shoes and jumps"
+        },
+        {
+          "key": "creative",
+          "en": "creative",
+          "pt": "criativo",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "You are very creative.",
+          "example_pt": "Você é muito criativo.",
+          "distractors_en": [
+            "boring",
+            "lazy",
+            "shy"
+          ],
+          "distractors_pt": [
+            "chato",
+            "preguiçoso",
+            "tímido"
+          ],
+          "crossword_clue": "Good at making new and original things"
+        },
+        {
+          "key": "style",
+          "en": "style",
+          "pt": "estilo",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I like the style of this house.",
+          "example_pt": "Eu gosto do estilo desta casa.",
+          "distractors_en": [
+            "size",
+            "price",
+            "color"
+          ],
+          "distractors_pt": [
+            "tamanho",
+            "preço",
+            "cor"
+          ],
+          "crossword_clue": "A special way of doing or making something"
+        },
+        {
+          "key": "gallery",
+          "en": "gallery",
+          "pt": "galeria",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "We visited an art gallery.",
+          "example_pt": "Nós visitamos uma galeria de arte.",
+          "distractors_en": [
+            "library",
+            "garage",
+            "kitchen"
+          ],
+          "distractors_pt": [
+            "biblioteca",
+            "garagem",
+            "cozinha"
+          ],
+          "crossword_clue": "A room or building that shows art"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s11-x1",
+          "position": 1,
+          "en": "The artist is very young.",
+          "pt": "O artista é muito jovem.",
+          "target_word_key": "artist"
+        },
+        {
+          "key": "l5-s11-x2",
+          "position": 2,
+          "en": "I wrote a short poem.",
+          "pt": "Eu escrevi um poema curto.",
+          "target_word_key": "poem"
+        },
+        {
+          "key": "l5-s11-x3",
+          "position": 3,
+          "en": "Her painting won a prize.",
+          "pt": "A pintura dela ganhou um prêmio.",
+          "target_word_key": "painting"
+        },
+        {
+          "key": "l5-s11-x4",
+          "position": 4,
+          "en": "This novel has many pages.",
+          "pt": "Este romance tem muitas páginas.",
+          "target_word_key": "novel"
+        },
+        {
+          "key": "l5-s11-x5",
+          "position": 5,
+          "en": "He has his own style.",
+          "pt": "Ele tem seu próprio estilo.",
+          "target_word_key": "style"
+        }
+      ]
+    },
+    {
+      "key": "l5-s12",
+      "position": 12,
+      "title": "Futuro e planos",
+      "words": [
+        {
+          "key": "future",
+          "en": "future",
+          "pt": "futuro",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Nobody knows the future.",
+          "example_pt": "Ninguém sabe o futuro.",
+          "distractors_en": [
+            "past",
+            "present",
+            "history"
+          ],
+          "distractors_pt": [
+            "passado",
+            "presente",
+            "história"
+          ],
+          "crossword_clue": "The time that is still to come"
+        },
+        {
+          "key": "plan",
+          "en": "plan",
+          "pt": "plano",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "What is your plan for next year?",
+          "example_pt": "Qual é o seu plano para o ano que vem?",
+          "distractors_en": [
+            "problem",
+            "memory",
+            "reason"
+          ],
+          "distractors_pt": [
+            "problema",
+            "lembrança",
+            "motivo"
+          ],
+          "crossword_clue": "What you decide to do later"
+        },
+        {
+          "key": "dream",
+          "en": "dream",
+          "pt": "sonho",
+          "part_of_speech": "noun",
+          "emoji": "1f4ad",
+          "example_en": "Her dream is to be a doctor.",
+          "example_pt": "O sonho dela é ser médica.",
+          "distractors_en": [
+            "fear",
+            "memory",
+            "job"
+          ],
+          "distractors_pt": [
+            "medo",
+            "lembrança",
+            "emprego"
+          ],
+          "crossword_clue": "Something you really want to happen one day"
+        },
+        {
+          "key": "hope",
+          "en": "hope",
+          "pt": "esperança",
+          "part_of_speech": "noun",
+          "emoji": "1f91e",
+          "example_en": "There is still hope.",
+          "example_pt": "Ainda há esperança.",
+          "distractors_en": [
+            "fear",
+            "doubt",
+            "anger"
+          ],
+          "distractors_pt": [
+            "medo",
+            "dúvida",
+            "raiva"
+          ],
+          "crossword_clue": "A feeling that good things will happen"
+        },
+        {
+          "key": "wish",
+          "en": "wish",
+          "pt": "desejo",
+          "part_of_speech": "noun",
+          "emoji": "1f320",
+          "example_en": "My wish is to travel the world.",
+          "example_pt": "Meu desejo é viajar pelo mundo.",
+          "distractors_en": [
+            "fear",
+            "rule",
+            "duty"
+          ],
+          "distractors_pt": [
+            "medo",
+            "regra",
+            "dever"
+          ],
+          "crossword_clue": "Something you want very much"
+        },
+        {
+          "key": "decide",
+          "en": "decide",
+          "pt": "decidir",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "You need to decide now.",
+          "example_pt": "Você precisa decidir agora.",
+          "distractors_en": [
+            "wait",
+            "forget",
+            "doubt"
+          ],
+          "distractors_pt": [
+            "esperar",
+            "esquecer",
+            "duvidar"
+          ],
+          "crossword_clue": "Make a choice"
+        },
+        {
+          "key": "change",
+          "en": "change",
+          "pt": "mudar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I want to change my life.",
+          "example_pt": "Eu quero mudar a minha vida.",
+          "distractors_en": [
+            "keep",
+            "repeat",
+            "wait"
+          ],
+          "distractors_pt": [
+            "manter",
+            "repetir",
+            "esperar"
+          ],
+          "crossword_clue": "Make something different"
+        },
+        {
+          "key": "improve",
+          "en": "improve",
+          "pt": "melhorar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I want to improve my English.",
+          "example_pt": "Eu quero melhorar meu inglês.",
+          "distractors_en": [
+            "forget",
+            "lose",
+            "break"
+          ],
+          "distractors_pt": [
+            "esquecer",
+            "perder",
+            "quebrar"
+          ],
+          "crossword_clue": "Make something better"
+        },
+        {
+          "key": "soon",
+          "en": "soon",
+          "pt": "em breve",
+          "part_of_speech": "adverb",
+          "emoji": null,
+          "example_en": "See you soon!",
+          "example_pt": "Até breve!",
+          "distractors_en": [
+            "never",
+            "again",
+            "always"
+          ],
+          "distractors_pt": [
+            "nunca",
+            "de novo",
+            "sempre"
+          ],
+          "crossword_clue": "In a short time from now"
+        },
+        {
+          "key": "maybe",
+          "en": "maybe",
+          "pt": "talvez",
+          "part_of_speech": "adverb",
+          "emoji": "1f937",
+          "example_en": "Maybe it will rain tomorrow.",
+          "example_pt": "Talvez chova amanhã.",
+          "distractors_en": [
+            "always",
+            "never",
+            "today"
+          ],
+          "distractors_pt": [
+            "sempre",
+            "nunca",
+            "hoje"
+          ],
+          "crossword_clue": "Perhaps; it is possible"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l5-s12-x1",
+          "position": 1,
+          "en": "I have a new plan.",
+          "pt": "Eu tenho um plano novo.",
+          "target_word_key": "plan"
+        },
+        {
+          "key": "l5-s12-x2",
+          "position": 2,
+          "en": "The future looks bright.",
+          "pt": "O futuro parece brilhante.",
+          "target_word_key": "future"
+        },
+        {
+          "key": "l5-s12-x3",
+          "position": 3,
+          "en": "Never give up on your dream.",
+          "pt": "Nunca desista do seu sonho.",
+          "target_word_key": "dream"
+        },
+        {
+          "key": "l5-s12-x4",
+          "position": 4,
+          "en": "Things will change.",
+          "pt": "As coisas vão mudar.",
+          "target_word_key": "change"
+        },
+        {
+          "key": "l5-s12-x5",
+          "position": 5,
+          "en": "I have hope for the future.",
+          "pt": "Eu tenho esperança no futuro.",
+          "target_word_key": "hope"
+        }
+      ]
+    }
+  ]
+}

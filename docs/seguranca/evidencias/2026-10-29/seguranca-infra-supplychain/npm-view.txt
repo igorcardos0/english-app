@@ -1,0 +1,44 @@
+# npm view — 2026-10-29 (registry.npmjs.org)
+next version=16.4.3 published=2026-10-23T13:40:24.922Z
+react version=19.3.1 published=2026-10-14T16:47:15.290Z
+react-dom version=19.3.1 published=2026-10-14T16:49:10.081Z
+@supabase/ssr version=0.12.7 published=2026-09-08T08:14:27.765Z
+@supabase/supabase-js version=2.118.0 published=2026-10-15T12:57:17.683Z
+lottie-web version=5.13.0 published=2025-05-21T17:23:47.288Z
+web-push version=3.6.7 published=2024-01-16T13:48:01.065Z
+pnpm version=12.16.1 published=2026-10-27T15:27:26.222Z
+
+## next peerDependencies
+{
+  "sass": "^1.3.0",
+  "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+  "react-dom": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+  "@playwright/test": "^1.51.1",
+  "@opentelemetry/api": "^1.1.0",
+  "babel-plugin-react-compiler": "*"
+}
+## @supabase/ssr peerDependencies
+{
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2.114.0"
+  },
+  "dependencies": {
+    "cookie": "^1.0.2"
+  }
+}
+## lottie-web maintainers / repo
+maintainers = [
+  'airnan',
+  'aidosmf',
+  'fmalita',
+  'bwils'
+]
+repository.url = 'git+https://github.com/airbnb/lottie-web.git'
+## web-push deps
+{
+  "asn1.js": "^5.3.0",
+  "http_ece": "1.2.0",
+  "https-proxy-agent": "^7.0.0",
+  "jws": "^4.0.0",
+  "minimist": "^1.2.5"
+}

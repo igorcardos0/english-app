@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tokens aplicados BitEnglish</title>
+<link rel="stylesheet" href="../../../../../src/styles/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@600;700&display=swap">
+<style>
+  /* Só variáveis --bt-* (semantic/component): a mesma marcação nos dois temas via data-theme. */
+  * { box-sizing: border-box; }
+  body { margin: 0; display: grid; grid-template-columns: 1fr 1fr; font-family: var(--bt-font-family-body); }
+  .theme { background: var(--bt-color-bg-canvas); color: var(--bt-color-fg-default); padding: var(--bt-space-6) var(--bt-space-gutter); display: grid; gap: var(--bt-space-stack-lg); align-content: start; }
+  .tag { font: var(--bt-typography-label); color: var(--bt-color-fg-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  h1 { font: var(--bt-typography-h1); margin: 0; }
+  .card { background: var(--bt-card-bg); border: var(--bt-border-width-default) solid var(--bt-card-border); border-radius: var(--bt-card-radius); box-shadow: var(--bt-card-shadow); padding: var(--bt-card-padding); display: grid; gap: var(--bt-space-stack-md); }
+  .card h2 { font: var(--bt-typography-h3); margin: 0; }
+  .muted { color: var(--bt-color-fg-muted); font: var(--bt-typography-body-sm); margin: 0; }
+  .progress { height: 12px; border-radius: var(--bt-radius-pill); background: var(--bt-progress-track); overflow: hidden; }
+  .progress > i { display: block; height: 100%; width: 60%; background: var(--bt-progress-fill); border-radius: inherit; }
+  .progress.ok > i { width: 100%; background: var(--bt-progress-fill-success); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--bt-space-2); align-items: center; }
+  .btn { font: var(--bt-typography-button); height: var(--bt-button-height); padding: 0 var(--bt-space-5); border-radius: var(--bt-button-radius); border: var(--bt-border-width-pixel) solid transparent; cursor: pointer; }
+  .btn.sm { height: var(--bt-button-height-sm); }
+  .primary { background: var(--bt-button-primary-bg); color: var(--bt-button-primary-fg); border-color: var(--bt-button-primary-border); box-shadow: var(--bt-button-primary-shadow); }
+  .primary.hover { background: var(--bt-button-primary-bg-hover); }
+  .secondary { background: var(--bt-button-secondary-bg); color: var(--bt-button-secondary-fg); border-color: var(--bt-button-secondary-border); box-shadow: var(--bt-button-secondary-shadow); }
+  .ghost { background: var(--bt-button-ghost-bg); color: var(--bt-button-ghost-fg); border-color: var(--bt-button-ghost-border); box-shadow: var(--bt-button-ghost-shadow); }
+  .danger { background: var(--bt-button-danger-bg); color: var(--bt-button-danger-fg); border-color: var(--bt-button-danger-border); box-shadow: var(--bt-button-danger-shadow); }
+  .focus { outline: var(--bt-focus-ring-width) solid var(--bt-focus-ring-color); outline-offset: var(--bt-focus-ring-offset); }
+  label { font: var(--bt-typography-label); display: grid; gap: var(--bt-space-1); }
+  .input { font: var(--bt-typography-body); height: var(--bt-input-height); border-radius: var(--bt-input-radius); border: var(--bt-border-width-default) solid var(--bt-input-border); background: var(--bt-input-bg); color: var(--bt-input-fg); padding: 0 var(--bt-space-3); display: flex; align-items: center; }
+  .input.ph { color: var(--bt-input-placeholder); }
+  .input.f { border: var(--bt-border-width-pixel) solid var(--bt-input-border-focus); }
+  .input.e { border: var(--bt-border-width-pixel) solid var(--bt-input-border-error); }
+  .err { font: var(--bt-typography-body-sm); color: var(--bt-color-fg-danger); }
+  .chip { font: var(--bt-typography-label); height: 36px; padding: 0 var(--bt-space-3); border-radius: var(--bt-radius-pill); background: var(--bt-chip-bg); color: var(--bt-chip-fg); border: var(--bt-border-width-default) solid var(--bt-chip-border); display: inline-flex; align-items: center; }
+  .chip.on { background: var(--bt-chip-bg-selected); color: var(--bt-chip-fg-selected); border-color: var(--bt-chip-bg-selected); }
+  .tabs { display: flex; gap: var(--bt-space-1); background: var(--bt-tab-bg); padding: var(--bt-space-1); border-radius: var(--bt-radius-md); }
+  .tab { flex: 1; text-align: center; font: var(--bt-typography-label); color: var(--bt-tab-fg); padding: var(--bt-space-2); border-radius: var(--bt-radius-sm); }
+  .tab.on { background: var(--bt-tab-bg-selected); color: var(--bt-tab-fg-selected); }
+  .badge { font: var(--bt-typography-caption); padding: 2px var(--bt-space-2); border-radius: var(--bt-radius-pill); }
+  .b-xp { background: var(--bt-badge-xp-bg); color: var(--bt-badge-xp-fg); font: var(--bt-typography-number-sm); }
+  .b-streak { background: var(--bt-badge-streak-bg); color: var(--bt-badge-streak-fg); font: var(--bt-typography-number-sm); }
+  .b-new { background: var(--bt-badge-new-bg); color: var(--bt-badge-new-fg); }
+  .b-admin { background: var(--bt-badge-admin-bg); color: var(--bt-badge-admin-fg); }
+  .b-soon { background: var(--bt-badge-coming-soon-bg); color: var(--bt-badge-coming-soon-fg); }
+  .chat { display: grid; gap: var(--bt-space-2); }
+  .bubble { max-width: 80%; padding: var(--bt-space-2) var(--bt-space-3); border-radius: var(--bt-radius-card); font: var(--bt-typography-body); }
+  .own { justify-self: end; background: var(--bt-chat-bubble-own-bg); color: var(--bt-chat-bubble-own-fg); border-bottom-right-radius: var(--bt-radius-none); }
+  .other { background: var(--bt-chat-bubble-other-bg); color: var(--bt-chat-bubble-other-fg); border: var(--bt-border-width-default) solid var(--bt-color-border-default); border-bottom-left-radius: var(--bt-radius-none); }
+  .system { justify-self: center; background: var(--bt-chat-bubble-system-bg); color: var(--bt-chat-bubble-system-fg); font: var(--bt-typography-caption); }
+  .removed { color: var(--bt-chat-bubble-removed-fg); font-style: italic; }
+  .tiles { display: flex; gap: var(--bt-space-2); }
+  .tile { width: 56px; height: 72px; display: grid; place-items: center; font: var(--bt-typography-number); border: var(--bt-border-width-pixel) solid var(--bt-game-tile-border); box-shadow: var(--bt-shadow-pixel-sm); }
+  .t-back { background: var(--bt-game-tile-back); color: var(--bt-game-tile-back-fg); }
+  .t-front { background: var(--bt-game-tile-front); color: var(--bt-game-tile-front-fg); }
+  .t-sel { background: var(--bt-game-tile-selected); color: var(--bt-game-tile-front-fg); border-color: var(--bt-color-border-brand); }
+  .t-ok { background: var(--bt-game-tile-correct); color: var(--bt-game-tile-state-fg); border-color: var(--bt-color-border-success); }
+  .t-no { background: var(--bt-game-tile-wrong); color: var(--bt-game-tile-state-fg); border-color: var(--bt-color-border-danger); }
+  .toast { background: var(--bt-toast-bg); color: var(--bt-toast-fg); border-radius: var(--bt-radius-md); padding: var(--bt-space-3) var(--bt-space-4); font: var(--bt-typography-body-sm); box-shadow: var(--bt-shadow-pixel-md); }
+  .alert { border-radius: var(--bt-radius-md); padding: var(--bt-space-3); font: var(--bt-typography-body-sm); }
+  .a-ok { background: var(--bt-color-bg-success-subtle); color: var(--bt-color-fg-success); border: var(--bt-border-width-default) solid var(--bt-color-border-success); }
+  .a-err { background: var(--bt-color-bg-danger-subtle); color: var(--bt-color-fg-danger); border: var(--bt-border-width-default) solid var(--bt-color-border-danger); }
+  .nav { display: flex; justify-content: space-around; background: var(--bt-bottom-nav-bg); border-top: var(--bt-border-width-default) solid var(--bt-bottom-nav-border); height: var(--bt-size-bottom-nav); align-items: center; border-radius: var(--bt-radius-card); }
+  .nav span { font: var(--bt-typography-caption); color: var(--bt-bottom-nav-fg); display: grid; justify-items: center; gap: 4px; }
+  .nav span.on { color: var(--bt-bottom-nav-fg-active); }
+  .nav span.on::after { content: ""; width: 20px; height: 4px; background: var(--bt-bottom-nav-indicator); }
+  .plate { background: var(--bt-mascot-plate-bg); border-radius: var(--bt-radius-pill); width: 72px; height: 72px; display: grid; place-items: center; }
+  .plate i { width: 40px; height: 40px; background: var(--bt-color-decor-navy); display: block; box-shadow: inset 0 0 0 6px var(--bt-color-decor-navy); }
+  .avatars img { width: 64px; height: 64px; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<template id="t">
+  <div class="tag"></div>
+  <h1>Olá, Igor</h1>
+  <div class="card">
+    <h2>Continuar: Nível 2 · Etapa 5</h2>
+    <p class="muted">Faltam 4 palavras para concluir a etapa.</p>
+    <div class="progress"><i></i></div>
+    <div class="progress ok"><i></i></div>
+    <div class="row"><button class="btn primary">Continuar</button><button class="btn primary hover">Hover</button><button class="btn secondary">Revisar</button></div>
+    <div class="row"><button class="btn ghost sm">Agora não</button><button class="btn danger sm">Excluir conta</button><button class="btn primary sm focus">Em foco</button></div>
+  </div>
+  <div class="card">
+    <label>Nome de exibição<div class="input">Ana Clara</div></label>
+    <label>Código da turma<div class="input ph">Ex.: RAIO-7K2</div></label>
+    <label>Com foco<div class="input f">RAIO-7K</div></label>
+    <label>Com erro<div class="input e">RAIO</div><span class="err">Código incompleto: são 8 caracteres.</span></label>
+  </div>
+  <div class="tabs"><span class="tab on">Pessoas</span><span class="tab">Turmas</span></div>
+  <div class="row"><span class="chip on">Semana</span><span class="chip">Mês</span><span class="chip">Temporada</span></div>
+  <div class="row"><span class="badge b-xp">+50 XP</span><span class="badge b-streak">12 dias</span><span class="badge b-new">Novo</span><span class="badge b-admin">Admin</span><span class="badge b-soon">Em breve</span></div>
+  <div class="alert a-ok">Etapa concluída! Você ganhou 30 XP.</div>
+  <div class="alert a-err">Sem conexão. Tente de novo em instantes.</div>
+  <div class="card chat">
+    <div class="bubble system">Sala da turma · English only</div>
+    <div class="bubble other">Hi! Did you finish level 2?</div>
+    <div class="bubble own">Yes! Now I'm on stage 5.</div>
+    <div class="bubble removed">Mensagem removida pela moderação</div>
+  </div>
+  <div class="tiles"><span class="tile t-back">?</span><span class="tile t-front">cat</span><span class="tile t-sel">dog</span><span class="tile t-ok">sun</span><span class="tile t-no">car</span></div>
+  <div class="row avatars"><img src="../../../../../public/brand/avatars/avatar-02.svg" alt=""><img src="../../../../../public/brand/avatars/avatar-05.svg" alt=""><img src="../../../../../public/brand/avatars/avatar-06.svg" alt=""><div class="plate"><i></i></div></div>
+  <div class="toast">Lembrete ativado para as 19h.</div>
+  <nav class="nav"><span class="on">Início</span><span>Estudar</span><span>Jogos</span><span>Ranking</span><span>Perfil</span></nav>
+</template>
+<section class="theme" data-theme="light"></section>
+<section class="theme" data-theme="dark"></section>
+<script>
+  for (const s of document.querySelectorAll('.theme')) {
+    s.append(document.getElementById('t').content.cloneNode(true));
+    s.querySelector('.tag').textContent = s.dataset.theme === 'dark' ? 'Tema escuro · Night Navy' : 'Tema claro · Cloud White';
+  }
+</script>
+</body>
+</html>

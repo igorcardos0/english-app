@@ -1,0 +1,7 @@
+# Consistência do anexo docs/seguranca/anexo-plataforma-cabecalhos-ci.md — 2026-10-29
+Script: poc-src/scripts/check-annex.mjs (marcadores, títulos, colunas, faixas de ID, donos, matriz de risco, referências cruzadas T<->SR, TBD/TODO, Permissions-Policy)
+
+ameaças: 42 (T-HDR 18, T-SC 10, T-PLT 14)
+requisitos: 53 (SR-FE 20, SR-IN 33); Must=47 Should=6
+OK: nenhum erro de consistência
+exit=0

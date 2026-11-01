@@ -1,0 +1,28 @@
+# Imagens Docker oficiais — digests (índice multi-arquitetura) e versões — 2026-10-29
+
+## ghcr.io/gitleaks/gitleaks:v8.30.1
+RepoDigests: zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+manifest list digest: sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+## ghcr.io/google/osv-scanner:v2.7.0
+RepoDigests: ghcr.io/google/osv-scanner@sha256:4f3b7e2c64b9d38a5febc5a7e4a3dfef1d1362f726dea7a2ef4762b46469fcd0
+manifest list digest: sha256:4f3b7e2c64b9d38a5febc5a7e4a3dfef1d1362f726dea7a2ef4762b46469fcd0
+
+## rhysd/actionlint:1.7.12
+RepoDigests: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+manifest list digest: sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+## ghcr.io/zizmorcore/zizmor:1.31.1
+RepoDigests: ghcr.io/zizmorcore/zizmor@sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9
+manifest list digest: sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9
+
+## semgrep/semgrep:1.183.0
+RepoDigests: semgrep/semgrep@sha256:2e45517a85e13a9cca14a2a00df6bb48affd66b8ebfae1b0991cd57578362fb0
+manifest list digest: sha256:2e45517a85e13a9cca14a2a00df6bb48affd66b8ebfae1b0991cd57578362fb0
+
+## versões reportadas pelas próprias imagens
+gitleaks: v8.30.1
+osv-scanner: osv-scanner version: 2.7.0 osv-scalibr version: 0.5.3 
+actionlint: 1.7.12
+zizmor: zizmor 1.31.1
+semgrep: 1.183.0

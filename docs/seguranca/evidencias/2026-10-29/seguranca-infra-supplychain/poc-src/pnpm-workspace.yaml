@@ -1,0 +1,6 @@
+# PoC descartável — supply chain do pnpm conforme recomendado no anexo
+minimumReleaseAge: 1440
+strictDepBuilds: true
+blockExoticSubdeps: true
+engineStrict: true
+allowBuilds: {}

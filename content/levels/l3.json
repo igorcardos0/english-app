@@ -1,0 +1,2940 @@
+{
+  "schema_version": "1.1.0",
+  "level": {
+    "code": "L3",
+    "position": 3,
+    "cefr": "A2",
+    "title": "Ganhando confiança",
+    "description": "Viagem, saúde, trabalho e tecnologia."
+  },
+  "stages": [
+    {
+      "key": "l3-s01",
+      "position": 1,
+      "title": "Viagem",
+      "words": [
+        {
+          "key": "travel",
+          "en": "travel",
+          "pt": "viajar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "We travel by train every summer.",
+          "example_pt": "Nós viajamos de trem todo verão.",
+          "distractors_en": [
+            "stay",
+            "rest",
+            "wait"
+          ],
+          "distractors_pt": [
+            "ficar",
+            "descansar",
+            "esperar"
+          ],
+          "crossword_clue": "Go from one place to another, often far"
+        },
+        {
+          "key": "trip",
+          "en": "trip",
+          "pt": "viagem",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our trip to the beach was great.",
+          "example_pt": "Nossa viagem para a praia foi ótima.",
+          "distractors_en": [
+            "meeting",
+            "party",
+            "class"
+          ],
+          "distractors_pt": [
+            "reunião",
+            "festa",
+            "aula"
+          ],
+          "crossword_clue": "A journey you take for fun or for work"
+        },
+        {
+          "key": "suitcase",
+          "en": "suitcase",
+          "pt": "mala",
+          "part_of_speech": "noun",
+          "emoji": "1f9f3",
+          "example_en": "My suitcase is too heavy.",
+          "example_pt": "Minha mala está pesada demais.",
+          "distractors_en": [
+            "backpack",
+            "wallet",
+            "basket"
+          ],
+          "distractors_pt": [
+            "mochila",
+            "carteira",
+            "cesta"
+          ],
+          "crossword_clue": "A bag with a handle for your clothes"
+        },
+        {
+          "key": "map",
+          "en": "map",
+          "pt": "mapa",
+          "part_of_speech": "noun",
+          "emoji": "1f5fa",
+          "example_en": "Can you show me on the map?",
+          "example_pt": "Você pode me mostrar no mapa?",
+          "distractors_en": [
+            "guide",
+            "sign",
+            "list"
+          ],
+          "distractors_pt": [
+            "guia",
+            "placa",
+            "lista"
+          ],
+          "crossword_clue": "A drawing that shows streets and places"
+        },
+        {
+          "key": "hotel",
+          "en": "hotel",
+          "pt": "hotel",
+          "part_of_speech": "noun",
+          "emoji": "1f3e8",
+          "example_en": "Our hotel is near the beach.",
+          "example_pt": "Nosso hotel fica perto da praia.",
+          "distractors_en": [
+            "hostel",
+            "camp",
+            "airport"
+          ],
+          "distractors_pt": [
+            "albergue",
+            "acampamento",
+            "aeroporto"
+          ],
+          "crossword_clue": "A place where you pay to sleep on a trip"
+        },
+        {
+          "key": "beach",
+          "en": "beach",
+          "pt": "praia",
+          "part_of_speech": "noun",
+          "emoji": "1f3d6",
+          "example_en": "We walked on the beach at night.",
+          "example_pt": "Nós caminhamos na praia à noite.",
+          "distractors_en": [
+            "pool",
+            "park",
+            "lake"
+          ],
+          "distractors_pt": [
+            "piscina",
+            "parque",
+            "lago"
+          ],
+          "crossword_clue": "Sand next to the sea"
+        },
+        {
+          "key": "tent",
+          "en": "tent",
+          "pt": "barraca",
+          "part_of_speech": "noun",
+          "emoji": "26fa",
+          "example_en": "We slept in a tent.",
+          "example_pt": "Nós dormimos numa barraca.",
+          "distractors_en": [
+            "cabin",
+            "van",
+            "boat"
+          ],
+          "distractors_pt": [
+            "cabana",
+            "van",
+            "barco"
+          ],
+          "crossword_clue": "A small house made of cloth for camping"
+        },
+        {
+          "key": "tourist",
+          "en": "tourist",
+          "pt": "turista",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Every tourist needs a good map.",
+          "example_pt": "Todo turista precisa de um bom mapa.",
+          "distractors_en": [
+            "guide",
+            "pilot",
+            "guard"
+          ],
+          "distractors_pt": [
+            "guia",
+            "piloto",
+            "guarda"
+          ],
+          "crossword_clue": "A person who visits a place on vacation"
+        },
+        {
+          "key": "vacation",
+          "en": "vacation",
+          "pt": "férias",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "We need a vacation.",
+          "example_pt": "Nós precisamos de férias.",
+          "distractors_en": [
+            "meeting",
+            "exam",
+            "job"
+          ],
+          "distractors_pt": [
+            "reunião",
+            "prova",
+            "emprego"
+          ],
+          "crossword_clue": "Time off from work or school"
+        },
+        {
+          "key": "compass",
+          "en": "compass",
+          "pt": "bússola",
+          "part_of_speech": "noun",
+          "emoji": "1f9ed",
+          "example_en": "Use the compass to find north.",
+          "example_pt": "Use a bússola para achar o norte.",
+          "distractors_en": [
+            "clock",
+            "map",
+            "ruler"
+          ],
+          "distractors_pt": [
+            "relógio",
+            "mapa",
+            "régua"
+          ],
+          "crossword_clue": "It always points north"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s01-x1",
+          "position": 1,
+          "en": "I lost my suitcase.",
+          "pt": "Eu perdi minha mala.",
+          "target_word_key": "suitcase"
+        },
+        {
+          "key": "l3-s01-x2",
+          "position": 2,
+          "en": "The hotel has a big pool.",
+          "pt": "O hotel tem uma piscina grande.",
+          "target_word_key": "hotel"
+        },
+        {
+          "key": "l3-s01-x3",
+          "position": 3,
+          "en": "Is the beach far from here?",
+          "pt": "A praia fica longe daqui?",
+          "target_word_key": "beach"
+        },
+        {
+          "key": "l3-s01-x4",
+          "position": 4,
+          "en": "We bought a new map.",
+          "pt": "Nós compramos um mapa novo.",
+          "target_word_key": "map"
+        },
+        {
+          "key": "l3-s01-x5",
+          "position": 5,
+          "en": "How was your trip?",
+          "pt": "Como foi sua viagem?",
+          "target_word_key": "trip"
+        }
+      ]
+    },
+    {
+      "key": "l3-s02",
+      "position": 2,
+      "title": "Saúde",
+      "words": [
+        {
+          "key": "sick",
+          "en": "sick",
+          "pt": "doente",
+          "part_of_speech": "adjective",
+          "emoji": "1f912",
+          "example_en": "I feel sick today.",
+          "example_pt": "Eu me sinto doente hoje.",
+          "distractors_en": [
+            "healthy",
+            "hungry",
+            "busy"
+          ],
+          "distractors_pt": [
+            "saudável",
+            "com fome",
+            "ocupado"
+          ],
+          "crossword_clue": "Not well, with a cold or the flu"
+        },
+        {
+          "key": "medicine",
+          "en": "medicine",
+          "pt": "remédio",
+          "part_of_speech": "noun",
+          "emoji": "1f48a",
+          "example_en": "Take this medicine after lunch.",
+          "example_pt": "Tome este remédio depois do almoço.",
+          "distractors_en": [
+            "vitamin",
+            "candy",
+            "water"
+          ],
+          "distractors_pt": [
+            "vitamina",
+            "bala",
+            "água"
+          ],
+          "crossword_clue": "You take it to feel better when you are ill"
+        },
+        {
+          "key": "pain",
+          "en": "pain",
+          "pt": "dor",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "I have a pain in my back.",
+          "example_pt": "Eu tenho uma dor nas costas.",
+          "distractors_en": [
+            "itch",
+            "cut",
+            "bruise"
+          ],
+          "distractors_pt": [
+            "coceira",
+            "corte",
+            "hematoma"
+          ],
+          "crossword_clue": "What you feel when you get hurt"
+        },
+        {
+          "key": "cough",
+          "en": "cough",
+          "pt": "tosse",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "He has a bad cough.",
+          "example_pt": "Ele está com uma tosse forte.",
+          "distractors_en": [
+            "sneeze",
+            "fever",
+            "yawn"
+          ],
+          "distractors_pt": [
+            "espirro",
+            "febre",
+            "bocejo"
+          ],
+          "crossword_clue": "Air that comes out of your throat with a noise"
+        },
+        {
+          "key": "flu",
+          "en": "flu",
+          "pt": "gripe",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Many people get the flu in winter.",
+          "example_pt": "Muitas pessoas pegam gripe no inverno.",
+          "distractors_en": [
+            "cut",
+            "burn",
+            "bruise"
+          ],
+          "distractors_pt": [
+            "corte",
+            "queimadura",
+            "hematoma"
+          ],
+          "crossword_clue": "An illness with fever and a sore throat"
+        },
+        {
+          "key": "fever",
+          "en": "fever",
+          "pt": "febre",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The baby has a high fever.",
+          "example_pt": "O bebê está com febre alta.",
+          "distractors_en": [
+            "cough",
+            "sneeze",
+            "itch"
+          ],
+          "distractors_pt": [
+            "tosse",
+            "espirro",
+            "coceira"
+          ],
+          "crossword_clue": "When your body is too hot because you are ill"
+        },
+        {
+          "key": "mask",
+          "en": "mask",
+          "pt": "máscara",
+          "part_of_speech": "noun",
+          "emoji": "1f637",
+          "example_en": "Wear a mask when you are sick.",
+          "example_pt": "Use máscara quando estiver doente.",
+          "distractors_en": [
+            "glove",
+            "scarf",
+            "hat"
+          ],
+          "distractors_pt": [
+            "luva",
+            "cachecol",
+            "chapéu"
+          ],
+          "crossword_clue": "You wear it on your face to stop germs"
+        },
+        {
+          "key": "blood",
+          "en": "blood",
+          "pt": "sangue",
+          "part_of_speech": "noun",
+          "emoji": "1fa78",
+          "example_en": "The nurse takes some blood.",
+          "example_pt": "O enfermeiro tira um pouco de sangue.",
+          "distractors_en": [
+            "sweat",
+            "tears",
+            "water"
+          ],
+          "distractors_pt": [
+            "suor",
+            "lágrimas",
+            "água"
+          ],
+          "crossword_clue": "The red liquid in your body"
+        },
+        {
+          "key": "bandage",
+          "en": "bandage",
+          "pt": "curativo",
+          "part_of_speech": "noun",
+          "emoji": "1fa79",
+          "example_en": "Put a bandage on the cut.",
+          "example_pt": "Coloque um curativo no corte.",
+          "distractors_en": [
+            "cream",
+            "pill",
+            "tape"
+          ],
+          "distractors_pt": [
+            "pomada",
+            "comprimido",
+            "fita"
+          ],
+          "crossword_clue": "You put it on a cut to cover it"
+        },
+        {
+          "key": "healthy",
+          "en": "healthy",
+          "pt": "saudável",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "Fruit is good for a healthy body.",
+          "example_pt": "Fruta é boa para um corpo saudável.",
+          "distractors_en": [
+            "sick",
+            "weak",
+            "tired"
+          ],
+          "distractors_pt": [
+            "doente",
+            "fraco",
+            "cansado"
+          ],
+          "crossword_clue": "Well and strong, not ill"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s02-x1",
+          "position": 1,
+          "en": "My son is sick.",
+          "pt": "Meu filho está doente.",
+          "target_word_key": "sick"
+        },
+        {
+          "key": "l3-s02-x2",
+          "position": 2,
+          "en": "Where is the medicine?",
+          "pt": "Onde está o remédio?",
+          "target_word_key": "medicine"
+        },
+        {
+          "key": "l3-s02-x3",
+          "position": 3,
+          "en": "She has a bad fever.",
+          "pt": "Ela está com uma febre forte.",
+          "target_word_key": "fever"
+        },
+        {
+          "key": "l3-s02-x4",
+          "position": 4,
+          "en": "The pain is very strong.",
+          "pt": "A dor está muito forte.",
+          "target_word_key": "pain"
+        },
+        {
+          "key": "l3-s02-x5",
+          "position": 5,
+          "en": "I want to be healthy.",
+          "pt": "Eu quero ser saudável.",
+          "target_word_key": "healthy"
+        }
+      ]
+    },
+    {
+      "key": "l3-s03",
+      "position": 3,
+      "title": "Trabalho",
+      "words": [
+        {
+          "key": "job",
+          "en": "job",
+          "pt": "emprego",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "She has a new job.",
+          "example_pt": "Ela tem um emprego novo.",
+          "distractors_en": [
+            "hobby",
+            "school",
+            "home"
+          ],
+          "distractors_pt": [
+            "passatempo",
+            "escola",
+            "lar"
+          ],
+          "crossword_clue": "The work you do to earn money"
+        },
+        {
+          "key": "office",
+          "en": "office",
+          "pt": "escritório",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our office is on the fifth floor.",
+          "example_pt": "Nosso escritório fica no quinto andar.",
+          "distractors_en": [
+            "kitchen",
+            "garage",
+            "factory"
+          ],
+          "distractors_pt": [
+            "cozinha",
+            "garagem",
+            "fábrica"
+          ],
+          "crossword_clue": "A room where people work at desks"
+        },
+        {
+          "key": "boss",
+          "en": "boss",
+          "pt": "chefe",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My boss is very nice.",
+          "example_pt": "Meu chefe é muito legal.",
+          "distractors_en": [
+            "client",
+            "worker",
+            "guest"
+          ],
+          "distractors_pt": [
+            "cliente",
+            "operário",
+            "convidado"
+          ],
+          "crossword_clue": "The person who tells you what to do at work"
+        },
+        {
+          "key": "meeting",
+          "en": "meeting",
+          "pt": "reunião",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The meeting starts at ten.",
+          "example_pt": "A reunião começa às dez.",
+          "distractors_en": [
+            "party",
+            "lesson",
+            "trip"
+          ],
+          "distractors_pt": [
+            "festa",
+            "lição",
+            "viagem"
+          ],
+          "crossword_clue": "When people get together to talk about work"
+        },
+        {
+          "key": "salary",
+          "en": "salary",
+          "pt": "salário",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "He gets his salary every month.",
+          "example_pt": "Ele recebe o salário todo mês.",
+          "distractors_en": [
+            "bill",
+            "rent",
+            "tax"
+          ],
+          "distractors_pt": [
+            "conta",
+            "aluguel",
+            "imposto"
+          ],
+          "crossword_clue": "Money you get for your work"
+        },
+        {
+          "key": "folder",
+          "en": "folder",
+          "pt": "pasta",
+          "part_of_speech": "noun",
+          "emoji": "1f4c1",
+          "example_en": "Put the papers in this folder.",
+          "example_pt": "Coloque os papéis nesta pasta.",
+          "distractors_en": [
+            "envelope",
+            "drawer",
+            "box"
+          ],
+          "distractors_pt": [
+            "envelope",
+            "gaveta",
+            "caixa"
+          ],
+          "crossword_clue": "You keep papers inside it"
+        },
+        {
+          "key": "printer",
+          "en": "printer",
+          "pt": "impressora",
+          "part_of_speech": "noun",
+          "emoji": "1f5a8",
+          "example_en": "The printer is out of paper.",
+          "example_pt": "A impressora está sem papel.",
+          "distractors_en": [
+            "scanner",
+            "screen",
+            "phone"
+          ],
+          "distractors_pt": [
+            "scanner",
+            "tela",
+            "celular"
+          ],
+          "crossword_clue": "A machine that puts words on paper"
+        },
+        {
+          "key": "paperclip",
+          "en": "paperclip",
+          "pt": "clipe",
+          "part_of_speech": "noun",
+          "emoji": "1f4ce",
+          "example_en": "I need a paperclip for these pages.",
+          "example_pt": "Eu preciso de um clipe para estas páginas.",
+          "distractors_en": [
+            "stapler",
+            "pin",
+            "tape"
+          ],
+          "distractors_pt": [
+            "grampeador",
+            "alfinete",
+            "fita"
+          ],
+          "crossword_clue": "A small bent wire that holds papers"
+        },
+        {
+          "key": "telephone",
+          "en": "telephone",
+          "pt": "telefone",
+          "part_of_speech": "noun",
+          "emoji": "260e",
+          "example_en": "The telephone on my desk is ringing.",
+          "example_pt": "O telefone na minha mesa está tocando.",
+          "distractors_en": [
+            "radio",
+            "fax",
+            "speaker"
+          ],
+          "distractors_pt": [
+            "rádio",
+            "fax",
+            "alto-falante"
+          ],
+          "crossword_clue": "You use it to call people from your desk"
+        },
+        {
+          "key": "desk",
+          "en": "desk",
+          "pt": "escrivaninha",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My desk is next to the window.",
+          "example_pt": "Minha escrivaninha fica ao lado da janela.",
+          "distractors_en": [
+            "shelf",
+            "chair",
+            "sofa"
+          ],
+          "distractors_pt": [
+            "prateleira",
+            "cadeira",
+            "sofá"
+          ],
+          "crossword_clue": "A table where you work or study"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s03-x1",
+          "position": 1,
+          "en": "I love my job.",
+          "pt": "Eu amo meu emprego.",
+          "target_word_key": "job"
+        },
+        {
+          "key": "l3-s03-x2",
+          "position": 2,
+          "en": "The meeting is very long.",
+          "pt": "A reunião está muito longa.",
+          "target_word_key": "meeting"
+        },
+        {
+          "key": "l3-s03-x3",
+          "position": 3,
+          "en": "Her boss works a lot.",
+          "pt": "O chefe dela trabalha muito.",
+          "target_word_key": "boss"
+        },
+        {
+          "key": "l3-s03-x4",
+          "position": 4,
+          "en": "The printer is not working.",
+          "pt": "A impressora não está funcionando.",
+          "target_word_key": "printer"
+        },
+        {
+          "key": "l3-s03-x5",
+          "position": 5,
+          "en": "Your folder is on my desk.",
+          "pt": "Sua pasta está na minha escrivaninha.",
+          "target_word_key": "folder"
+        }
+      ]
+    },
+    {
+      "key": "l3-s04",
+      "position": 4,
+      "title": "Tecnologia",
+      "words": [
+        {
+          "key": "computer",
+          "en": "computer",
+          "pt": "computador",
+          "part_of_speech": "noun",
+          "emoji": "1f5a5",
+          "example_en": "My computer is very slow.",
+          "example_pt": "Meu computador está muito lento.",
+          "distractors_en": [
+            "printer",
+            "radio",
+            "tablet"
+          ],
+          "distractors_pt": [
+            "impressora",
+            "rádio",
+            "tablet"
+          ],
+          "crossword_clue": "A machine with a screen that runs programs"
+        },
+        {
+          "key": "laptop",
+          "en": "laptop",
+          "pt": "notebook",
+          "part_of_speech": "noun",
+          "emoji": "1f4bb",
+          "example_en": "I take my laptop to work.",
+          "example_pt": "Eu levo meu notebook para o trabalho.",
+          "distractors_en": [
+            "tablet",
+            "printer",
+            "phone"
+          ],
+          "distractors_pt": [
+            "tablet",
+            "impressora",
+            "celular"
+          ],
+          "crossword_clue": "A small computer you can carry"
+        },
+        {
+          "key": "keyboard",
+          "en": "keyboard",
+          "pt": "teclado",
+          "part_of_speech": "noun",
+          "emoji": "2328",
+          "example_en": "This keyboard has big keys.",
+          "example_pt": "Este teclado tem teclas grandes.",
+          "distractors_en": [
+            "speaker",
+            "cable",
+            "monitor"
+          ],
+          "distractors_pt": [
+            "caixa de som",
+            "cabo",
+            "monitor"
+          ],
+          "crossword_clue": "You press its keys to type"
+        },
+        {
+          "key": "screen",
+          "en": "screen",
+          "pt": "tela",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The screen is too bright.",
+          "example_pt": "A tela está clara demais.",
+          "distractors_en": [
+            "button",
+            "cable",
+            "speaker"
+          ],
+          "distractors_pt": [
+            "botão",
+            "cabo",
+            "caixa de som"
+          ],
+          "crossword_clue": "The part of a phone or TV where you see pictures"
+        },
+        {
+          "key": "robot",
+          "en": "robot",
+          "pt": "robô",
+          "part_of_speech": "noun",
+          "emoji": "1f916",
+          "example_en": "The robot cleans the floor.",
+          "example_pt": "O robô limpa o chão.",
+          "distractors_en": [
+            "drone",
+            "toy",
+            "alien"
+          ],
+          "distractors_pt": [
+            "drone",
+            "brinquedo",
+            "alienígena"
+          ],
+          "crossword_clue": "A machine that can move and work like a person"
+        },
+        {
+          "key": "app",
+          "en": "app",
+          "pt": "aplicativo",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Download this app for free.",
+          "example_pt": "Baixe este aplicativo de graça.",
+          "distractors_en": [
+            "game",
+            "website",
+            "song"
+          ],
+          "distractors_pt": [
+            "jogo",
+            "site",
+            "música"
+          ],
+          "crossword_clue": "A small program on your phone"
+        },
+        {
+          "key": "plug",
+          "en": "plug",
+          "pt": "plugue",
+          "part_of_speech": "noun",
+          "emoji": "1f50c",
+          "example_en": "Pull the plug out of the wall.",
+          "example_pt": "Tire o plugue da tomada.",
+          "distractors_en": [
+            "cable",
+            "switch",
+            "bulb"
+          ],
+          "distractors_pt": [
+            "cabo",
+            "interruptor",
+            "lâmpada"
+          ],
+          "crossword_clue": "You push it into the wall to get power"
+        },
+        {
+          "key": "password",
+          "en": "password",
+          "pt": "senha",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Do not share your password.",
+          "example_pt": "Não compartilhe sua senha.",
+          "distractors_en": [
+            "username",
+            "address",
+            "number"
+          ],
+          "distractors_pt": [
+            "nome de usuário",
+            "endereço",
+            "número"
+          ],
+          "crossword_clue": "A secret word that lets you log in"
+        },
+        {
+          "key": "file",
+          "en": "file",
+          "pt": "arquivo",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Save the file before you close it.",
+          "example_pt": "Salve o arquivo antes de fechá-lo.",
+          "distractors_en": [
+            "folder",
+            "page",
+            "photo"
+          ],
+          "distractors_pt": [
+            "pasta",
+            "página",
+            "foto"
+          ],
+          "crossword_clue": "A document you save on a computer"
+        },
+        {
+          "key": "type",
+          "en": "type",
+          "pt": "digitar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I type very fast.",
+          "example_pt": "Eu digito muito rápido.",
+          "distractors_en": [
+            "print",
+            "click",
+            "draw"
+          ],
+          "distractors_pt": [
+            "imprimir",
+            "clicar",
+            "desenhar"
+          ],
+          "crossword_clue": "Write with a keyboard"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s04-x1",
+          "position": 1,
+          "en": "The laptop is on the bed.",
+          "pt": "O notebook está na cama.",
+          "target_word_key": "laptop"
+        },
+        {
+          "key": "l3-s04-x2",
+          "position": 2,
+          "en": "I need a new keyboard.",
+          "pt": "Eu preciso de um teclado novo.",
+          "target_word_key": "keyboard"
+        },
+        {
+          "key": "l3-s04-x3",
+          "position": 3,
+          "en": "My phone screen is broken.",
+          "pt": "A tela do meu celular está quebrada.",
+          "target_word_key": "screen"
+        },
+        {
+          "key": "l3-s04-x4",
+          "position": 4,
+          "en": "This app is very useful.",
+          "pt": "Este aplicativo é muito útil.",
+          "target_word_key": "app"
+        },
+        {
+          "key": "l3-s04-x5",
+          "position": 5,
+          "en": "What is the password?",
+          "pt": "Qual é a senha?",
+          "target_word_key": "password"
+        }
+      ]
+    },
+    {
+      "key": "l3-s05",
+      "position": 5,
+      "title": "Restaurante",
+      "words": [
+        {
+          "key": "menu",
+          "en": "menu",
+          "pt": "cardápio",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Can I see the menu, please?",
+          "example_pt": "Posso ver o cardápio, por favor?",
+          "distractors_en": [
+            "list",
+            "sign",
+            "book"
+          ],
+          "distractors_pt": [
+            "lista",
+            "placa",
+            "livro"
+          ],
+          "crossword_clue": "A list of the food you can ask for"
+        },
+        {
+          "key": "bill",
+          "en": "bill",
+          "pt": "conta",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Can we have the bill, please?",
+          "example_pt": "Pode trazer a conta, por favor?",
+          "distractors_en": [
+            "tip",
+            "menu",
+            "seat"
+          ],
+          "distractors_pt": [
+            "gorjeta",
+            "cardápio",
+            "assento"
+          ],
+          "crossword_clue": "The paper that says how much you must pay"
+        },
+        {
+          "key": "tip",
+          "en": "tip",
+          "pt": "gorjeta",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "We left a tip for the waiter.",
+          "example_pt": "Nós deixamos uma gorjeta para o garçom.",
+          "distractors_en": [
+            "bill",
+            "tax",
+            "fee"
+          ],
+          "distractors_pt": [
+            "conta",
+            "imposto",
+            "taxa"
+          ],
+          "crossword_clue": "Extra money you give for good service"
+        },
+        {
+          "key": "order",
+          "en": "order",
+          "pt": "pedir",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Are you ready to order?",
+          "example_pt": "Vocês estão prontos para pedir?",
+          "distractors_en": [
+            "cook",
+            "serve",
+            "pay"
+          ],
+          "distractors_pt": [
+            "cozinhar",
+            "servir",
+            "pagar"
+          ],
+          "crossword_clue": "Ask for food in a restaurant"
+        },
+        {
+          "key": "dessert",
+          "en": "dessert",
+          "pt": "sobremesa",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Ice cream is my favorite dessert.",
+          "example_pt": "Sorvete é a minha sobremesa favorita.",
+          "distractors_en": [
+            "snack",
+            "drink",
+            "starter"
+          ],
+          "distractors_pt": [
+            "lanche",
+            "bebida",
+            "entrada"
+          ],
+          "crossword_clue": "Something sweet you eat after a meal"
+        },
+        {
+          "key": "soup",
+          "en": "soup",
+          "pt": "sopa",
+          "part_of_speech": "noun",
+          "emoji": "1f372",
+          "example_en": "This soup is too salty.",
+          "example_pt": "Esta sopa está salgada demais.",
+          "distractors_en": [
+            "salad",
+            "pie",
+            "juice"
+          ],
+          "distractors_pt": [
+            "salada",
+            "torta",
+            "suco"
+          ],
+          "crossword_clue": "A hot liquid food you eat with a spoon"
+        },
+        {
+          "key": "salad",
+          "en": "salad",
+          "pt": "salada",
+          "part_of_speech": "noun",
+          "emoji": "1f957",
+          "example_en": "I want a green salad.",
+          "example_pt": "Eu quero uma salada verde.",
+          "distractors_en": [
+            "soup",
+            "pasta",
+            "pie"
+          ],
+          "distractors_pt": [
+            "sopa",
+            "macarrão",
+            "torta"
+          ],
+          "crossword_clue": "A cold dish of fresh vegetables"
+        },
+        {
+          "key": "sandwich",
+          "en": "sandwich",
+          "pt": "sanduíche",
+          "part_of_speech": "noun",
+          "emoji": "1f96a",
+          "example_en": "He eats a sandwich at work.",
+          "example_pt": "Ele come um sanduíche no trabalho.",
+          "distractors_en": [
+            "salad",
+            "pizza",
+            "burger"
+          ],
+          "distractors_pt": [
+            "salada",
+            "pizza",
+            "hambúrguer"
+          ],
+          "crossword_clue": "Two pieces of bread with food between them"
+        },
+        {
+          "key": "fries",
+          "en": "fries",
+          "pt": "batata frita",
+          "part_of_speech": "noun",
+          "emoji": "1f35f",
+          "example_en": "Do you want fries with that?",
+          "example_pt": "Você quer batata frita com isso?",
+          "distractors_en": [
+            "rice",
+            "beans",
+            "salad"
+          ],
+          "distractors_pt": [
+            "arroz",
+            "feijão",
+            "salada"
+          ],
+          "crossword_clue": "Long thin pieces of fried potato"
+        },
+        {
+          "key": "steak",
+          "en": "steak",
+          "pt": "bife",
+          "part_of_speech": "noun",
+          "emoji": "1f969",
+          "example_en": "I like my steak well done.",
+          "example_pt": "Eu gosto do meu bife bem passado.",
+          "distractors_en": [
+            "chicken",
+            "fish",
+            "ham"
+          ],
+          "distractors_pt": [
+            "frango",
+            "peixe",
+            "presunto"
+          ],
+          "crossword_clue": "A thick slice of beef"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s05-x1",
+          "position": 1,
+          "en": "The menu is in English.",
+          "pt": "O cardápio está em inglês.",
+          "target_word_key": "menu"
+        },
+        {
+          "key": "l3-s05-x2",
+          "position": 2,
+          "en": "I will pay the bill.",
+          "pt": "Eu vou pagar a conta.",
+          "target_word_key": "bill"
+        },
+        {
+          "key": "l3-s05-x3",
+          "position": 3,
+          "en": "This salad is very fresh.",
+          "pt": "Esta salada está muito fresca.",
+          "target_word_key": "salad"
+        },
+        {
+          "key": "l3-s05-x4",
+          "position": 4,
+          "en": "What would you like to order?",
+          "pt": "O que você gostaria de pedir?",
+          "target_word_key": "order"
+        },
+        {
+          "key": "l3-s05-x5",
+          "position": 5,
+          "en": "The soup is cold.",
+          "pt": "A sopa está fria.",
+          "target_word_key": "soup"
+        }
+      ]
+    },
+    {
+      "key": "l3-s06",
+      "position": 6,
+      "title": "Direções",
+      "words": [
+        {
+          "key": "left",
+          "en": "left",
+          "pt": "à esquerda",
+          "part_of_speech": "adverb",
+          "emoji": "2b05",
+          "example_en": "Turn left at the bank.",
+          "example_pt": "Vire à esquerda no banco.",
+          "distractors_en": [
+            "right",
+            "back",
+            "ahead"
+          ],
+          "distractors_pt": [
+            "à direita",
+            "para trás",
+            "em frente"
+          ],
+          "crossword_clue": "The opposite of right"
+        },
+        {
+          "key": "right",
+          "en": "right",
+          "pt": "à direita",
+          "part_of_speech": "adverb",
+          "emoji": "27a1",
+          "example_en": "Turn right at the next street.",
+          "example_pt": "Vire à direita na próxima rua.",
+          "distractors_en": [
+            "left",
+            "down",
+            "ahead"
+          ],
+          "distractors_pt": [
+            "à esquerda",
+            "para baixo",
+            "em frente"
+          ],
+          "crossword_clue": "The opposite of left"
+        },
+        {
+          "key": "corner",
+          "en": "corner",
+          "pt": "esquina",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The bakery is on the corner.",
+          "example_pt": "A padaria fica na esquina.",
+          "distractors_en": [
+            "square",
+            "block",
+            "street"
+          ],
+          "distractors_pt": [
+            "praça",
+            "quarteirão",
+            "rua"
+          ],
+          "crossword_clue": "Where two streets meet"
+        },
+        {
+          "key": "near",
+          "en": "near",
+          "pt": "perto",
+          "part_of_speech": "adverb",
+          "emoji": null,
+          "example_en": "The bus stop is very near.",
+          "example_pt": "O ponto de ônibus é bem perto.",
+          "distractors_en": [
+            "far",
+            "away",
+            "outside"
+          ],
+          "distractors_pt": [
+            "longe",
+            "para longe",
+            "lá fora"
+          ],
+          "crossword_clue": "Not a long way away"
+        },
+        {
+          "key": "far",
+          "en": "far",
+          "pt": "longe",
+          "part_of_speech": "adverb",
+          "emoji": null,
+          "example_en": "My school is not far.",
+          "example_pt": "Minha escola não é longe.",
+          "distractors_en": [
+            "near",
+            "inside",
+            "here"
+          ],
+          "distractors_pt": [
+            "perto",
+            "dentro",
+            "aqui"
+          ],
+          "crossword_clue": "A long way away"
+        },
+        {
+          "key": "turn",
+          "en": "turn",
+          "pt": "virar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "You need to turn at the light.",
+          "example_pt": "Você precisa virar no semáforo.",
+          "distractors_en": [
+            "park",
+            "walk",
+            "wait"
+          ],
+          "distractors_pt": [
+            "estacionar",
+            "andar",
+            "esperar"
+          ],
+          "crossword_clue": "Change direction to go left or right"
+        },
+        {
+          "key": "cross",
+          "en": "cross",
+          "pt": "atravessar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Look both ways and cross the street.",
+          "example_pt": "Olhe para os dois lados e atravesse a rua.",
+          "distractors_en": [
+            "follow",
+            "enter",
+            "leave"
+          ],
+          "distractors_pt": [
+            "seguir",
+            "entrar",
+            "sair"
+          ],
+          "crossword_clue": "Go from one side to the other side"
+        },
+        {
+          "key": "behind",
+          "en": "behind",
+          "pt": "atrás de",
+          "part_of_speech": "preposition",
+          "emoji": null,
+          "example_en": "The garden is behind the house.",
+          "example_pt": "O jardim fica atrás da casa.",
+          "distractors_en": [
+            "under",
+            "inside",
+            "above"
+          ],
+          "distractors_pt": [
+            "embaixo de",
+            "dentro de",
+            "acima de"
+          ],
+          "crossword_clue": "At the back of something"
+        },
+        {
+          "key": "traffic-light",
+          "en": "traffic light",
+          "pt": "semáforo",
+          "part_of_speech": "noun",
+          "emoji": "1f6a6",
+          "example_en": "Stop at the red traffic light.",
+          "example_pt": "Pare no semáforo vermelho.",
+          "distractors_en": [
+            "street sign",
+            "crosswalk",
+            "parking lot"
+          ],
+          "distractors_pt": [
+            "placa de rua",
+            "faixa de pedestre",
+            "estacionamento"
+          ],
+          "crossword_clue": "Red, yellow and green lights that tell cars to go"
+        },
+        {
+          "key": "stop",
+          "en": "stop",
+          "pt": "parar",
+          "part_of_speech": "verb",
+          "emoji": "1f6d1",
+          "example_en": "Please stop the car here.",
+          "example_pt": "Por favor, pare o carro aqui.",
+          "distractors_en": [
+            "start",
+            "go",
+            "drive"
+          ],
+          "distractors_pt": [
+            "começar",
+            "ir",
+            "dirigir"
+          ],
+          "crossword_clue": "Do not go on any more"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s06-x1",
+          "position": 1,
+          "en": "Turn left at the corner.",
+          "pt": "Vire à esquerda na esquina.",
+          "target_word_key": "left"
+        },
+        {
+          "key": "l3-s06-x2",
+          "position": 2,
+          "en": "The bank is on the right.",
+          "pt": "O banco fica à direita.",
+          "target_word_key": "right"
+        },
+        {
+          "key": "l3-s06-x3",
+          "position": 3,
+          "en": "Is the museum far?",
+          "pt": "O museu é longe?",
+          "target_word_key": "far"
+        },
+        {
+          "key": "l3-s06-x4",
+          "position": 4,
+          "en": "Cross at the traffic light.",
+          "pt": "Atravesse no semáforo.",
+          "target_word_key": "traffic-light"
+        },
+        {
+          "key": "l3-s06-x5",
+          "position": 5,
+          "en": "My house is behind the school.",
+          "pt": "Minha casa fica atrás da escola.",
+          "target_word_key": "behind"
+        }
+      ]
+    },
+    {
+      "key": "l3-s07",
+      "position": 7,
+      "title": "Hobbies",
+      "words": [
+        {
+          "key": "paint",
+          "en": "paint",
+          "pt": "pintar",
+          "part_of_speech": "verb",
+          "emoji": "1f3a8",
+          "example_en": "I like to paint the sea.",
+          "example_pt": "Eu gosto de pintar o mar.",
+          "distractors_en": [
+            "draw",
+            "sew",
+            "carve"
+          ],
+          "distractors_pt": [
+            "desenhar",
+            "costurar",
+            "esculpir"
+          ],
+          "crossword_clue": "Make a picture with brushes and colors"
+        },
+        {
+          "key": "draw",
+          "en": "draw",
+          "pt": "desenhar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Can you draw a cat?",
+          "example_pt": "Você sabe desenhar um gato?",
+          "distractors_en": [
+            "paint",
+            "write",
+            "count"
+          ],
+          "distractors_pt": [
+            "pintar",
+            "escrever",
+            "contar"
+          ],
+          "crossword_clue": "Make a picture with a pencil"
+        },
+        {
+          "key": "chess",
+          "en": "chess",
+          "pt": "xadrez",
+          "part_of_speech": "noun",
+          "emoji": "265f",
+          "example_en": "My grandpa taught me chess.",
+          "example_pt": "Meu avô me ensinou xadrez.",
+          "distractors_en": [
+            "cards",
+            "checkers",
+            "dice"
+          ],
+          "distractors_pt": [
+            "cartas",
+            "damas",
+            "dados"
+          ],
+          "crossword_clue": "A board game with kings and queens"
+        },
+        {
+          "key": "puzzle",
+          "en": "puzzle",
+          "pt": "quebra-cabeça",
+          "part_of_speech": "noun",
+          "emoji": "1f9e9",
+          "example_en": "This puzzle has a thousand pieces.",
+          "example_pt": "Este quebra-cabeça tem mil peças.",
+          "distractors_en": [
+            "board",
+            "toy",
+            "map"
+          ],
+          "distractors_pt": [
+            "tabuleiro",
+            "brinquedo",
+            "mapa"
+          ],
+          "crossword_clue": "A game where you fit small pieces together"
+        },
+        {
+          "key": "fishing",
+          "en": "fishing",
+          "pt": "pesca",
+          "part_of_speech": "noun",
+          "emoji": "1f3a3",
+          "example_en": "My father loves fishing on the lake.",
+          "example_pt": "Meu pai adora pescar no lago.",
+          "distractors_en": [
+            "hunting",
+            "sailing",
+            "diving"
+          ],
+          "distractors_pt": [
+            "caça",
+            "vela",
+            "mergulho"
+          ],
+          "crossword_clue": "Trying to catch fish with a rod"
+        },
+        {
+          "key": "knit",
+          "en": "knit",
+          "pt": "tricotar",
+          "part_of_speech": "verb",
+          "emoji": "1f9f6",
+          "example_en": "Grandma likes to knit scarves.",
+          "example_pt": "A vovó gosta de tricotar cachecóis.",
+          "distractors_en": [
+            "sew",
+            "weave",
+            "paint"
+          ],
+          "distractors_pt": [
+            "costurar",
+            "tecer",
+            "pintar"
+          ],
+          "crossword_clue": "Make clothes with yarn and two long needles"
+        },
+        {
+          "key": "bowling",
+          "en": "bowling",
+          "pt": "boliche",
+          "part_of_speech": "noun",
+          "emoji": "1f3b3",
+          "example_en": "We go bowling on Fridays.",
+          "example_pt": "Nós jogamos boliche às sextas.",
+          "distractors_en": [
+            "golf",
+            "darts",
+            "skating"
+          ],
+          "distractors_pt": [
+            "golfe",
+            "dardos",
+            "patinação"
+          ],
+          "crossword_clue": "A game where you roll a ball at pins"
+        },
+        {
+          "key": "hobby",
+          "en": "hobby",
+          "pt": "passatempo",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Reading is my favorite hobby.",
+          "example_pt": "Ler é meu passatempo favorito.",
+          "distractors_en": [
+            "job",
+            "duty",
+            "habit"
+          ],
+          "distractors_pt": [
+            "emprego",
+            "dever",
+            "hábito"
+          ],
+          "crossword_clue": "Something you do for fun in your free time"
+        },
+        {
+          "key": "collect",
+          "en": "collect",
+          "pt": "colecionar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I collect old coins.",
+          "example_pt": "Eu coleciono moedas antigas.",
+          "distractors_en": [
+            "sell",
+            "lose",
+            "spend"
+          ],
+          "distractors_pt": [
+            "vender",
+            "perder",
+            "gastar"
+          ],
+          "crossword_clue": "Keep many things of one kind, like stamps"
+        },
+        {
+          "key": "hike",
+          "en": "hike",
+          "pt": "fazer trilha",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "We hike in the mountains.",
+          "example_pt": "Nós fazemos trilha nas montanhas.",
+          "distractors_en": [
+            "swim",
+            "ride",
+            "camp"
+          ],
+          "distractors_pt": [
+            "nadar",
+            "cavalgar",
+            "acampar"
+          ],
+          "crossword_clue": "Take a long walk in nature"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s07-x1",
+          "position": 1,
+          "en": "She can draw very well.",
+          "pt": "Ela desenha muito bem.",
+          "target_word_key": "draw"
+        },
+        {
+          "key": "l3-s07-x2",
+          "position": 2,
+          "en": "Do you play chess?",
+          "pt": "Você joga xadrez?",
+          "target_word_key": "chess"
+        },
+        {
+          "key": "l3-s07-x3",
+          "position": 3,
+          "en": "His hobby makes him happy.",
+          "pt": "O passatempo dele o deixa feliz.",
+          "target_word_key": "hobby"
+        },
+        {
+          "key": "l3-s07-x4",
+          "position": 4,
+          "en": "I want to paint my room.",
+          "pt": "Eu quero pintar meu quarto.",
+          "target_word_key": "paint"
+        },
+        {
+          "key": "l3-s07-x5",
+          "position": 5,
+          "en": "The puzzle is very hard.",
+          "pt": "O quebra-cabeça é muito difícil.",
+          "target_word_key": "puzzle"
+        }
+      ]
+    },
+    {
+      "key": "l3-s08",
+      "position": 8,
+      "title": "Personalidade",
+      "words": [
+        {
+          "key": "kind",
+          "en": "kind",
+          "pt": "gentil",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "She is kind to everyone.",
+          "example_pt": "Ela é gentil com todos.",
+          "distractors_en": [
+            "rude",
+            "mean",
+            "lazy"
+          ],
+          "distractors_pt": [
+            "grosseiro",
+            "malvado",
+            "preguiçoso"
+          ],
+          "crossword_clue": "Nice and good to other people"
+        },
+        {
+          "key": "funny",
+          "en": "funny",
+          "pt": "engraçado",
+          "part_of_speech": "adjective",
+          "emoji": "1f602",
+          "example_en": "My uncle is very funny.",
+          "example_pt": "Meu tio é muito engraçado.",
+          "distractors_en": [
+            "serious",
+            "boring",
+            "shy"
+          ],
+          "distractors_pt": [
+            "sério",
+            "chato",
+            "tímido"
+          ],
+          "crossword_clue": "Someone who makes you laugh"
+        },
+        {
+          "key": "shy",
+          "en": "shy",
+          "pt": "tímido",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "The new student is shy.",
+          "example_pt": "O aluno novo é tímido.",
+          "distractors_en": [
+            "brave",
+            "loud",
+            "rude"
+          ],
+          "distractors_pt": [
+            "corajoso",
+            "barulhento",
+            "grosseiro"
+          ],
+          "crossword_clue": "Afraid to talk to new people"
+        },
+        {
+          "key": "lazy",
+          "en": "lazy",
+          "pt": "preguiçoso",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "My cat is lazy.",
+          "example_pt": "Meu gato é preguiçoso.",
+          "distractors_en": [
+            "busy",
+            "active",
+            "smart"
+          ],
+          "distractors_pt": [
+            "ocupado",
+            "ativo",
+            "esperto"
+          ],
+          "crossword_clue": "Someone who does not want to work"
+        },
+        {
+          "key": "smart",
+          "en": "smart",
+          "pt": "inteligente",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "He is a smart boy.",
+          "example_pt": "Ele é um menino inteligente.",
+          "distractors_en": [
+            "silly",
+            "lazy",
+            "slow"
+          ],
+          "distractors_pt": [
+            "bobo",
+            "preguiçoso",
+            "lento"
+          ],
+          "crossword_clue": "Quick to learn and understand"
+        },
+        {
+          "key": "honest",
+          "en": "honest",
+          "pt": "honesto",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "Be honest with me.",
+          "example_pt": "Seja honesto comigo.",
+          "distractors_en": [
+            "rude",
+            "lazy",
+            "proud"
+          ],
+          "distractors_pt": [
+            "grosseiro",
+            "preguiçoso",
+            "orgulhoso"
+          ],
+          "crossword_clue": "Someone who always tells the truth"
+        },
+        {
+          "key": "brave",
+          "en": "brave",
+          "pt": "corajoso",
+          "part_of_speech": "adjective",
+          "emoji": null,
+          "example_en": "The brave dog saves the boy.",
+          "example_pt": "O cachorro corajoso salva o menino.",
+          "distractors_en": [
+            "shy",
+            "weak",
+            "scared"
+          ],
+          "distractors_pt": [
+            "tímido",
+            "fraco",
+            "com medo"
+          ],
+          "crossword_clue": "Not afraid of danger"
+        },
+        {
+          "key": "quiet",
+          "en": "quiet",
+          "pt": "quieto",
+          "part_of_speech": "adjective",
+          "emoji": "1f92b",
+          "example_en": "The baby is quiet now.",
+          "example_pt": "O bebê está quieto agora.",
+          "distractors_en": [
+            "loud",
+            "angry",
+            "funny"
+          ],
+          "distractors_pt": [
+            "barulhento",
+            "bravo",
+            "engraçado"
+          ],
+          "crossword_clue": "Someone who does not talk much"
+        },
+        {
+          "key": "cool",
+          "en": "cool",
+          "pt": "legal",
+          "part_of_speech": "adjective",
+          "emoji": "1f60e",
+          "example_en": "Your new bike is cool.",
+          "example_pt": "Sua bicicleta nova é legal.",
+          "distractors_en": [
+            "boring",
+            "ugly",
+            "bad"
+          ],
+          "distractors_pt": [
+            "chato",
+            "feio",
+            "ruim"
+          ],
+          "crossword_clue": "Very good, in a relaxed way"
+        },
+        {
+          "key": "crazy",
+          "en": "crazy",
+          "pt": "maluco",
+          "part_of_speech": "adjective",
+          "emoji": "1f92a",
+          "example_en": "That is a crazy idea!",
+          "example_pt": "Essa é uma ideia maluca!",
+          "distractors_en": [
+            "calm",
+            "normal",
+            "serious"
+          ],
+          "distractors_pt": [
+            "calmo",
+            "normal",
+            "sério"
+          ],
+          "crossword_clue": "Very silly or wild"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s08-x1",
+          "position": 1,
+          "en": "Tom is a kind person.",
+          "pt": "Tom é uma pessoa gentil.",
+          "target_word_key": "kind"
+        },
+        {
+          "key": "l3-s08-x2",
+          "position": 2,
+          "en": "My brother is very shy.",
+          "pt": "Meu irmão é muito tímido.",
+          "target_word_key": "shy"
+        },
+        {
+          "key": "l3-s08-x3",
+          "position": 3,
+          "en": "Lazy dogs sleep all day.",
+          "pt": "Cachorros preguiçosos dormem o dia todo.",
+          "target_word_key": "lazy"
+        },
+        {
+          "key": "l3-s08-x4",
+          "position": 4,
+          "en": "You must be quiet in class.",
+          "pt": "Você deve ficar quieto na aula.",
+          "target_word_key": "quiet"
+        },
+        {
+          "key": "l3-s08-x5",
+          "position": 5,
+          "en": "Her friends are very funny.",
+          "pt": "As amigas dela são muito engraçadas.",
+          "target_word_key": "funny"
+        }
+      ]
+    },
+    {
+      "key": "l3-s09",
+      "position": 9,
+      "title": "Festas",
+      "words": [
+        {
+          "key": "party",
+          "en": "party",
+          "pt": "festa",
+          "part_of_speech": "noun",
+          "emoji": "1f389",
+          "example_en": "We have a party on Saturday.",
+          "example_pt": "Nós temos uma festa no sábado.",
+          "distractors_en": [
+            "meeting",
+            "class",
+            "trip"
+          ],
+          "distractors_pt": [
+            "reunião",
+            "aula",
+            "viagem"
+          ],
+          "crossword_clue": "When people meet to have fun, eat and dance"
+        },
+        {
+          "key": "birthday",
+          "en": "birthday",
+          "pt": "aniversário",
+          "part_of_speech": "noun",
+          "emoji": "1f382",
+          "example_en": "Today is my birthday!",
+          "example_pt": "Hoje é meu aniversário!",
+          "distractors_en": [
+            "holiday",
+            "weekend",
+            "vacation"
+          ],
+          "distractors_pt": [
+            "feriado",
+            "fim de semana",
+            "férias"
+          ],
+          "crossword_clue": "The day you were born, every year"
+        },
+        {
+          "key": "gift",
+          "en": "gift",
+          "pt": "presente",
+          "part_of_speech": "noun",
+          "emoji": "1f381",
+          "example_en": "This gift is for you.",
+          "example_pt": "Este presente é para você.",
+          "distractors_en": [
+            "card",
+            "letter",
+            "box"
+          ],
+          "distractors_pt": [
+            "cartão",
+            "carta",
+            "caixa"
+          ],
+          "crossword_clue": "Something you give to a person on a special day"
+        },
+        {
+          "key": "balloon",
+          "en": "balloon",
+          "pt": "balão",
+          "part_of_speech": "noun",
+          "emoji": "1f388",
+          "example_en": "The red balloon flew away.",
+          "example_pt": "O balão vermelho voou para longe.",
+          "distractors_en": [
+            "kite",
+            "ball",
+            "bubble"
+          ],
+          "distractors_pt": [
+            "pipa",
+            "bola",
+            "bolha"
+          ],
+          "crossword_clue": "You fill it with air and it can float"
+        },
+        {
+          "key": "guest",
+          "en": "guest",
+          "pt": "convidado",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Every guest gets a piece of cake.",
+          "example_pt": "Cada convidado ganha um pedaço de bolo.",
+          "distractors_en": [
+            "host",
+            "waiter",
+            "neighbor"
+          ],
+          "distractors_pt": [
+            "anfitrião",
+            "garçom",
+            "vizinho"
+          ],
+          "crossword_clue": "A person you ask to come to your party"
+        },
+        {
+          "key": "invite",
+          "en": "invite",
+          "pt": "convidar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I want to invite all my friends.",
+          "example_pt": "Eu quero convidar todos os meus amigos.",
+          "distractors_en": [
+            "visit",
+            "call",
+            "meet"
+          ],
+          "distractors_pt": [
+            "visitar",
+            "ligar",
+            "conhecer"
+          ],
+          "crossword_clue": "Ask someone to come to your party"
+        },
+        {
+          "key": "celebrate",
+          "en": "celebrate",
+          "pt": "comemorar",
+          "part_of_speech": "verb",
+          "emoji": "1f973",
+          "example_en": "We celebrate the new year together.",
+          "example_pt": "Nós comemoramos o ano-novo juntos.",
+          "distractors_en": [
+            "forget",
+            "cancel",
+            "miss"
+          ],
+          "distractors_pt": [
+            "esquecer",
+            "cancelar",
+            "perder"
+          ],
+          "crossword_clue": "Do something fun on a special day"
+        },
+        {
+          "key": "wedding",
+          "en": "wedding",
+          "pt": "casamento",
+          "part_of_speech": "noun",
+          "emoji": "1f492",
+          "example_en": "The wedding is in June.",
+          "example_pt": "O casamento é em junho.",
+          "distractors_en": [
+            "birthday",
+            "concert",
+            "dinner"
+          ],
+          "distractors_pt": [
+            "aniversário",
+            "show",
+            "jantar"
+          ],
+          "crossword_clue": "The day two people get married"
+        },
+        {
+          "key": "toast",
+          "en": "toast",
+          "pt": "brinde",
+          "part_of_speech": "noun",
+          "emoji": "1f942",
+          "example_en": "Let's make a toast to the bride.",
+          "example_pt": "Vamos fazer um brinde à noiva.",
+          "distractors_en": [
+            "speech",
+            "song",
+            "dance"
+          ],
+          "distractors_pt": [
+            "discurso",
+            "canção",
+            "dança"
+          ],
+          "crossword_clue": "You lift your glass to wish someone well"
+        },
+        {
+          "key": "costume",
+          "en": "costume",
+          "pt": "fantasia",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "My costume is a red dragon.",
+          "example_pt": "Minha fantasia é um dragão vermelho.",
+          "distractors_en": [
+            "uniform",
+            "dress",
+            "mask"
+          ],
+          "distractors_pt": [
+            "uniforme",
+            "vestido",
+            "máscara"
+          ],
+          "crossword_clue": "Special clothes to look like someone else"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s09-x1",
+          "position": 1,
+          "en": "The party starts at eight.",
+          "pt": "A festa começa às oito.",
+          "target_word_key": "party"
+        },
+        {
+          "key": "l3-s09-x2",
+          "position": 2,
+          "en": "I opened the gift.",
+          "pt": "Eu abri o presente.",
+          "target_word_key": "gift"
+        },
+        {
+          "key": "l3-s09-x3",
+          "position": 3,
+          "en": "Our guest is very late.",
+          "pt": "Nosso convidado está muito atrasado.",
+          "target_word_key": "guest"
+        },
+        {
+          "key": "l3-s09-x4",
+          "position": 4,
+          "en": "Her wedding dress is white.",
+          "pt": "O vestido de noiva dela é branco.",
+          "target_word_key": "wedding"
+        },
+        {
+          "key": "l3-s09-x5",
+          "position": 5,
+          "en": "Did you invite Leo?",
+          "pt": "Você convidou o Leo?",
+          "target_word_key": "invite"
+        }
+      ]
+    },
+    {
+      "key": "l3-s10",
+      "position": 10,
+      "title": "Tarefas de casa",
+      "words": [
+        {
+          "key": "clean",
+          "en": "clean",
+          "pt": "limpar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I clean my room on Saturday.",
+          "example_pt": "Eu limpo meu quarto no sábado.",
+          "distractors_en": [
+            "break",
+            "paint",
+            "build"
+          ],
+          "distractors_pt": [
+            "quebrar",
+            "pintar",
+            "construir"
+          ],
+          "crossword_clue": "Make something free of dirt"
+        },
+        {
+          "key": "wash",
+          "en": "wash",
+          "pt": "lavar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Please wash the dishes.",
+          "example_pt": "Por favor, lave a louça.",
+          "distractors_en": [
+            "dry",
+            "cook",
+            "break"
+          ],
+          "distractors_pt": [
+            "secar",
+            "cozinhar",
+            "quebrar"
+          ],
+          "crossword_clue": "Clean something with water and soap"
+        },
+        {
+          "key": "sweep",
+          "en": "sweep",
+          "pt": "varrer",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Can you sweep the kitchen floor?",
+          "example_pt": "Você pode varrer o chão da cozinha?",
+          "distractors_en": [
+            "mop",
+            "polish",
+            "fold"
+          ],
+          "distractors_pt": [
+            "passar pano",
+            "polir",
+            "dobrar"
+          ],
+          "crossword_clue": "Clean the floor with a broom"
+        },
+        {
+          "key": "broom",
+          "en": "broom",
+          "pt": "vassoura",
+          "part_of_speech": "noun",
+          "emoji": "1f9f9",
+          "example_en": "The broom is behind the door.",
+          "example_pt": "A vassoura está atrás da porta.",
+          "distractors_en": [
+            "mop",
+            "brush",
+            "rake"
+          ],
+          "distractors_pt": [
+            "esfregão",
+            "escova",
+            "ancinho"
+          ],
+          "crossword_clue": "A brush with a long handle for the floor"
+        },
+        {
+          "key": "sponge",
+          "en": "sponge",
+          "pt": "esponja",
+          "part_of_speech": "noun",
+          "emoji": "1f9fd",
+          "example_en": "Use a sponge to wash the plates.",
+          "example_pt": "Use uma esponja para lavar os pratos.",
+          "distractors_en": [
+            "towel",
+            "cloth",
+            "brush"
+          ],
+          "distractors_pt": [
+            "toalha",
+            "pano",
+            "escova"
+          ],
+          "crossword_clue": "A soft thing with holes that holds water"
+        },
+        {
+          "key": "bucket",
+          "en": "bucket",
+          "pt": "balde",
+          "part_of_speech": "noun",
+          "emoji": "1faa3",
+          "example_en": "Fill the bucket with water.",
+          "example_pt": "Encha o balde de água.",
+          "distractors_en": [
+            "bottle",
+            "basket",
+            "pot"
+          ],
+          "distractors_pt": [
+            "garrafa",
+            "cesto",
+            "panela"
+          ],
+          "crossword_clue": "An open container with a handle for water"
+        },
+        {
+          "key": "basket",
+          "en": "basket",
+          "pt": "cesto",
+          "part_of_speech": "noun",
+          "emoji": "1f9fa",
+          "example_en": "Put the dirty clothes in the basket.",
+          "example_pt": "Coloque a roupa suja no cesto.",
+          "distractors_en": [
+            "drawer",
+            "bag",
+            "shelf"
+          ],
+          "distractors_pt": [
+            "gaveta",
+            "sacola",
+            "prateleira"
+          ],
+          "crossword_clue": "You carry clothes or fruit in it"
+        },
+        {
+          "key": "trash",
+          "en": "trash",
+          "pt": "lixo",
+          "part_of_speech": "noun",
+          "emoji": "1f5d1",
+          "example_en": "Take out the trash, please.",
+          "example_pt": "Leve o lixo para fora, por favor.",
+          "distractors_en": [
+            "food",
+            "paper",
+            "mud"
+          ],
+          "distractors_pt": [
+            "comida",
+            "papel",
+            "lama"
+          ],
+          "crossword_clue": "Things you throw away"
+        },
+        {
+          "key": "dust",
+          "en": "dust",
+          "pt": "tirar o pó",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "I dust the shelves every week.",
+          "example_pt": "Eu tiro o pó das prateleiras toda semana.",
+          "distractors_en": [
+            "mop",
+            "iron",
+            "cook"
+          ],
+          "distractors_pt": [
+            "passar pano",
+            "passar roupa",
+            "cozinhar"
+          ],
+          "crossword_clue": "Clean the dirt off furniture with a cloth"
+        },
+        {
+          "key": "fold",
+          "en": "fold",
+          "pt": "dobrar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Help me fold the towels.",
+          "example_pt": "Me ajude a dobrar as toalhas.",
+          "distractors_en": [
+            "iron",
+            "tear",
+            "hang"
+          ],
+          "distractors_pt": [
+            "passar roupa",
+            "rasgar",
+            "pendurar"
+          ],
+          "crossword_clue": "Bend clothes into neat squares"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s10-x1",
+          "position": 1,
+          "en": "Who will clean the bathroom?",
+          "pt": "Quem vai limpar o banheiro?",
+          "target_word_key": "clean"
+        },
+        {
+          "key": "l3-s10-x2",
+          "position": 2,
+          "en": "Can you wash the cups?",
+          "pt": "Você pode lavar as xícaras?",
+          "target_word_key": "wash"
+        },
+        {
+          "key": "l3-s10-x3",
+          "position": 3,
+          "en": "The bucket is full.",
+          "pt": "O balde está cheio.",
+          "target_word_key": "bucket"
+        },
+        {
+          "key": "l3-s10-x4",
+          "position": 4,
+          "en": "Where is the broom?",
+          "pt": "Onde está a vassoura?",
+          "target_word_key": "broom"
+        },
+        {
+          "key": "l3-s10-x5",
+          "position": 5,
+          "en": "This basket is too small.",
+          "pt": "Este cesto é pequeno demais.",
+          "target_word_key": "basket"
+        }
+      ]
+    },
+    {
+      "key": "l3-s11",
+      "position": 11,
+      "title": "Paisagens",
+      "words": [
+        {
+          "key": "mountain",
+          "en": "mountain",
+          "pt": "montanha",
+          "part_of_speech": "noun",
+          "emoji": "26f0",
+          "example_en": "We climbed the mountain last year.",
+          "example_pt": "Nós escalamos a montanha no ano passado.",
+          "distractors_en": [
+            "valley",
+            "cliff",
+            "beach"
+          ],
+          "distractors_pt": [
+            "vale",
+            "penhasco",
+            "praia"
+          ],
+          "crossword_clue": "A very high hill"
+        },
+        {
+          "key": "river",
+          "en": "river",
+          "pt": "rio",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "The river is wide and deep.",
+          "example_pt": "O rio é largo e fundo.",
+          "distractors_en": [
+            "lake",
+            "sea",
+            "pond"
+          ],
+          "distractors_pt": [
+            "lago",
+            "mar",
+            "lagoa"
+          ],
+          "crossword_clue": "Water that flows to the sea"
+        },
+        {
+          "key": "lake",
+          "en": "lake",
+          "pt": "lago",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "We swim in the lake in summer.",
+          "example_pt": "Nós nadamos no lago no verão.",
+          "distractors_en": [
+            "river",
+            "pool",
+            "sea"
+          ],
+          "distractors_pt": [
+            "rio",
+            "piscina",
+            "mar"
+          ],
+          "crossword_clue": "A large area of water with land all around it"
+        },
+        {
+          "key": "forest",
+          "en": "forest",
+          "pt": "floresta",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Many animals live in the forest.",
+          "example_pt": "Muitos animais vivem na floresta.",
+          "distractors_en": [
+            "desert",
+            "field",
+            "garden"
+          ],
+          "distractors_pt": [
+            "deserto",
+            "campo",
+            "jardim"
+          ],
+          "crossword_clue": "A large area with many trees"
+        },
+        {
+          "key": "desert",
+          "en": "desert",
+          "pt": "deserto",
+          "part_of_speech": "noun",
+          "emoji": "1f3dc",
+          "example_en": "It is very hot in the desert.",
+          "example_pt": "Faz muito calor no deserto.",
+          "distractors_en": [
+            "forest",
+            "jungle",
+            "swamp"
+          ],
+          "distractors_pt": [
+            "floresta",
+            "selva",
+            "pântano"
+          ],
+          "crossword_clue": "A dry place with sand and little rain"
+        },
+        {
+          "key": "island",
+          "en": "island",
+          "pt": "ilha",
+          "part_of_speech": "noun",
+          "emoji": "1f3dd",
+          "example_en": "They live on a small island.",
+          "example_pt": "Eles moram numa ilha pequena.",
+          "distractors_en": [
+            "coast",
+            "bay",
+            "peninsula"
+          ],
+          "distractors_pt": [
+            "costa",
+            "baía",
+            "península"
+          ],
+          "crossword_clue": "Land with water all around it"
+        },
+        {
+          "key": "volcano",
+          "en": "volcano",
+          "pt": "vulcão",
+          "part_of_speech": "noun",
+          "emoji": "1f30b",
+          "example_en": "The volcano is still active.",
+          "example_pt": "O vulcão ainda está ativo.",
+          "distractors_en": [
+            "geyser",
+            "canyon",
+            "glacier"
+          ],
+          "distractors_pt": [
+            "gêiser",
+            "cânion",
+            "geleira"
+          ],
+          "crossword_clue": "A mountain that can throw out fire and lava"
+        },
+        {
+          "key": "hill",
+          "en": "hill",
+          "pt": "colina",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Our house is on a hill.",
+          "example_pt": "Nossa casa fica numa colina.",
+          "distractors_en": [
+            "valley",
+            "cave",
+            "field"
+          ],
+          "distractors_pt": [
+            "vale",
+            "caverna",
+            "campo"
+          ],
+          "crossword_clue": "A small mountain"
+        },
+        {
+          "key": "cave",
+          "en": "cave",
+          "pt": "caverna",
+          "part_of_speech": "noun",
+          "emoji": null,
+          "example_en": "Bats sleep in the cave.",
+          "example_pt": "Os morcegos dormem na caverna.",
+          "distractors_en": [
+            "tunnel",
+            "hole",
+            "nest"
+          ],
+          "distractors_pt": [
+            "túnel",
+            "buraco",
+            "ninho"
+          ],
+          "crossword_clue": "A big hole in a rock or a mountain"
+        },
+        {
+          "key": "rainbow",
+          "en": "rainbow",
+          "pt": "arco-íris",
+          "part_of_speech": "noun",
+          "emoji": "1f308",
+          "example_en": "Look, there is a rainbow!",
+          "example_pt": "Olhe, tem um arco-íris!",
+          "distractors_en": [
+            "cloud",
+            "storm",
+            "sunset"
+          ],
+          "distractors_pt": [
+            "nuvem",
+            "tempestade",
+            "pôr do sol"
+          ],
+          "crossword_clue": "Colors in the sky after the rain"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s11-x1",
+          "position": 1,
+          "en": "The mountain is very high.",
+          "pt": "A montanha é muito alta.",
+          "target_word_key": "mountain"
+        },
+        {
+          "key": "l3-s11-x2",
+          "position": 2,
+          "en": "Fish live in this river.",
+          "pt": "Peixes vivem neste rio.",
+          "target_word_key": "river"
+        },
+        {
+          "key": "l3-s11-x3",
+          "position": 3,
+          "en": "The lake is very cold.",
+          "pt": "O lago está muito frio.",
+          "target_word_key": "lake"
+        },
+        {
+          "key": "l3-s11-x4",
+          "position": 4,
+          "en": "We got lost in the forest.",
+          "pt": "Nós nos perdemos na floresta.",
+          "target_word_key": "forest"
+        },
+        {
+          "key": "l3-s11-x5",
+          "position": 5,
+          "en": "The island has white sand.",
+          "pt": "A ilha tem areia branca.",
+          "target_word_key": "island"
+        }
+      ]
+    },
+    {
+      "key": "l3-s12",
+      "position": 12,
+      "title": "Movimentos",
+      "words": [
+        {
+          "key": "jump",
+          "en": "jump",
+          "pt": "pular",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "The cat can jump very high.",
+          "example_pt": "O gato consegue pular muito alto.",
+          "distractors_en": [
+            "fall",
+            "crawl",
+            "sit"
+          ],
+          "distractors_pt": [
+            "cair",
+            "engatinhar",
+            "sentar"
+          ],
+          "crossword_clue": "Push off the ground with your legs"
+        },
+        {
+          "key": "climb",
+          "en": "climb",
+          "pt": "escalar",
+          "part_of_speech": "verb",
+          "emoji": "1f9d7",
+          "example_en": "Kids love to climb trees.",
+          "example_pt": "As crianças adoram subir em árvores.",
+          "distractors_en": [
+            "fall",
+            "slide",
+            "crawl"
+          ],
+          "distractors_pt": [
+            "cair",
+            "escorregar",
+            "engatinhar"
+          ],
+          "crossword_clue": "Go up a wall or a tree with hands and feet"
+        },
+        {
+          "key": "push",
+          "en": "push",
+          "pt": "empurrar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Push the door to open it.",
+          "example_pt": "Empurre a porta para abri-la.",
+          "distractors_en": [
+            "pull",
+            "lift",
+            "hold"
+          ],
+          "distractors_pt": [
+            "puxar",
+            "levantar",
+            "segurar"
+          ],
+          "crossword_clue": "Move something away from you with your hands"
+        },
+        {
+          "key": "pull",
+          "en": "pull",
+          "pt": "puxar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Pull the rope hard!",
+          "example_pt": "Puxe a corda com força!",
+          "distractors_en": [
+            "push",
+            "drop",
+            "throw"
+          ],
+          "distractors_pt": [
+            "empurrar",
+            "soltar",
+            "arremessar"
+          ],
+          "crossword_clue": "Move something toward you"
+        },
+        {
+          "key": "throw",
+          "en": "throw",
+          "pt": "arremessar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Throw the ball to your friend.",
+          "example_pt": "Arremesse a bola para o seu amigo.",
+          "distractors_en": [
+            "catch",
+            "kick",
+            "hold"
+          ],
+          "distractors_pt": [
+            "pegar",
+            "chutar",
+            "segurar"
+          ],
+          "crossword_clue": "Send something through the air with your arm"
+        },
+        {
+          "key": "catch",
+          "en": "catch",
+          "pt": "pegar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Can you catch the ball?",
+          "example_pt": "Você consegue pegar a bola?",
+          "distractors_en": [
+            "throw",
+            "drop",
+            "kick"
+          ],
+          "distractors_pt": [
+            "arremessar",
+            "soltar",
+            "chutar"
+          ],
+          "crossword_clue": "Take something that is moving in the air"
+        },
+        {
+          "key": "kick",
+          "en": "kick",
+          "pt": "chutar",
+          "part_of_speech": "verb",
+          "emoji": null,
+          "example_en": "Kick the ball into the goal!",
+          "example_pt": "Chute a bola para dentro do gol!",
+          "distractors_en": [
+            "throw",
+            "hit",
+            "catch"
+          ],
+          "distractors_pt": [
+            "arremessar",
+            "bater",
+            "pegar"
+          ],
+          "crossword_clue": "Hit something with your foot"
+        },
+        {
+          "key": "surf",
+          "en": "surf",
+          "pt": "surfar",
+          "part_of_speech": "verb",
+          "emoji": "1f3c4",
+          "example_en": "They surf at the beach every morning.",
+          "example_pt": "Eles surfam na praia toda manhã.",
+          "distractors_en": [
+            "swim",
+            "dive",
+            "sail"
+          ],
+          "distractors_pt": [
+            "nadar",
+            "mergulhar",
+            "velejar"
+          ],
+          "crossword_clue": "Ride on big waves with a board"
+        },
+        {
+          "key": "ski",
+          "en": "ski",
+          "pt": "esquiar",
+          "part_of_speech": "verb",
+          "emoji": "26f7",
+          "example_en": "We ski in the mountains in winter.",
+          "example_pt": "Nós esquiamos nas montanhas no inverno.",
+          "distractors_en": [
+            "skate",
+            "sled",
+            "hike"
+          ],
+          "distractors_pt": [
+            "patinar",
+            "andar de trenó",
+            "fazer trilha"
+          ],
+          "crossword_clue": "Move fast over snow on two long boards"
+        },
+        {
+          "key": "row",
+          "en": "row",
+          "pt": "remar",
+          "part_of_speech": "verb",
+          "emoji": "1f6a3",
+          "example_en": "We row the boat across the lake.",
+          "example_pt": "Nós remamos o barco pelo lago.",
+          "distractors_en": [
+            "sail",
+            "swim",
+            "fish"
+          ],
+          "distractors_pt": [
+            "velejar",
+            "nadar",
+            "pescar"
+          ],
+          "crossword_clue": "Move a boat with oars"
+        }
+      ],
+      "sentences": [
+        {
+          "key": "l3-s12-x1",
+          "position": 1,
+          "en": "Do not push me!",
+          "pt": "Não me empurre!",
+          "target_word_key": "push"
+        },
+        {
+          "key": "l3-s12-x2",
+          "position": 2,
+          "en": "He can jump over the wall.",
+          "pt": "Ele consegue pular o muro.",
+          "target_word_key": "jump"
+        },
+        {
+          "key": "l3-s12-x3",
+          "position": 3,
+          "en": "Pull the chair closer.",
+          "pt": "Puxe a cadeira para mais perto.",
+          "target_word_key": "pull"
+        },
+        {
+          "key": "l3-s12-x4",
+          "position": 4,
+          "en": "Try to catch the ball.",
+          "pt": "Tente pegar a bola.",
+          "target_word_key": "catch"
+        },
+        {
+          "key": "l3-s12-x5",
+          "position": 5,
+          "en": "Don't throw rocks at the dog.",
+          "pt": "Não jogue pedras no cachorro.",
+          "target_word_key": "throw"
+        }
+      ]
+    }
+  ]
+}

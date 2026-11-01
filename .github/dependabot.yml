@@ -1,0 +1,30 @@
+# Atualizações automáticas (SR-IN-35). O `cooldown` espera N dias após a publicação de uma versão antes de
+# propor o PR (defesa contra pacote malicioso publicado e removido em poucos dias). Vale só para version
+# updates: security updates não esperam. Ligue também Dependabot alerts e security updates no repositório
+# (Settings › Code security).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm # cobre o pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch

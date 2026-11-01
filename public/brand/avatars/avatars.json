@@ -1,0 +1,93 @@
+[
+  {
+    "key": "avatar-01",
+    "file": "/brand/avatars/avatar-01.svg",
+    "alt": "Mulher jovem de pele clara e cabelo ruivo liso e comprido, sorrindo, sobre fundo violeta",
+    "bg": "decor.violet",
+    "selectable": true
+  },
+  {
+    "key": "avatar-02",
+    "file": "/brand/avatars/avatar-02.svg",
+    "alt": "Mulher jovem de pele retinta e cabelo crespo volumoso, sorrindo, sobre fundo dourado",
+    "bg": "decor.gold",
+    "selectable": true
+  },
+  {
+    "key": "avatar-03",
+    "file": "/brand/avatars/avatar-03.svg",
+    "alt": "Homem de pele morena, cabelo preto curto e liso e óculos, sobre fundo verde-azulado",
+    "bg": "decor.teal",
+    "selectable": true
+  },
+  {
+    "key": "avatar-04",
+    "file": "/brand/avatars/avatar-04.svg",
+    "alt": "Homem de pele marrom, cabeça raspada e barba cheia, sobre fundo coral",
+    "bg": "decor.coral",
+    "selectable": true
+  },
+  {
+    "key": "avatar-05",
+    "file": "/brand/avatars/avatar-05.svg",
+    "alt": "Homem idoso de pele clara, calvo, com cabelo e barba grisalhos e óculos, sobre fundo verde",
+    "bg": "decor.green",
+    "selectable": true
+  },
+  {
+    "key": "avatar-06",
+    "file": "/brand/avatars/avatar-06.svg",
+    "alt": "Mulher de pele morena usando hijab violeta, sorrindo, sobre fundo dourado",
+    "bg": "decor.gold",
+    "selectable": true
+  },
+  {
+    "key": "avatar-07",
+    "file": "/brand/avatars/avatar-07.svg",
+    "alt": "Mulher de pele marrom e cabelo cacheado volumoso, sobre fundo verde-azulado",
+    "bg": "decor.teal",
+    "selectable": true
+  },
+  {
+    "key": "avatar-08",
+    "file": "/brand/avatars/avatar-08.svg",
+    "alt": "Mulher idosa de pele clara, cabelo grisalho ondulado na altura do ombro e óculos, sobre fundo violeta",
+    "bg": "decor.violet",
+    "selectable": true
+  },
+  {
+    "key": "avatar-09",
+    "file": "/brand/avatars/avatar-09.svg",
+    "alt": "Mulher jovem de pele morena com tranças longas e contas douradas, sorrindo, sobre fundo verde",
+    "bg": "decor.green",
+    "selectable": true
+  },
+  {
+    "key": "avatar-10",
+    "file": "/brand/avatars/avatar-10.svg",
+    "alt": "Pessoa jovem de pele morena com cabelo curto tingido de violeta e laterais raspadas, sobre fundo cinza",
+    "bg": "decor.gray",
+    "selectable": true
+  },
+  {
+    "key": "avatar-11",
+    "file": "/brand/avatars/avatar-11.svg",
+    "alt": "Homem adulto de pele retinta, cabelo crespo curto e barba cheia, sobre fundo cinza",
+    "bg": "decor.gray",
+    "selectable": true
+  },
+  {
+    "key": "avatar-12",
+    "file": "/brand/avatars/avatar-12.svg",
+    "alt": "Pessoa jovem de pele clara e cabelo preto liso com franja na altura do queixo, sobre fundo coral",
+    "bg": "decor.coral",
+    "selectable": true
+  },
+  {
+    "key": "avatar-removed",
+    "file": "/brand/avatars/avatar-removed.svg",
+    "alt": "Usuário removido",
+    "bg": "decor.gray",
+    "selectable": false
+  }
+]

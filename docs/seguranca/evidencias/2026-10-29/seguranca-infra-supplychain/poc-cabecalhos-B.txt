@@ -1,0 +1,38 @@
+# PoC de cabeçalhos/CSP — variante B (build de produção, Supabase local fictício em 127.0.0.1:3207, site http://localhost:3107) — 2026-10-29
+Stub LOCAL de Auth (node http em 127.0.0.1:3207) só para exercitar o setAll do @supabase/ssr; nenhum host externo.
+
+## 1) Sessão expirada => refresh => setAll: Set-Cookie + cache headers do @supabase/ssr + CSP com nonce na MESMA resposta
+$ curl -s -D - -o page.html -H 'Cookie: sb-127-auth-token=<sessão fictícia expirada>' http://localhost:3107/inicio
+HTTP/1.1 200 OK
+cache-control: private, no-cache, no-store, must-revalidate, max-age=0
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-xN45hIZQu8tDACmbNPBPDg==' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' http://127.0.0.1:3207 ws://127.0.0.1:3207; media-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+expires: 0
+pragma: no-cache
+set-cookie: sb-127-auth-token=base64-<valor fictício truncado>; Path=/; Expires=Sat, 04 Dec 2027 00:02:14 GMT; Max-Age=34560000; SameSite=lax
+scripts com o nonce do cabeçalho: 11 de 11
+chamadas recebidas pelo stub:
+POST /auth/v1/token?grant_type=refresh_token
+GET /auth/v1/user
+GET /
+POST /auth/v1/token?grant_type=refresh_token
+GET /auth/v1/user
+
+## 2) Sem sessão em rota protegida (proxy sem POC_SKIP_AUTH_REDIRECT) => redirect mantém a CSP
+$ curl -sI http://localhost:3107/inicio
+HTTP/1.1 307 Temporary Redirect
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Frame-Options: DENY
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-Y0up2jQi55AIISKLClTesw==' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'sel
+location: /entrar
+
+## 3) Coletor de relatórios /api/csp-report (limites)
+content-type errado => 415
+corpo > 8 KiB => 413
+relatório válido => 204
+log do servidor (sem query string, sem IP):
+[csp-violation] {"directive":"script-src-elem","blocked":"inline","document":"http://localhost:3107/xss-demo"}
+
+## 4) Fase Report-Only (CSP_MODE=report-only em runtime, rota dinâmica)
+content-security-policy-report-only: default-src 'self'; script-src 'self' 'nonce-gSgdPcEUj5UzWRAwTWxfAQ==' 'strict-dyna
+... report-uri /api/csp-report
+Next aplicou o nonce lido do cabeçalho Report-Only: 11 de 11 scripts

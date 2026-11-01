@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Avatares BitEnglish</title>
+<link rel="stylesheet" href="../../../../../src/styles/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@600;700&display=swap">
+<style>
+  body { margin: 0; font-family: var(--bt-font-family-body); background: var(--bt-color-bg-canvas); }
+  .sheet { background: var(--bt-color-bg-canvas); color: var(--bt-color-fg-default); padding: 24px; }
+  h1 { font: var(--bt-typography-h2); margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: var(--bt-color-fg-muted); font: var(--bt-typography-body-sm); }
+  .grid { display: grid; grid-template-columns: repeat(7, auto); gap: 16px 20px; justify-content: start; }
+  figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  figcaption { font: var(--bt-typography-caption); color: var(--bt-color-fg-muted); }
+  img { display: block; image-rendering: pixelated; }
+  body[data-scale="1"] img { width: 32px; height: 32px; }
+  body[data-scale="4"] img { width: 128px; height: 128px; }
+</style>
+</head>
+<body data-scale="4">
+<section class="sheet" id="sheet">
+  <h1>Avatares</h1>
+  <p id="sub"></p>
+  <div class="grid" id="grid"></div>
+</section>
+<script>
+  // ?theme=light|dark&scale=1|4
+  const q = new URLSearchParams(location.search);
+  const theme = q.get('theme') || 'light', scale = q.get('scale') || '4';
+  document.documentElement.dataset.theme = theme;
+  document.body.dataset.scale = scale;
+  document.getElementById('sub').textContent =
+    `Grade 32×32 · ${scale}× (${32 * scale}px) · tema ${theme === 'dark' ? 'escuro' : 'claro'} · image-rendering: pixelated`;
+  const keys = [...Array(12)].map((_, i) => 'avatar-' + String(i + 1).padStart(2, '0')).concat('avatar-removed');
+  for (const k of keys) {
+    const f = document.createElement('figure');
+    f.innerHTML = `<img src="../../../../../public/brand/avatars/${k}.svg" alt=""><figcaption>${k.replace('avatar-', '')}</figcaption>`;
+    document.getElementById('grid').append(f);
+  }
+</script>
+</body>
+</html>
