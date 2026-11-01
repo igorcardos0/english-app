@@ -6,7 +6,6 @@ import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactN
 import { Avatar } from "@/components/ui/avatar";
 import { AvatarPicker } from "@/components/ui/avatar-picker";
 import { BrandImage, Mascot, type MascotPose } from "@/components/ui/brand-image";
-import { ComingSoonBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
@@ -15,10 +14,17 @@ import { InlineAlert } from "@/components/ui/inline-alert";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { TextField } from "@/components/ui/text-field";
 import { useToast } from "@/components/ui/toast";
+import { IosInstallSteps } from "@/components/pwa/ios-install-steps";
+import { rememberPushDeclined } from "@/components/push/push-declines";
+import { usePushReminder } from "@/components/push/use-push-reminder";
 import { joinClassAction, type JoinClassActionResult } from "@/lib/classes/actions";
-import { classCodeSchema } from "@/lib/classes/schema";
+import { validateClassCode } from "@/lib/classes/code";
 import { updateProfileAction } from "@/lib/profile/actions";
-import { DISPLAY_NAME_MAX, displayNameSchema, type DailyGoalMinutes } from "@/lib/profile/schema";
+import {
+  DISPLAY_NAME_MAX,
+  validateDisplayName,
+  type DailyGoalMinutes,
+} from "@/lib/profile/display-name";
 import { cn } from "@/lib/utils/cn";
 
 import { ClassCodeField } from "./class-code-field";
@@ -96,6 +102,8 @@ export function OnboardingFlow({
   const searchParams = useSearchParams();
   const step = parseStep(searchParams.get("passo"));
   const install = useInstallSupport();
+  const reminder = usePushReminder();
+  const [reminderNote, setReminderNote] = useState<"denied" | null>(null);
 
   const [saving, startSaving] = useTransition();
   const [joining, startJoining] = useTransition();
@@ -209,9 +217,9 @@ export function OnboardingFlow({
   function submitName(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNameSubmitted(true);
-    const parsed = displayNameSchema.safeParse(name);
+    const parsed = validateDisplayName(name);
     if (!parsed.success) {
-      setNameError(parsed.error.issues[0]?.message ?? "Digite um nome.");
+      setNameError(parsed.message);
       focusField("displayName");
       return;
     }
@@ -221,9 +229,9 @@ export function OnboardingFlow({
 
   function submitJoin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const parsed = classCodeSchema.safeParse(code);
+    const parsed = validateClassCode(code);
     if (!parsed.success) {
-      setCodeError(parsed.error.issues[0]?.message ?? null);
+      setCodeError(parsed.message);
       focusField("code");
       return;
     }
@@ -252,6 +260,7 @@ export function OnboardingFlow({
       setCodeError(null);
     }
     if (step === 5) rememberInstallDeclined();
+    if (step === 6 && reminder.status !== "on") rememberPushDeclined();
     navigate(nextOf(step));
   }
 
@@ -275,10 +284,26 @@ export function OnboardingFlow({
       .catch(() => toast.show("Não deu para copiar. Tente de novo.", { variant: "error" }));
   }
 
+  /** Passo 6: o pedido do navegador só acontece aqui, no toque em "Ativar lembrete" (SR-FE-22). */
+  async function enableReminder() {
+    const outcome = await reminder.enable();
+    if (outcome === "on") {
+      toast.show("Lembrete ativado. Até mais tarde!", { variant: "success" });
+      navigate("fim");
+    } else if (outcome === "denied") {
+      setReminderNote("denied");
+    } else if (outcome === "dismissed") {
+      rememberPushDeclined(); // fechou o diálogo sem responder = "Agora não"
+      navigate("fim");
+    } else {
+      toast.show("Não deu para ativar o lembrete. Tente de novo.", { variant: "error" });
+    }
+  }
+
   function finish() {
-    const parsed = displayNameSchema.safeParse(name);
+    const parsed = validateDisplayName(name);
     if (!parsed.success) {
-      setNameError(parsed.error.issues[0]?.message ?? "Digite um nome.");
+      setNameError(parsed.message);
       navigate(1);
       return;
     }
@@ -293,7 +318,8 @@ export function OnboardingFlow({
     );
   }
 
-  const displayName = displayNameSchema.safeParse(name).data ?? name.trim();
+  const validName = validateDisplayName(name);
+  const displayName = validName.success ? validName.data : name.trim();
 
   // ---------------------------------------------------------------------------------------------
   // Conteúdo de cada passo
@@ -327,8 +353,8 @@ export function OnboardingFlow({
             onChange={(event) => {
               setName(event.target.value);
               if (nameSubmitted) {
-                const parsed = displayNameSchema.safeParse(event.target.value);
-                setNameError(parsed.success ? null : (parsed.error.issues[0]?.message ?? null));
+                const parsed = validateDisplayName(event.target.value);
+                setNameError(parsed.success ? null : parsed.message);
               }
             }}
             error={nameError}
@@ -462,20 +488,64 @@ export function OnboardingFlow({
           </>
         );
       break;
-    case 6:
-      title = (
-        <>
-          Quer um lembrete por dia? <ComingSoonBadge className="align-middle" />
-        </>
-      );
+    case 6: {
+      title = "Quer um lembrete por dia?";
       support = "Um aviso no começo da noite se você ainda não jogou. Só isso, nada de spam.";
-      body = <ReminderPreview />;
-      actions = (
+      const status = reminder.status;
+      const canAsk = (status === "off" || status === "checking") && reminderNote === null;
+      body = (
+        <div className="flex flex-col gap-(--bt-space-stack-md)">
+          <ReminderPreview />
+          {status === "ios-needs-install" ? (
+            <InlineAlert variant="info">
+              <span className="flex flex-col gap-3">
+                <span>
+                  No iPhone, o lembrete só funciona com o app instalado. Instale primeiro e ative
+                  depois em Perfil › Configurações.
+                </span>
+                <IosInstallSteps />
+              </span>
+            </InlineAlert>
+          ) : null}
+          {reminderNote === "denied" || status === "denied" ? (
+            <InlineAlert variant="info" role="status">
+              Tudo bem. Se mudar de ideia, libere as notificações nas configurações do navegador e
+              ative em Perfil › Configurações.
+            </InlineAlert>
+          ) : null}
+          {status === "unsupported" || status === "no-key" ? (
+            <InlineAlert variant="info">
+              Este navegador não permite lembretes. Você pode seguir sem ele.
+            </InlineAlert>
+          ) : null}
+          {status === "on" ? (
+            <InlineAlert variant="success" role="status">
+              Lembrete ativado neste aparelho.
+            </InlineAlert>
+          ) : null}
+        </div>
+      );
+      actions = canAsk ? (
+        <>
+          <Button
+            fullWidth
+            loading={reminder.busy}
+            disabled={status === "checking"}
+            onClick={() => void enableReminder()}
+          >
+            Ativar lembrete
+          </Button>
+          <Button variant="ghost" fullWidth onClick={skip} disabled={reminder.busy}>
+            Agora não
+          </Button>
+        </>
+      ) : (
         <Button fullWidth onClick={() => navigate("fim")}>
-          Continuar
+          {status === "ios-needs-install" ? "Entendi" : "Continuar"}
         </Button>
       );
       break;
+    }
     default:
       title = `Tudo pronto, ${displayName}!`;
       support = "Sua primeira etapa tem 10 palavras e 3 jogos rápidos.";
@@ -611,29 +681,7 @@ function InstallStep({
           </li>
         ))}
       </ul>
-      {support === "ios-safari" ? (
-        <ol className="flex list-decimal flex-col gap-2 pl-6 type-body text-fg">
-          <li>
-            Toque em{" "}
-            <span className="inline-flex items-center gap-1 rounded-sm border-hairline border-default px-1 align-middle">
-              <Icon name="share-ios" />
-              <strong>Compartilhar</strong>
-            </span>{" "}
-            na barra do Safari.
-          </li>
-          <li>
-            Role e toque em{" "}
-            <span className="inline-flex items-center gap-1 rounded-sm border-hairline border-default px-1 align-middle">
-              <Icon name="add-to-home" />
-              <strong>Adicionar à Tela de Início</strong>
-            </span>
-            .
-          </li>
-          <li>
-            Toque em <strong>Adicionar</strong>.
-          </li>
-        </ol>
-      ) : null}
+      {support === "ios-safari" ? <IosInstallSteps /> : null}
       {support === "ios-other" ? (
         <InlineAlert
           variant="info"
@@ -650,29 +698,23 @@ function InstallStep({
   );
 }
 
-/** Passo 6: lembrete diário ainda "Em breve" (push real na Onda 3) — nenhum pedido de permissão (SR-FE-22). */
+/** Passo 6: recorte estático de notificação (decorativo, `aria-hidden` — o texto de apoio já explica). */
 function ReminderPreview() {
   return (
-    <div className="flex flex-col gap-(--bt-space-stack-md)">
-      <div
-        aria-hidden="true"
-        className="flex items-start gap-3 rounded-md border-hairline border-default bg-surface p-3 shadow-pixel-sm"
-      >
-        <BrandImage
-          src="/brand/logo/app-icon.svg"
-          darkSrc="/brand/logo/app-icon-dark.svg"
-          width={32}
-          height={32}
-        />
-        <div className="min-w-0 type-body-sm text-fg">
-          <p className="font-bold">BitEnglish · agora</p>
-          <p>Sua sequência de 3 dias está esperando. Bora jogar 5 minutos?</p>
-        </div>
+    <div
+      aria-hidden="true"
+      className="flex items-start gap-3 rounded-md border-hairline border-default bg-surface p-3 shadow-pixel-sm"
+    >
+      <BrandImage
+        src="/brand/logo/app-icon.svg"
+        darkSrc="/brand/logo/app-icon-dark.svg"
+        width={32}
+        height={32}
+      />
+      <div className="min-w-0 type-body-sm text-fg">
+        <p className="font-bold">BitEnglish · agora</p>
+        <p>Sua sequência de 3 dias está esperando. Bora jogar 5 minutos?</p>
       </div>
-      <InlineAlert variant="info">
-        O lembrete diário chega em breve. Quando estiver pronto, você ativa em Perfil ›
-        Configurações.
-      </InlineAlert>
     </div>
   );
 }

@@ -15,14 +15,28 @@ export type JoinClassActionResult =
       /** Já estava nesta mesma turma (`already_member` + `same_class`). */
       sameClass: boolean;
       className: string | null;
+      /** Turma de destino (joined) ou atual (already_member), para o card de sucesso. */
+      group: JoinedGroup | null;
       message: string;
     }
   | { ok: false; status: JoinClassStatus | "error"; message: string };
 
+export type JoinedGroup = {
+  name: string;
+  emblemSymbol: string | null;
+  emblemColor: string | null;
+  members: number | null;
+};
+
 type RpcResult = {
   status?: unknown;
   same_class?: unknown;
-  class?: { name?: unknown } | null;
+  class?: {
+    name?: unknown;
+    emblem_symbol?: unknown;
+    emblem_color?: unknown;
+    members?: unknown;
+  } | null;
   retry_after_seconds?: unknown;
 };
 
@@ -72,15 +86,27 @@ export async function joinClassAction(input: unknown): Promise<JoinClassActionRe
       ? result.class.name
       : null;
 
+  const group: JoinedGroup | null = name
+    ? {
+        name,
+        emblemSymbol:
+          typeof result?.class?.emblem_symbol === "string" ? result.class.emblem_symbol : null,
+        emblemColor:
+          typeof result?.class?.emblem_color === "string" ? result.class.emblem_color : null,
+        members: typeof result?.class?.members === "number" ? result.class.members : null,
+      }
+    : null;
+
   switch (result?.status) {
     case "joined":
-      return { ok: true, status: "joined", sameClass: false, className: name, message };
+      return { ok: true, status: "joined", sameClass: false, className: name, group, message };
     case "already_member":
       return {
         ok: true,
         status: "already_member",
         sameClass: result.same_class === true,
         className: name,
+        group,
         message,
       };
     case "invalid_code":

@@ -8,7 +8,7 @@ vi.mock("@/components/ui/lottie-effect", () => ({
   LottieEffect: ({ name }: { name: string }) => <span data-testid={`lottie-${name}`} />,
 }));
 
-const { ChatCard, ClassCard, GoalCard, ReviewsCard, StageCard, StreakRiskAlert } =
+const { ClassCard, GoalCard, ReviewsCard, StageCard, StreakRiskAlert } =
   await import("./home-cards");
 const { GOAL_CELEBRATED_KEY, resetGoalConfettiForTests } = await import("./goal-confetti");
 
@@ -100,17 +100,14 @@ describe("home cards", () => {
     expect(screen.queryByRole("link")).toBeNull();
   });
 
-  it("class and chat stay empty (no links) until wave 3", () => {
-    render(
-      <>
-        <ClassCard summary={summary()} />
-        <ChatCard />
-      </>,
-    );
+  it("no class: invitation links to /turma/entrar (no 'Em breve')", () => {
+    render(<ClassCard summary={summary()} />);
     expect(screen.getByRole("heading", { name: "Estude com uma turma" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Entrar numa turma/ })).toBeDisabled();
-    expect(screen.getAllByText("Em breve")).toHaveLength(2);
-    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByRole("link", { name: "Entrar numa turma" })).toHaveAttribute(
+      "href",
+      "/turma/entrar",
+    );
+    expect(screen.queryByText("Em breve")).toBeNull();
   });
 
   it("class with weekly rank", () => {
@@ -126,11 +123,20 @@ describe("home cards", () => {
         members: 4,
       },
     }));
-    render(<ClassCard summary={s} />);
+    render(<ClassCard summary={s} emblem={{ symbol: "rocket", color: "full" }} />);
     const card = screen
       .getByRole("heading", { name: "Turma Relâmpago" })
       .closest("section") as HTMLElement;
     expect(within(card).getByText(/2º lugar na semana/)).toHaveTextContent("8.420 XP");
+    expect(within(card).getByRole("link", { name: "Turma Relâmpago" })).toHaveAttribute(
+      "href",
+      "/turma",
+    );
+    expect(within(card).getByRole("link", { name: "Chat da turma" })).toHaveAttribute(
+      "href",
+      "/chat/turma",
+    );
+    expect(card.querySelector('img[src="/brand/emblems/rocket-full.svg"]')).not.toBeNull();
   });
 
   it("streak alerts: warning and freeze variants with 'Jogar agora'", () => {

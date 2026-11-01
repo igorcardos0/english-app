@@ -45,6 +45,14 @@ export const SUB_ROUTES: Readonly<Record<string, SubRoute>> = Object.freeze({
   // Onda 2 (contrato O2-FE-02 §9): telas de .1 (revisão) e .3 (conquistas).
   "/revisao": { title: "Revisão", backHref: "/estudar" },
   "/perfil/conquistas": { title: "Conquistas", backHref: "/perfil" },
+  // Onda 3 (contrato O3-FE-03 §2.8): telas de .2 (turma, tutor) e .1 (bloqueados).
+  "/turma": { title: "Minha turma", backHref: "/ranking" },
+  "/turma/entrar": { title: "Entrar numa turma", backHref: "/ranking" },
+  "/tutor": { title: "Tutor de IA", backHref: "/estudar" },
+  "/perfil/configuracoes/bloqueados": {
+    title: "Pessoas bloqueadas",
+    backHref: "/perfil/configuracoes",
+  },
 });
 
 /** Sub-rotas com parâmetro (ordem importa: o 1º padrão que casa vence). */
@@ -65,15 +73,25 @@ export const SUB_ROUTE_PATTERNS: readonly {
       backHref: "/jogos",
     }),
   },
+  // /u/[perfilId] (.1, Onda 3): o nome da pessoa vem do servidor.
+  {
+    pattern: /^\/u\/[^/]+$/,
+    resolve: () => ({ title: dynamicTitle("Perfil"), backHref: "/ranking" }),
+  },
 ]);
 
 function normalize(pathname: string): string {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 }
 
-/** Rotas que pertencem a outra aba (a Revisão é sub-rota de Estudar — estudar.md › Revisão). */
+/**
+ * Rotas que pertencem a outra aba (a Revisão é sub-rota de Estudar — estudar.md › Revisão; a turma é do Ranking e o
+ * Tutor de IA é de Estudar — contrato O3-FE-03 §2.8).
+ */
 const TAB_ALIASES: readonly { prefix: string; tab: string }[] = [
   { prefix: "/revisao", tab: "/estudar" },
+  { prefix: "/turma", tab: "/ranking" },
+  { prefix: "/tutor", tab: "/estudar" },
 ];
 
 /** Item ativo: a aba acende também nas sub-rotas (`/perfil/configuracoes` → Perfil). Chat não acende nenhum. */

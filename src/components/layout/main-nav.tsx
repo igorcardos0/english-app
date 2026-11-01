@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 
+import { useChatUnread } from "@/components/chat/use-chat-unread";
 import { IllustratedIcon } from "@/components/ui/brand-image";
 import { Icon } from "@/components/ui/icon";
+import { badgeText, unreadPhrase } from "@/lib/chat/unread";
 import { shouldReduceMotion } from "@/lib/theme/preferences";
 import { cn } from "@/lib/utils/cn";
 
@@ -66,6 +68,7 @@ export function BottomNav() {
 export function SideRail() {
   const pathname = usePathname();
   const chatActive = isNavItemActive(pathname, CHAT_HREF);
+  const unread = useChatUnread()?.total ?? 0;
   const itemClass = (active: boolean) =>
     cn(
       "relative flex min-h-touch-target-comfortable items-center gap-3 rounded-md px-3 type-body font-bold no-underline",
@@ -118,6 +121,17 @@ export function SideRail() {
               <Icon name="message" />
             </span>
             <span>Chat</span>
+            {unread > 0 ? (
+              <>
+                <span className="sr-only">, {unreadPhrase(unread)}</span>
+                <span
+                  aria-hidden="true"
+                  className="ml-auto inline-flex min-w-6 items-center justify-center rounded-pill bg-(--bt-badge-new-bg) px-1.5 type-caption font-extrabold text-(--bt-badge-new-fg)"
+                >
+                  {badgeText(unread)}
+                </span>
+              </>
+            ) : null}
           </Link>
         </li>
       </ul>

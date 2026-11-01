@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 
+import { useChatUnread } from "@/components/chat/use-chat-unread";
 import { IllustratedIcon } from "@/components/ui/brand-image";
 import { Icon } from "@/components/ui/icon";
 import { IconLink } from "@/components/ui/icon-button";
+import { chatButtonLabel } from "@/lib/chat/unread";
 import { cn } from "@/lib/utils/cn";
 
 import { CHAT_HREF, getSubRoute } from "./app-routes";
@@ -80,6 +82,8 @@ export function AppHeader() {
   const pathname = usePathname();
   useRouteChangeFocus(pathname);
   const sub = getSubRoute(pathname);
+  // Não lidas: calculadas no cliente depois da hidratação (cache de 60 s); o Badge fica em posição absoluta (sem CLS).
+  const unread = useChatUnread()?.total ?? 0;
 
   if (sub) {
     return (
@@ -97,7 +101,13 @@ export function AppHeader() {
     <HeaderBar className={isProfileRoot ? undefined : "lg:hidden"}>
       <SymbolLink className="lg:hidden" />
       <div className="flex-1" />
-      <IconLink href={CHAT_HREF} label="Chat" glyph="message" className="lg:hidden" />
+      <IconLink
+        href={CHAT_HREF}
+        label={chatButtonLabel(unread)}
+        glyph="message"
+        badgeCount={unread}
+        className="lg:hidden"
+      />
       {isProfileRoot ? (
         <IconLink href="/perfil/configuracoes" label="Configurações">
           <IllustratedIcon path="actions/settings" size={32} />

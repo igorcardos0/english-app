@@ -11,7 +11,11 @@ import { ListItemButton } from "@/components/ui/list-item";
 import { RadioGroup, type RadioOption } from "@/components/ui/radio-group";
 import { TextField } from "@/components/ui/text-field";
 import { useProfileUpdate } from "@/hooks/use-profile-update";
-import { DISPLAY_NAME_MAX, displayNameSchema, type DailyGoalMinutes } from "@/lib/profile/schema";
+import {
+  DISPLAY_NAME_MAX,
+  validateDisplayName,
+  type DailyGoalMinutes,
+} from "@/lib/profile/display-name";
 
 /** Nome ⇢ "Editar nome" (perfil-configuracoes.md › Microcopy). */
 export function EditNameItem({ displayName }: { displayName: string }) {
@@ -24,9 +28,9 @@ export function EditNameItem({ displayName }: { displayName: string }) {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    const parsed = displayNameSchema.safeParse(value);
+    const parsed = validateDisplayName(value);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Digite um nome.");
+      setError(parsed.message);
       event.currentTarget.querySelector<HTMLInputElement>("input")?.focus();
       return;
     }

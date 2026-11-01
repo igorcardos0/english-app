@@ -30,6 +30,7 @@
     "db:types": "supabase gen types --local --lang typescript > supabase/types/database.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
     "lottie-web": "5.13.0",
@@ -37,6 +38,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
+    "web-push": "3.6.7",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -48,6 +50,7 @@
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@types/web-push": "3.6.4",
     "@vitejs/plugin-react": "6.1.2",
     "@vitest/coverage-v8": "5.0.5",
     "eslint": "9.39.5",

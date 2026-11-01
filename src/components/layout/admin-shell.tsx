@@ -33,8 +33,13 @@ export function AdminHeader() {
   );
 }
 
-/** Trilho do admin (≥ lg): logo + 6 seções + "Voltar ao app" (`nav aria-label="Administração"`). */
-export function AdminRail() {
+export type AdminPendingCounts = Partial<Record<string, { count: number; noun: string }>>;
+
+/**
+ * Trilho do admin (≥ lg): logo + 6 seções + "Voltar ao app" (`nav aria-label="Administração"`).
+ * `pending` (por href) mostra o contador com Badge `new` (README › trilho): erros reportados e denúncias abertas.
+ */
+export function AdminRail({ pending = {} }: { pending?: AdminPendingCounts }) {
   const pathname = usePathname();
   return (
     <nav
@@ -70,7 +75,13 @@ export function AdminRail() {
                   />
                 ) : null}
                 <Icon name={section.glyph} />
-                <span>{section.label}</span>
+                <span className="flex-1">{section.label}</span>
+                {pending[section.href] && (pending[section.href]?.count ?? 0) > 0 ? (
+                  <Badge variant="new">
+                    {pending[section.href]?.count}
+                    <span className="sr-only"> {pending[section.href]?.noun}</span>
+                  </Badge>
+                ) : null}
               </Link>
             </li>
           );
