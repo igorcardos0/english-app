@@ -1,7 +1,16 @@
+import { createElement, type ReactNode } from "react";
+
+import { DynamicSubRouteTitle } from "@/components/study/sub-route-title";
+import { gameBySlug } from "@/lib/games";
+
 /**
  * Mapa da navegação do app autenticado (navegacao.md §2 e §4). Fonte única para BottomNav, trilho lateral e AppHeader.
- * Para uma sub-rota nova ganhar o header "voltar + título", acrescente-a em `SUB_ROUTES`
- * (o título vira o `h1` da tela; a página não repete o `h1`).
+ * Para uma sub-rota nova ganhar o header "voltar + título", acrescente-a em `SUB_ROUTES` (caminho fixo) ou em
+ * `SUB_ROUTE_PATTERNS` (caminho com parâmetro). O título vira o `h1` da tela; a página não repete o `h1`.
+ *
+ * Título dinâmico (dado do servidor, ex.: "Nível 2 · Etapa 5"): o padrão usa `dynamicTitle("fallback")` e a página
+ * renderiza `<SubRouteTitle title="…" />` (`@/components/study/sub-route-title`). O header mostra o fallback até o
+ * título ser registrado (1º carregamento) e já o título certo nas navegações dentro do app.
  */
 export type NavIcon = "home" | "study" | "games" | "ranking" | "profile";
 
@@ -17,7 +26,12 @@ export const MAIN_NAV: readonly NavItem[] = Object.freeze([
 
 export const CHAT_HREF = "/chat";
 
-export type SubRoute = { title: string; backHref: string };
+export type SubRoute = { title: ReactNode; backHref: string };
+
+/** Título preenchido pela página com `<SubRouteTitle title="…" />`; até lá mostra `fallback`. */
+export function dynamicTitle(fallback: string): ReactNode {
+  return createElement(DynamicSubRouteTitle, { fallback });
+}
 
 export const SUB_ROUTES: Readonly<Record<string, SubRoute>> = Object.freeze({
   "/chat": { title: "Chat", backHref: "/inicio" },
@@ -28,18 +42,56 @@ export const SUB_ROUTES: Readonly<Record<string, SubRoute>> = Object.freeze({
     backHref: "/perfil/configuracoes",
   },
   "/perfil/configuracoes/seguranca": { title: "Segurança", backHref: "/perfil/configuracoes" },
+  // Onda 2 (contrato O2-FE-02 §9): telas de .1 (revisão) e .3 (conquistas).
+  "/revisao": { title: "Revisão", backHref: "/estudar" },
+  "/perfil/conquistas": { title: "Conquistas", backHref: "/perfil" },
 });
+
+/** Sub-rotas com parâmetro (ordem importa: o 1º padrão que casa vence). */
+export const SUB_ROUTE_PATTERNS: readonly {
+  pattern: RegExp;
+  resolve(match: RegExpExecArray): SubRoute;
+}[] = Object.freeze([
+  // /estudar/etapa/[etapaId] (.1): "Nível N · Etapa M" vem do servidor.
+  {
+    pattern: /^\/estudar\/etapa\/[^/]+$/,
+    resolve: () => ({ title: dynamicTitle("Etapa"), backHref: "/estudar" }),
+  },
+  // /jogos/[slug] (.2): nome do jogo pelo mapa slug × código.
+  {
+    pattern: /^\/jogos\/([^/]+)$/,
+    resolve: (m: RegExpExecArray) => ({
+      title: gameBySlug(m[1] ?? "")?.name ?? "Jogo",
+      backHref: "/jogos",
+    }),
+  },
+]);
 
 function normalize(pathname: string): string {
   return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
 }
 
+/** Rotas que pertencem a outra aba (a Revisão é sub-rota de Estudar — estudar.md › Revisão). */
+const TAB_ALIASES: readonly { prefix: string; tab: string }[] = [
+  { prefix: "/revisao", tab: "/estudar" },
+];
+
 /** Item ativo: a aba acende também nas sub-rotas (`/perfil/configuracoes` → Perfil). Chat não acende nenhum. */
 export function isNavItemActive(pathname: string, href: string): boolean {
   const path = normalize(pathname);
-  return path === href || path.startsWith(`${href}/`);
+  if (path === href || path.startsWith(`${href}/`)) return true;
+  return TAB_ALIASES.some(
+    (a) => a.tab === href && (path === a.prefix || path.startsWith(`${a.prefix}/`)),
+  );
 }
 
 export function getSubRoute(pathname: string): SubRoute | null {
-  return SUB_ROUTES[normalize(pathname)] ?? null;
+  const path = normalize(pathname);
+  const exact = SUB_ROUTES[path];
+  if (exact) return exact;
+  for (const { pattern, resolve } of SUB_ROUTE_PATTERNS) {
+    const match = pattern.exec(path);
+    if (match) return resolve(match);
+  }
+  return null;
 }
