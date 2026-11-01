@@ -88,6 +88,7 @@ describe("joinClassAction", () => {
       status: "joined",
       sameClass: false,
       className: "Turma Raio",
+      group: { name: "Turma Raio", emblemSymbol: "lightning", emblemColor: null, members: 18 },
       message: "Bem-vindo à Turma Raio!",
     });
     expect(mocks.rpc).toHaveBeenCalledWith("join_class_by_code", { p_code: "RAIO-7K2" });

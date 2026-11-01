@@ -1,7 +1,7 @@
 "use client";
 
 import { TextField } from "@/components/ui/text-field";
-import { normalizeClassCode } from "@/lib/classes/schema";
+import { normalizeClassCode } from "@/lib/classes/code";
 
 /**
  * ClassCodeField (componentes.md): um único input `AAAA-9A9`, `typography.number`, maiúsculas, hífen automático

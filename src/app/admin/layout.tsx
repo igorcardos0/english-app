@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { AdminHeader, AdminRail } from "@/components/layout/admin-shell";
 import { SkipLink } from "@/components/ui/skip-link";
 import { ToastProvider } from "@/components/ui/toast";
+import { getAdminPendingCounts } from "@/lib/admin/queries/overview";
 import { requireAdmin } from "@/lib/auth/dal";
 
 export const metadata: Metadata = {
@@ -17,11 +18,17 @@ export const metadata: Metadata = {
  */
 export default async function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
   await requireAdmin();
+  const pending = await getAdminPendingCounts();
   return (
     <ToastProvider>
       <div className="flex min-h-dvh flex-1 flex-col lg:pl-side-rail">
         <SkipLink />
-        <AdminRail />
+        <AdminRail
+          pending={{
+            "/admin/conteudo": { count: pending.conteudo, noun: "erros reportados" },
+            "/admin/moderacao": { count: pending.moderacao, noun: "denúncias abertas" },
+          }}
+        />
         <AdminHeader />
         <main
           id="conteudo"

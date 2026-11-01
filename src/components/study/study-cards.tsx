@@ -44,22 +44,23 @@ export function ReviewCard({ dueCount }: { dueCount: number | null }) {
 }
 
 /**
- * Card "Tutor de IA · Em breve" (navegacao.md §3.2). Nesta onda NÃO é link (a rota /tutor é da Onda 3):
- * só explica o que vem.
+ * Card "Tutor de IA · Em breve" (navegacao.md §3.2): card interativo cujo título leva a `/tutor` (tela explicativa,
+ * sem formulário — tutor.md). O badge fica fora do link (o nome do link é só "Tutor de IA").
  */
 export function TutorCard() {
   return (
-    <Card className="flex items-center gap-4">
+    <Card variant="interactive" className="flex items-center gap-4">
       <IllustratedIcon path="features/ai-tutor" size={64} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
-          <CardTitle>Tutor de IA</CardTitle>
+          <CardTitle href="/tutor">Tutor de IA</CardTitle>
           <ComingSoonBadge />
         </div>
         <p className="type-body-sm text-fg-muted">
           Converse em inglês com uma IA que corrige você.
         </p>
       </div>
+      <Icon name="chevron-right" className="text-fg-muted" />
     </Card>
   );
 }

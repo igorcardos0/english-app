@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
 import { IllustratedIcon, Mascot } from "@/components/ui/brand-image";
-import { ComingSoonBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
+import { Emblem } from "@/components/ui/emblem";
 import { Icon } from "@/components/ui/icon";
 import { InlineAlert } from "@/components/ui/inline-alert";
 import { MascotBubble } from "@/components/ui/mascot-bubble";
@@ -173,42 +173,46 @@ export function ReviewsCard({ summary, isNew }: { summary: HomeSummary; isNew: b
   );
 }
 
+/** Emblema da turma (`classes`), lido à parte de `get_home_summary` (o resumo traz o nome e a posição). */
+export type ClassEmblem = { symbol: string; color: string } | null;
+
 /**
- * Turma (inicio.md › Turma) — turma, ranking e chat chegam na Onda 3: nenhum link para rota que ainda não existe.
- * Com turma: nome e posição na semana; sem turma: o convite da spec com a ação desativada e "Em breve".
+ * Turma (inicio.md › Turma; RF-04). Com turma: Emblem, nome (→ /turma), posição e XP da semana
+ * (`get_home_summary().class`) e o botão próprio "Chat da turma" (acima do link do card). Sem turma: convite
+ * "Entrar numa turma" → /turma/entrar.
  */
-export function ClassCard({ summary }: { summary: HomeSummary }) {
+export function ClassCard({ summary, emblem }: { summary: HomeSummary; emblem?: ClassEmblem }) {
   const group = summary.class;
   if (!group) {
     return (
       <Card aria-labelledby="home-class-title" className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <CardTitle id="home-class-title">Estude com uma turma</CardTitle>
-          <ComingSoonBadge />
-        </div>
+        <CardTitle id="home-class-title">Estude com uma turma</CardTitle>
         <p className="type-body-sm text-fg-muted">
           Tem um código? Entre e dispute o ranking da semana.
         </p>
-        <button
-          type="button"
-          disabled
-          aria-describedby="home-class-soon"
-          className="inline-flex min-h-touch-target items-center justify-center gap-2 self-start rounded-(--bt-button-radius) border-pixel border-transparent bg-disabled px-5 type-button text-fg-disabled"
+        <ButtonLink
+          href="/turma/entrar"
+          variant="secondary"
+          size="sm"
+          iconStart="users"
+          className="self-start"
         >
-          <Icon name="users" />
           Entrar numa turma
-        </button>
-        <p id="home-class-soon" className="type-caption text-fg-muted">
-          Turmas e ranking chegam em breve.
-        </p>
+        </ButtonLink>
       </Card>
     );
   }
   return (
-    <Card variant="highlight" aria-labelledby="home-class-title" className="flex flex-col gap-2">
-      <CardTitle id="home-class-title" className="break-words">
-        {group.name}
-      </CardTitle>
+    <Card variant="interactive" aria-labelledby="home-class-title" className="flex flex-col gap-3">
+      <div className="flex items-center gap-3">
+        <Emblem symbol={emblem?.symbol} color={emblem?.color} size="sm" />
+        <CardTitle id="home-class-title" href="/turma" className="min-w-0 flex-1 break-words">
+          {group.name}
+        </CardTitle>
+        <span aria-hidden="true" className="text-fg-muted">
+          <Icon name="chevron-right" />
+        </span>
+      </div>
       <p className="type-body-sm text-fg">
         {group.weekXp > 0 && group.weekRank ? (
           <>
@@ -219,27 +223,15 @@ export function ClassCard({ summary }: { summary: HomeSummary }) {
           "Ninguém pontuou ainda nesta semana. Seja o primeiro!"
         )}
       </p>
-      <p className="flex flex-wrap items-center gap-2 type-caption text-fg-muted">
-        Chat da turma <ComingSoonBadge />
-      </p>
-    </Card>
-  );
-}
-
-/** Atalho do chat (inicio.md › Chat) — estado vazio até a Onda 3. */
-export function ChatCard() {
-  return (
-    <Card aria-labelledby="home-chat-title" className="flex items-center gap-3">
-      <IllustratedIcon path="features/chat" size={64} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <CardTitle id="home-chat-title" level={2}>
-            Chat
-          </CardTitle>
-          <ComingSoonBadge />
-        </div>
-        <p className="type-body-sm text-fg-muted">Pratique inglês conversando com outros alunos</p>
-      </div>
+      <ButtonLink
+        href="/chat/turma"
+        variant="secondary"
+        size="sm"
+        iconStart="message"
+        className="relative z-(--bt-z-raised) self-start"
+      >
+        Chat da turma
+      </ButtonLink>
     </Card>
   );
 }

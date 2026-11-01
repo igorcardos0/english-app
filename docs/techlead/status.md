@@ -15,8 +15,9 @@ Plano: `docs/techlead/PLANO.md` v1.2 — aprovado em 2026-10-29; **execução au
 | O1-DA-02 | lead-dados | 1 | Aprovado com ressalvas (600 palavras, 1388 testes pgTAP) | relatorios/O1-DA-02-lead-dados.md |
 | O1-IN-03 | lead-infra | 1 | Aprovado (content:* no CI, e2e-db.yml manual) | relatorios/O1-IN-03-lead-infra.md |
 | — | techlead | 1 | Verificação na raiz: `pnpm verify` 0, pgTAP 1388 PASS. Commit local `5fad1a8` | — |
-| O2-FE-02 | lead-frontend | 2 | Em andamento | — |
-| O3-FE-03 | lead-frontend | 3 | Pendente | — |
+| O2-FE-02 | lead-frontend | 2 | Aprovado com ressalvas (749 testes, 12 jogos × 3 etapas ok, axe 0, Lighthouse cruzadas 100) | relatorios/O2-FE-02-lead-frontend.md |
+| — | techlead | 2 | Verificação: verify 0 (749), pgTAP 1388. Commit `94b2770` | — |
+| O3-FE-03 | lead-frontend | 3 | Em andamento | — |
 | O4-QA-01 | lead-qa | 4 | Pendente | — |
 | O4-SE-02 | lead-seguranca | 4 | Pendente | — |
 | O5-IN-02 | lead-infra | 5 | Pendente (sem contas: preparar, não aplicar) | — |

@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 1.0 | 2026-11-01 | frontend-performance-seo (lead-frontend) | O1-FE-01.2 |
 | 1.1 | 2026-11-01 | frontend-performance-seo (lead-frontend) | O2-FE-02.2 — rotas de estudo/jogos da Onda 2, `public/emoji/**`, chunks por jogo, Lottie sob demanda, números |
+| 1.2 | 2026-11-01 | frontend-performance-seo (lead-frontend) | O3-FE-03.2 — rotas sociais, admin, push e tutor da Onda 3 (3 frentes), modelo de proteção das APIs, números de bundle e Lighthouse |
 
 Contrato do frontend para **infra** (Vercel/CDN) e **QA** (E2E, Lighthouse, ZAP). Fonte das regras: `docs/seguranca/threat-model.md` §8
 (SR-FE-04, 19, 50–63, 66, 67, 69). Código: `src/lib/security/headers.ts` (CSP e cabeçalhos), `src/proxy.ts` (nonce + sessão),
@@ -16,7 +17,7 @@ via `src/proxy.ts` · *SW* = CSP própria do service worker · *base* = só os c
 
 ## 1. Tabela de rotas
 
-Rotas existentes no build de 2026-11-01 (`pnpm build`, Next.js 16.4.3/Turbopack — O2-FE-02.2). Rotas do plano ainda não implementadas aparecem em §1.2.
+Rotas existentes no build de 2026-11-01 (`pnpm build`, Next.js 16.4.3/Turbopack — O3-FE-03.2, 58 rotas). Rotas do plano ainda não implementadas aparecem em §1.2.
 
 ### 1.1 Implementadas
 
@@ -52,13 +53,24 @@ Rotas existentes no build de 2026-11-01 (`pnpm build`, Next.js 16.4.3/Turbopack 
 | (app)/(main) | `/perfil/configuracoes` | `…/perfil/configuracoes/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
 | (app)/(main) | `/perfil/configuracoes/excluir-conta` | `…/perfil/configuracoes/excluir-conta/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
 | (app)/(main) | `/perfil/configuracoes/seguranca` | `…/perfil/configuracoes/seguranca/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
-| admin | `/admin` e `/admin/{pessoas,turmas,conteudo,moderacao,configuracoes,auditoria}` | `src/app/admin/**` | ƒ | idem | nonce | **sim** (sem sessão → `/entrar`) | `requireAdmin` no layout e em cada página (não admin → 404; aal1 → MFA) | idem | não |
+| (app)/(main) | `/ranking?aba=pessoas\|turmas&periodo=semana\|mes\|temporada&modo=soma\|media` (+ `&limite=100`) | `…/(main)/ranking/page.tsx` (+ `loading.tsx`) (.2) | ƒ | `private, no-cache, no-store…` | nonce | **sim** | `requireUser` + RPC `get_ranking` (valores fora da lista → padrão) | rede | não |
+| (app)/(main) | `/turma` | `…/(main)/turma/page.tsx` (.2) | ƒ (sem turma → `redirect('/turma/entrar')`) | idem | nonce | **sim** | `requireUser` + `class_members`/`classes` (sem `invite_code`) + `get_ranking` | idem | não |
+| (app)/(main) | `/turma/entrar?codigo=` | `…/(main)/turma/entrar/page.tsx` (.2) | ƒ (`?codigo=` só preenche se válido) | idem | nonce | **sim** | `requireUser` + Server Action `joinClassAction` (Zod + `join_class_by_code`) | idem | não |
+| — | `/t/[codigo]` (convite) | `src/app/t/[codigo]/route.ts` (.2) | ƒ (Route Handler, `307`) | `private, no-store` + `X-Robots-Tag: noindex` | nonce (resposta é redirect) | não (lê a sessão só para escolher o destino) | normalização = `join_class_by_code` (`raio7k2` → `RAIO-7K2`); logado → `/turma/entrar?codigo=`, deslogado → `/cadastrar?codigo=` (navegacao.md §7); malformado → mesmo destino sem parâmetro | idem | não (`Disallow: /t/`) |
+| (app)/(main) | `/tutor` | `…/(main)/tutor/page.tsx` (.2) | ƒ ("Em breve" com qualquer valor das flags) | idem | nonce | **sim** | `requireUser` (lê só `profiles.suspended_until`) | idem | não |
+| (app)/(main) | `/chat` (lista) | `…/(main)/chat/**` (.1) | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
+| (app) | `/chat/geral`, `/chat/turma`, `/chat/dm/[conversaId]` | `src/app/(app)/**/chat/**` (.1) | ƒ | idem | nonce (Realtime por `ws(s)` do Supabase em `connect-src`) | **sim** | `requireUser` + RLS `can_access_room`; Realtime só da sala aberta | idem | não |
+| (app)/(main) | `/u/[perfilId]` | `…/(main)/u/**` (.1) | ƒ (o próprio id → `/perfil`; inexistente → `notFound()`) | idem | nonce | **sim** | `requireUser` + `get_public_profiles` | idem | não |
+| (app)/(main) | `/perfil/configuracoes/bloqueados` | `…/perfil/configuracoes/bloqueados/**` (.1) | ƒ | idem | nonce | **sim** | `requireUser` + RLS de `blocks` | idem | não |
+| admin | `/admin` e `/admin/{pessoas,turmas,conteudo,moderacao,configuracoes,auditoria}` + `/admin/pessoas/[id]`, `/admin/turmas/[id]`, `/admin/moderacao/[id]`, `/admin/conteudo/erros`, `/admin/conteudo/palavra/[id]` | `src/app/admin/**` (.3) | ƒ | idem | nonce | **sim** (sem sessão → `/entrar`) | `requireAdmin` no layout, em cada página e em cada Server Action (não admin → 404; aal1 → MFA) | idem | não |
+| api | `POST /api/ai/tutor` | `src/app/api/ai/tutor/route.ts` + `src/lib/ai/tutor.ts` (.2) | ƒ (`runtime = "nodejs"`, `force-dynamic`) | `private, no-store` (toda resposta) | nonce (irrelevante, JSON) | não redireciona (o proxy só renova a sessão) | ver §1.3 | rede (o SW não toca em `/api/*`) | não (`Disallow: /api/`) |
+| api | `GET /api/cron/streak-reminder` | `src/app/api/cron/streak-reminder/route.ts` + `src/lib/push/**` (.2) | ƒ (`runtime = "nodejs"`, `force-dynamic`, `maxDuration = 60`) | `no-store` | — | **fora do matcher** (sem redirect; a Vercel não segue redirect) | ver §1.3 | — | não |
 | — | 404 (qualquer rota inexistente) | `src/app/[...slug]/page.tsx` (ƒ, `connection()` + `notFound()`) renderiza `src/app/not-found.tsx` (que continua estático: `/_not-found` ○) | ƒ | `private, no-cache, no-store…` | nonce | não | — | idem | não (status 404 real) |
-| arquivo | `/sw.js` | `public/sw.js` | arquivo público | `no-cache, no-store, must-revalidate` | SW: `default-src 'self'; script-src 'self'; connect-src 'self'` | fora do matcher | — | é o próprio SW | não |
+| arquivo | `/sw.js` | `public/sw.js` (`CACHE_VERSION = "v2"`; `push` + `notificationclick`: só caminho interno, foca a janela do app ou abre `/inicio`) | arquivo público | `no-cache, no-store, must-revalidate` | SW: `default-src 'self'; script-src 'self'; connect-src 'self'` | fora do matcher | — | é o próprio SW | não |
 | metadata | `/manifest.webmanifest` | `src/app/manifest.ts` | ○ | `public, max-age=0, must-revalidate` | base | fora do matcher | — | rede | — |
 | metadata | `/robots.txt` | `src/app/robots.ts` | ○ | `public, max-age=0, must-revalidate` | base | fora do matcher (`.txt`) | — | rede | — |
 | metadata | `/sitemap.xml` | `src/app/sitemap.ts` | ○ | `public, max-age=0, must-revalidate` | base | fora do matcher (`.xml`) | — | rede | — |
-| assets | `/_next/static/**` | build | arquivo | `public, max-age=31536000, immutable` | base | fora do matcher | — | **cache-first** (`bitenglish-static-v1`, até 150 entradas) | — |
+| assets | `/_next/static/**` | build | arquivo | `public, max-age=31536000, immutable` | base | fora do matcher | — | **cache-first** (`bitenglish-static-v2`, até 150 entradas) | — |
 | assets | `/brand/**` | `public/brand/**` | arquivo | padrão do host (`public, max-age=0` local; Vercel: cache do CDN com revalidação) | base | fora do matcher | — | **cache-first** | — |
 | assets | `/emoji/<code>.svg`, `/emoji/LICENSE.txt` | `public/emoji/**` (340 SVG do Twemoji v17.0.3, CC BY 4.0 — `docs/frontend/twemoji.md`) | arquivo | padrão do host (como `/brand/**`) | base | fora do matcher (extensões `.svg`/`.txt`) | — | rede (o SW só faz cache-first de `/_next/static` e `/brand`) | — |
 | assets | `/brand/lottie/<name>.json` (8 efeitos, 570 KB) | `public/brand/lottie/**` | arquivo | idem | base | fora do matcher (`.json`) | — | **cache-first** (`/brand/`) | — |
@@ -71,11 +83,38 @@ Todas as respostas (inclusive assets) levam os cabeçalhos fixos de `baseSecurit
 
 | Rota | Render. esperada | CSP | Proxy exige sessão | Indexação |
 |---|---|---|---|---|
-| `/turma/**`, `/chat/**` (salas), `/u/[perfilId]`, `/tutor` | ƒ | nonce | sim (prefixos de `PROTECTED_PREFIXES`) | não |
-| `/t/[codigo]` (deep link de convite) | ƒ | nonce | não (redireciona para `/turma/entrar?codigo=`, que exige sessão) | não (`Disallow: /t/`) |
-| `/api/push/*`, `/api/ia/*` (Onda 3) | ƒ | nonce (irrelevante, JSON) | não redireciona: a rota responde 401/403 (`requireUser`) | não |
-| `/api/cron/streak-reminder` (Onda 3) | ƒ | — | **fora do matcher** (Bearer `CRON_SECRET`; a Vercel não segue redirect, SR-FE-19) | não |
 | `/api/csp-report` (só na fase Report-Only, Onda 4/5) | ƒ | — | não | não |
+
+O push **não** tem Route Handler `/api/push/*`: a inscrição é salva/apagada por Server Actions (`src/lib/push/actions.ts`), que já têm a checagem
+nativa `Origin`×`Host` (SR-FE-33).
+
+### 1.3 Modelo de proteção das APIs (Onda 3)
+
+**`POST /api/ai/tutor`** (SR-FE-23..25, 33) — checagens em ordem; nenhuma requisição de saída antes do passo 8:
+
+| # | Checagem | Falha |
+|---|---|---|
+| 1 | `getAiServerStatus()`: `AI_TUTOR_ENABLED=true` **e** `ANTHROPIC_API_KEY` definida | `404 {"error":"not_found"}` — o SDK nem é importado (teste unitário: 0 chamadas de `fetch`, construtor nunca chamado; E2E: 404) |
+| 2 | `Origin` = origem de `NEXT_PUBLIC_SITE_URL` (ausente conta como diferente) | `403` |
+| 3 | Sessão (`getSessionUser`, JWT verificado) | `401 {"error":"unauthorized"}` (JSON, sem redirect) |
+| 4 | `settings.ai_tutor_enabled` | `404` |
+| 5 | Corpo Zod `.strict()`: `message` 1..500; `history` ≤ 10 turnos alternados (`user` primeiro, termina em `assistant`), `content` ≤ 500 | `400` |
+| 6 | Filtro de palavrões PT/EN (lista do caça-palavras + termos longos do seed) e de contato (URL, domínio, e-mail, telefone/CPF, UUID) | `422` com mensagem amigável |
+| 7 | `consume_ai_quota()` (atômica no banco) | `false` → `429`; `ACCOUNT_BANNED` → `403` |
+| 8 | `await import("@anthropic-ai/sdk")`, `new Anthropic({ timeout: 20_000, maxRetries: 0 })`, `messages.create({ model: "claude-haiku-5-5", max_tokens: 512, thinking: { type: "disabled" }, system: <fixo> })` — sem `tools`, sem amostragem, sem prefill; texto do aluno em `<student_message>` | erro do SDK → `502` genérico (log sem o texto) |
+
+Saída: `stop_reason = "refusal"` ou palavrão na resposta → resposta neutra fixa; só blocos `text`; `{ reply }` em texto puro (a UI renderiza como texto, SR-FE-15).
+
+**`GET /api/cron/streak-reminder`** (SR-FE-19..21) — Vercel Cron `0 22 * * *` (19:00 de Brasília, `vercel.json`):
+
+| Passo | Regra |
+|---|---|
+| Autorização | Só `Authorization: Bearer <CRON_SECRET>`; SHA-256 dos dois valores + `crypto.timingSafeEqual` (32 bytes). `401` sem cabeçalho, valor errado, sem `Bearer`, `CRON_SECRET` ausente ou < 32 caracteres, ambiente inválido |
+| Configuração | Sem `NEXT_PUBLIC_VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`/`VAPID_SUBJECT` → `503` com contagens 0 (nenhum alvo é reivindicado) |
+| Alvos | `createAdminClient()` (secret key — contrato §2.2) → `rpc('claim_streak_reminder_targets')` (reivindicação atômica: 2ª execução no dia não devolve ninguém) |
+| Envio | `web-push` sob demanda (`import()`), payload genérico `{title, body, url: "/inicio", tag: "streak-reminder"}` sem dado pessoal, `TTL` 12 h, `timeout` 10 s por envio, até 10 em paralelo, endpoint **revalidado** pela allow-list antes do POST |
+| Resultado | 404/410 → apaga a inscrição; outra falha → `failure_count + 1` (a retenção apaga com ≥ 5); sucesso → `last_success_at` e `failure_count = 0` |
+| Resposta | JSON só com contagens (`targets, sent, removed, failed, skipped`) e `Cache-Control: no-store`; logs sem endpoint, chave ou id |
 
 ## 2. `STATIC_PATHS` e a regra de inclusão (SR-FE-53)
 
@@ -186,6 +225,59 @@ Lighthouse mobile (`lighthouse@13.6.0`, `--form-factor=mobile`, throttling simul
   (ou `position: fixed`/`sticky`) ou esqueleto com a altura do jogo. **Corrigido pelo lead:** a Intro fica ancorada no topo do tabuleiro e o tabuleiro
   monta já com a rodada (inativo até "Começar"), sem a troca esqueleto → tabuleiro; depois: CLS 0 e Perf 99–100 (3 execuções).
 
+### 6.3 Onda 3 — social, push e tutor (O3-FE-03.2)
+
+Build de produção local de 2026-11-01 (`pnpm build` + `pnpm start --port 3100`, Supabase local, as 3 frentes no mesmo build).
+**JS de primeira carga** = soma gzip (nível 9) dos `<script src>` do HTML inicial, **sem** o `noModule` de polyfills (38,6 KB gzip; navegadores
+modernos não o baixam) e sem os chunks pedidos depois da hidratação (`import()`). Aluno logado; admin de medição com aal2.
+
+| Rota | Scripts | JS de primeira carga (gzip) | Zod no cliente? |
+|---|---|---|---|
+| `/` (landing, referência) | 11 | **151,5 KB** (meta < 170 KB) | não |
+| `/ranking` (Pessoas e Turmas) | 16 | **235,9 KB** | não |
+| `/turma` | 15 | 231,3 KB | não |
+| `/turma/entrar` | 15 | 235,4 KB | não |
+| `/tutor` | 14 | 230,2 KB | não |
+| `/inicio` | 15 | 235,1 KB | não |
+| `/estudar` | 15 | 232,0 KB | não |
+| `/chat/geral` (.1) | 16 | **251,9 KB** | não |
+| `/admin/pessoas` (.3) | 13 | **164,9 KB** | não |
+| `/perfil/configuracoes` | 16 | 329,0 KB | **sim** (88,7 KB — `displayNameSchema` em `src/components/settings/profile-items.tsx`, desde a Onda 2) |
+| `/onboarding?passo=6` | 14 | 258,6 KB | **sim** (desde a Onda 1: `displayNameSchema`/`classCodeSchema` no `onboarding-flow`) |
+
+- Específico do Ranking: 2 chunks, **5,6 KB gzip** (filtros `SegmentedControl` + confete do pódio). O player Lottie (45 KB) só baixa no 1º confete do período.
+- `/admin/**` não usa a casca `(main)` e fica em ≈ 165 KB.
+
+**Depois das correções do lead (O3-FE-03, mesmo método, build de produção refeito):**
+
+| Rota | Scripts | JS de primeira carga (gzip) | Antes | Zod no cliente? |
+|---|---|---|---|---|
+| `/inicio` | 14 | **167,8 KB** | 235,1 KB | não |
+| `/ranking` | 15 | **168,6 KB** | 235,9 KB | não |
+| `/turma/entrar` | 14 | 168,2 KB | 235,4 KB | não |
+| `/tutor` | 13 | 162,9 KB | 230,2 KB | não |
+| `/estudar` | 14 | 164,6 KB | 232,0 KB | não |
+| `/chat` (lista) | 14 | 168,0 KB | — | não |
+| `/chat/geral` | 15 | 252,2 KB (inclui o chunk Realtime, 75,8 KB) | 251,9 KB | não |
+| `/perfil/configuracoes` | 14 | **172,9 KB** | 329,0 KB | **não** (era sim) |
+| `/perfil/configuracoes/bloqueados` | 14 | 167,0 KB | — | não |
+
+- **Realtime só nas salas:** as não lidas do header, do trilho, da lista e do card do Início passaram a vir da Server Action
+  `getChatUnreadAction` (`src/lib/chat/actions.ts`); `src/lib/supabase/client.ts` (supabase-js + Realtime) só é importado pelas salas
+  (`chat-room.tsx`, `use-room-channel.ts`). A base do app autenticado voltou para ≈ 165–170 KB.
+- **Zod fora do cliente:** nome de exibição e código de turma validam no cliente por módulos puros (`src/lib/profile/display-name.ts`,
+  `validateClassCode` em `src/lib/classes/code.ts`); os schemas Zod do servidor são montados a partir deles (testes de paridade).
+  Vale também para o onboarding. Regra para as próximas ondas: componente cliente nunca importa `**/schema.ts`.
+
+Lighthouse mobile (`lighthouse@13.6.0`, `--form-factor=mobile`, throttling simulado padrão, Chromium 1248 headless, sessão por cookie, 3 execuções, mediana):
+
+| Página | Perf | A11y | BP | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|
+| `/ranking?aba=pessoas&periodo=semana` | 98 | 100 | 100 | 1,0 s | 0 | 160 ms |
+| `/ranking?aba=turmas&periodo=semana&modo=soma` | 99 | 100 | 100 | 0,9 s | 0 | 90 ms |
+| `/tutor` | 100 | 100 | 100 | 0,9 s | 0 | 80 ms |
+| `/inicio` (com turma e o card de chat da .1) | 100 | 100 | 100 | 1,0 s | 0 | 80 ms |
+
 ## 7. Notas para a infra
 
 - **Nada dinâmico no CDN.** Páginas `ƒ` saem com `private, no-cache, no-store`; respostas que gravam sessão levam também `Expires: 0` e `Pragma: no-cache`
@@ -193,6 +285,8 @@ Lighthouse mobile (`lighthouse@13.6.0`, `--form-factor=mobile`, throttling simul
   Em Preview, `x-vercel-cache` nunca deve ser `HIT` nelas.
 - **Estáticas** (`/`, `/termos`, `/privacidade`, `/offline`): `s-maxage=31536000` gerado pelo Next; a Vercel invalida a cada deploy. Sem `stale-while-revalidate`
   porque o conteúdo só muda com deploy (não há ISR).
+- **Vercel Cron**: `vercel.json` › `crons` = `/api/cron/streak-reminder` às `0 22 * * *` (UTC). Defina `CRON_SECRET` (≥ 32) e as 3 variáveis VAPID em
+  Preview/Production (`docs/frontend/push.md`); a Vercel envia `Authorization: Bearer <CRON_SECRET>` sozinha.
 - **`/sw.js` sem cache** (`no-cache, no-store, must-revalidate`) e com `Content-Type: application/javascript; charset=utf-8`. O registro usa
   `updateViaCache: "none"`. Mudou o `sw.js` ou a página offline? Troque `CACHE_VERSION` em `public/sw.js`.
 - **Cookies de sessão**: em `https` saem com `Secure; SameSite=Lax; Path=/` (o proxy passa `cookieOptions.secure` quando `NEXT_PUBLIC_SITE_URL` é https).

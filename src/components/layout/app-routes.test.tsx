@@ -54,6 +54,47 @@ describe("getSubRoute", () => {
     expect(screen.getByRole("heading")).toHaveTextContent("Etapa");
   });
 
+  it("sub-rotas da Onda 3 (turma, tutor, bloqueados, perfil público)", () => {
+    expect(getSubRoute("/turma")).toEqual({ title: "Minha turma", backHref: "/ranking" });
+    expect(getSubRoute("/turma/entrar")).toEqual({
+      title: "Entrar numa turma",
+      backHref: "/ranking",
+    });
+    expect(getSubRoute("/tutor")).toEqual({ title: "Tutor de IA", backHref: "/estudar" });
+    expect(getSubRoute("/perfil/configuracoes/bloqueados")).toEqual({
+      title: "Pessoas bloqueadas",
+      backHref: "/perfil/configuracoes",
+    });
+    expect(getSubRoute("/u/0b6c1e9e-1111-4222-8333-444455556666")?.backHref).toBe("/ranking");
+    expect(getSubRoute("/u/abc/extra")).toBeNull();
+    // As salas de chat têm header próprio.
+    expect(getSubRoute("/chat/geral")).toBeNull();
+    expect(getSubRoute("/chat/dm/abc")).toBeNull();
+  });
+
+  it("/u/[id] mostra 'Perfil' e depois o nome registrado pela página", () => {
+    nav.pathname = "/u/abc";
+    const { rerender } = render(<Header />);
+    expect(screen.getByRole("heading")).toHaveTextContent("Perfil");
+    rerender(
+      <>
+        <Header />
+        <SubRouteTitle title="Ana" />
+      </>,
+    );
+    expect(screen.getByRole("heading")).toHaveTextContent("Ana");
+    nav.pathname = "/estudar/etapa/abc";
+  });
+
+  it("/turma acende Ranking e /tutor acende Estudar", () => {
+    expect(isNavItemActive("/turma", "/ranking")).toBe(true);
+    expect(isNavItemActive("/turma/entrar", "/ranking")).toBe(true);
+    expect(isNavItemActive("/tutor", "/estudar")).toBe(true);
+    expect(isNavItemActive("/tutor", "/ranking")).toBe(false);
+    expect(isNavItemActive("/turmas", "/ranking")).toBe(false);
+    expect(isNavItemActive("/chat", "/inicio")).toBe(false);
+  });
+
   it("aba Estudar acende nas sub-rotas da etapa", () => {
     expect(isNavItemActive("/estudar/etapa/abc", "/estudar")).toBe(true);
     expect(isNavItemActive("/revisao", "/estudar")).toBe(true);

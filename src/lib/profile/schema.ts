@@ -2,30 +2,32 @@ import { z } from "@/lib/zod";
 
 import { AVATAR_KEYS } from "@/lib/avatars";
 
-/**
- * Validação do perfil (mesmas regras do banco — docs/dados/modelo.md §5.1). Módulo puro: roda no
- * formulário (cliente) e de novo na Server Action (servidor). Mensagens = microcopy do onboarding.
- */
-export const DISPLAY_NAME_MIN = 2;
-export const DISPLAY_NAME_MAX = 20;
-export const DAILY_GOALS = [5, 10, 15] as const;
-export type DailyGoalMinutes = (typeof DAILY_GOALS)[number];
+import { DISPLAY_NAME_MESSAGES, validateDisplayName } from "./display-name";
 
-// Igual ao CHECK `profiles_display_name_charset`: latinas com acento, dígitos, espaço, _ . -
-const DISPLAY_NAME_PATTERN = /^[A-Za-z0-9À-ÖØ-öø-ɏ _.-]+$/;
+/**
+ * Validação do perfil no servidor (Server Actions) — mesmas regras do banco (docs/dados/modelo.md §5.1).
+ * As regras do nome e as constantes ficam em `./display-name` (sem Zod), que é o que os componentes cliente importam.
+ */
+export {
+  DAILY_GOALS,
+  DISPLAY_NAME_MAX,
+  DISPLAY_NAME_MIN,
+  normalizeDisplayName,
+  validateDisplayName,
+  type DailyGoalMinutes,
+} from "./display-name";
 
 /** Normaliza como o trigger do banco (NFKC, espaços colapsados, sem bordas) e valida. */
 export const displayNameSchema = z
-  .string({ error: "Digite um nome." })
-  .transform((value) => value.normalize("NFKC").replace(/\s+/g, " ").trim())
-  .pipe(
-    z
-      .string()
-      .min(1, { error: "Digite um nome.", abort: true })
-      .min(DISPLAY_NAME_MIN, { error: "Use pelo menos 2 caracteres.", abort: true })
-      .max(DISPLAY_NAME_MAX, { error: "Use no máximo 20 caracteres.", abort: true })
-      .regex(DISPLAY_NAME_PATTERN, { error: "Use letras, números e espaços." }),
-  );
+  .string({ error: DISPLAY_NAME_MESSAGES.required })
+  .transform((value, ctx) => {
+    const result = validateDisplayName(value);
+    if (!result.success) {
+      ctx.addIssue({ code: "custom", message: result.message });
+      return z.NEVER;
+    }
+    return result.data;
+  });
 
 export const avatarKeySchema = z
   .string({ error: "Escolha um avatar da lista." })

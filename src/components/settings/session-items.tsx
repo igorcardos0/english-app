@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import { removeThisDeviceSubscription } from "@/components/push/use-push-reminder";
 import { IllustratedIcon } from "@/components/ui/brand-image";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Icon } from "@/components/ui/icon";
@@ -16,8 +17,13 @@ function useSignOut(action: () => Promise<void>) {
     pending,
     openDialog: () => setOpen(true),
     cancel: () => setOpen(false),
-    // A action sempre redireciona para /entrar?aviso=saiu (mesmo com erro de rede: "sair nunca falha").
-    confirm: () => startTransition(() => action()),
+    // Antes do signOut: remove a inscrição push DESTE aparelho (navegador + linha do banco, que exige a sessão),
+    // com teto de 2,5 s — o logout nunca trava. A action sempre redireciona para /entrar?aviso=saiu.
+    confirm: () =>
+      startTransition(async () => {
+        await removeThisDeviceSubscription();
+        await action();
+      }),
   };
 }
 
