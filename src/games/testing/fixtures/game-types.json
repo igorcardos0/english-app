@@ -1,0 +1,98 @@
+[
+  {
+    "code": "memory",
+    "max_items": 10,
+    "min_items": 4,
+    "min_seconds": 10,
+    "review_min_items": null,
+    "min_seconds_per_item": 2.0
+  },
+  {
+    "code": "word_search",
+    "max_items": 10,
+    "min_items": 4,
+    "min_seconds": 15,
+    "review_min_items": null,
+    "min_seconds_per_item": 2.5
+  },
+  {
+    "code": "hangman",
+    "max_items": 10,
+    "min_items": 3,
+    "min_seconds": 10,
+    "review_min_items": null,
+    "min_seconds_per_item": 2.0
+  },
+  {
+    "code": "scramble",
+    "max_items": 10,
+    "min_items": 4,
+    "min_seconds": 10,
+    "review_min_items": null,
+    "min_seconds_per_item": 1.5
+  },
+  {
+    "code": "match_pairs",
+    "max_items": 20,
+    "min_items": 4,
+    "min_seconds": 8,
+    "review_min_items": 4,
+    "min_seconds_per_item": 1.0
+  },
+  {
+    "code": "quick_quiz",
+    "max_items": 20,
+    "min_items": 5,
+    "min_seconds": 8,
+    "review_min_items": 1,
+    "min_seconds_per_item": 1.0
+  },
+  {
+    "code": "fill_blank",
+    "max_items": 10,
+    "min_items": 3,
+    "min_seconds": 10,
+    "review_min_items": null,
+    "min_seconds_per_item": 1.5
+  },
+  {
+    "code": "picture_word",
+    "max_items": 10,
+    "min_items": 4,
+    "min_seconds": 8,
+    "review_min_items": null,
+    "min_seconds_per_item": 1.0
+  },
+  {
+    "code": "crossword",
+    "max_items": 10,
+    "min_items": 4,
+    "min_seconds": 20,
+    "review_min_items": null,
+    "min_seconds_per_item": 3.0
+  },
+  {
+    "code": "sentence_order",
+    "max_items": 5,
+    "min_items": 3,
+    "min_seconds": 10,
+    "review_min_items": null,
+    "min_seconds_per_item": 2.5
+  },
+  {
+    "code": "true_false",
+    "max_items": 15,
+    "min_items": 5,
+    "min_seconds": 8,
+    "review_min_items": null,
+    "min_seconds_per_item": 0.8
+  },
+  {
+    "code": "type_translation",
+    "max_items": 10,
+    "min_items": 4,
+    "min_seconds": 10,
+    "review_min_items": null,
+    "min_seconds_per_item": 2.0
+  }
+]

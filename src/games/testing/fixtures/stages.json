@@ -1,0 +1,681 @@
+{
+  "l1-s01": {
+    "words": [
+      {
+        "en": "bread",
+        "id": "56bde497-7a76-4098-8998-9f558cc772d4",
+        "pt": "pão",
+        "key": "bread",
+        "emoji": "1f35e",
+        "exampleEn": "I eat bread with butter.",
+        "examplePt": "Eu como pão com manteiga.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Baked food you use to make a sandwich",
+        "distractorsEn": ["cake", "cookie", "pasta"],
+        "distractorsPt": ["bolo", "biscoito", "macarrão"]
+      },
+      {
+        "en": "water",
+        "id": "043773fd-bfeb-4a33-a3a0-942e3477a179",
+        "pt": "água",
+        "key": "water",
+        "emoji": "1f4a7",
+        "exampleEn": "I drink a glass of water.",
+        "examplePt": "Eu bebo um copo de água.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "A clear drink with no color or taste",
+        "distractorsEn": ["juice", "milk", "soda"],
+        "distractorsPt": ["suco", "leite", "refrigerante"]
+      },
+      {
+        "en": "milk",
+        "id": "08310afe-5227-4089-8a81-7559b8a1559b",
+        "pt": "leite",
+        "key": "milk",
+        "emoji": "1f95b",
+        "exampleEn": "Cats like warm milk.",
+        "examplePt": "Gatos gostam de leite morno.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "A white drink that comes from cows",
+        "distractorsEn": ["cream", "honey", "juice"],
+        "distractorsPt": ["creme", "mel", "suco"]
+      },
+      {
+        "en": "egg",
+        "id": "81c68a45-ba6a-46bd-939f-eeb968d85694",
+        "pt": "ovo",
+        "key": "egg",
+        "emoji": "1f95a",
+        "exampleEn": "She eats an egg for lunch.",
+        "examplePt": "Ela come um ovo no almoço.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "A hen lays this",
+        "distractorsEn": ["meat", "bean", "nut"],
+        "distractorsPt": ["carne", "feijão", "noz"]
+      },
+      {
+        "en": "cheese",
+        "id": "b36307e6-f956-4d43-ad43-90cf4df5b9af",
+        "pt": "queijo",
+        "key": "cheese",
+        "emoji": "1f9c0",
+        "exampleEn": "I like cheese on my bread.",
+        "examplePt": "Eu gosto de queijo no meu pão.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Yellow food made from milk",
+        "distractorsEn": ["ham", "butter", "cream"],
+        "distractorsPt": ["presunto", "manteiga", "creme"]
+      },
+      {
+        "en": "rice",
+        "id": "f22d6c55-c34b-4f50-8bd7-0f1d1b6027e9",
+        "pt": "arroz",
+        "key": "rice",
+        "emoji": "1f35a",
+        "exampleEn": "We eat rice and beans.",
+        "examplePt": "Nós comemos arroz e feijão.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Small white grains cooked in water",
+        "distractorsEn": ["bean", "corn", "pasta"],
+        "distractorsPt": ["feijão", "milho", "macarrão"]
+      },
+      {
+        "en": "meat",
+        "id": "86d393ff-4658-45f1-9d2a-e51320bad907",
+        "pt": "carne",
+        "key": "meat",
+        "emoji": "1f356",
+        "exampleEn": "The meat is on the grill.",
+        "examplePt": "A carne está na grelha.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Food from animals like cows and pigs",
+        "distractorsEn": ["fish", "soup", "cake"],
+        "distractorsPt": ["peixe", "sopa", "bolo"]
+      },
+      {
+        "en": "coffee",
+        "id": "50296574-82cf-44b6-960e-683760558ea2",
+        "pt": "café",
+        "key": "coffee",
+        "emoji": "2615",
+        "exampleEn": "My dad drinks coffee at work.",
+        "examplePt": "Meu pai bebe café no trabalho.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "A dark hot drink for the morning",
+        "distractorsEn": ["juice", "wine", "cocoa"],
+        "distractorsPt": ["suco", "vinho", "cacau"]
+      },
+      {
+        "en": "tea",
+        "id": "9fbd590e-f10c-4808-b31b-e47587448f90",
+        "pt": "chá",
+        "key": "tea",
+        "emoji": "1f375",
+        "exampleEn": "Do you want some tea?",
+        "examplePt": "Você quer um pouco de chá?",
+        "partOfSpeech": "noun",
+        "crosswordClue": "A hot drink made with leaves",
+        "distractorsEn": ["juice", "soda", "wine"],
+        "distractorsPt": ["suco", "refrigerante", "vinho"]
+      },
+      {
+        "en": "cake",
+        "id": "a11f4f7e-9a78-4db0-8ceb-9c8cd36e5b7e",
+        "pt": "bolo",
+        "key": "cake",
+        "emoji": "1f370",
+        "exampleEn": "My mom makes a chocolate cake.",
+        "examplePt": "Minha mãe faz um bolo de chocolate.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Sweet food for a birthday party",
+        "distractorsEn": ["pie", "bread", "candy"],
+        "distractorsPt": ["torta", "pão", "doce"]
+      }
+    ],
+    "stageId": "6afce7ce-d0ed-4f24-aae8-4674b7859ef4",
+    "crossword": {
+      "cols": 6,
+      "rows": 7,
+      "entries": [
+        {
+          "col": 0,
+          "row": 0,
+          "length": 5,
+          "number": 1,
+          "wordId": "56bde497-7a76-4098-8998-9f558cc772d4",
+          "direction": "across"
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "length": 4,
+          "number": 4,
+          "wordId": "86d393ff-4658-45f1-9d2a-e51320bad907",
+          "direction": "across"
+        },
+        {
+          "col": 2,
+          "row": 5,
+          "length": 4,
+          "number": 6,
+          "wordId": "a11f4f7e-9a78-4db0-8ceb-9c8cd36e5b7e",
+          "direction": "across"
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "length": 4,
+          "number": 2,
+          "wordId": "f22d6c55-c34b-4f50-8bd7-0f1d1b6027e9",
+          "direction": "down"
+        },
+        {
+          "col": 5,
+          "row": 2,
+          "length": 5,
+          "number": 3,
+          "wordId": "043773fd-bfeb-4a33-a3a0-942e3477a179",
+          "direction": "down"
+        },
+        {
+          "col": 0,
+          "row": 3,
+          "length": 4,
+          "number": 4,
+          "wordId": "08310afe-5227-4089-8a81-7559b8a1559b",
+          "direction": "down"
+        },
+        {
+          "col": 3,
+          "row": 3,
+          "length": 3,
+          "number": 5,
+          "wordId": "9fbd590e-f10c-4808-b31b-e47587448f90",
+          "direction": "down"
+        }
+      ]
+    },
+    "sentences": [
+      {
+        "en": "The cake is very sweet.",
+        "id": "ef3e5085-5b31-478e-b0c4-51efd90c549b",
+        "pt": "O bolo é muito doce.",
+        "targetWordId": "a11f4f7e-9a78-4db0-8ceb-9c8cd36e5b7e"
+      },
+      {
+        "en": "I want a glass of milk.",
+        "id": "da2845e8-ae26-4c5a-81d2-ba85206261b2",
+        "pt": "Eu quero um copo de leite.",
+        "targetWordId": "08310afe-5227-4089-8a81-7559b8a1559b"
+      },
+      {
+        "en": "She cooks the rice.",
+        "id": "578a2c73-f163-4a82-98f6-e615dfc51033",
+        "pt": "Ela cozinha o arroz.",
+        "targetWordId": "f22d6c55-c34b-4f50-8bd7-0f1d1b6027e9"
+      },
+      {
+        "en": "My tea is too hot.",
+        "id": "933d1c64-7712-4f3b-b66f-e81ca7a660a5",
+        "pt": "Meu chá está quente demais.",
+        "targetWordId": "9fbd590e-f10c-4808-b31b-e47587448f90"
+      },
+      {
+        "en": "This egg is not fresh.",
+        "id": "c0e424f8-0315-489f-863d-01304bc4f796",
+        "pt": "Este ovo não está fresco.",
+        "targetWordId": "81c68a45-ba6a-46bd-939f-eeb968d85694"
+      }
+    ]
+  },
+  "l3-s06": {
+    "words": [
+      {
+        "en": "left",
+        "id": "c56342d4-e796-45c0-9d15-1ece0e52648a",
+        "pt": "à esquerda",
+        "key": "left",
+        "emoji": "2b05",
+        "exampleEn": "Turn left at the bank.",
+        "examplePt": "Vire à esquerda no banco.",
+        "partOfSpeech": "adverb",
+        "crosswordClue": "The opposite of right",
+        "distractorsEn": ["right", "back", "ahead"],
+        "distractorsPt": ["à direita", "para trás", "em frente"]
+      },
+      {
+        "en": "right",
+        "id": "02961899-b2f7-4369-956e-2418b35d2463",
+        "pt": "à direita",
+        "key": "right",
+        "emoji": "27a1",
+        "exampleEn": "Turn right at the next street.",
+        "examplePt": "Vire à direita na próxima rua.",
+        "partOfSpeech": "adverb",
+        "crosswordClue": "The opposite of left",
+        "distractorsEn": ["left", "down", "ahead"],
+        "distractorsPt": ["à esquerda", "para baixo", "em frente"]
+      },
+      {
+        "en": "corner",
+        "id": "a3fde28f-531c-4766-a6c6-748609d76cb7",
+        "pt": "esquina",
+        "key": "corner",
+        "emoji": null,
+        "exampleEn": "The bakery is on the corner.",
+        "examplePt": "A padaria fica na esquina.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Where two streets meet",
+        "distractorsEn": ["square", "block", "street"],
+        "distractorsPt": ["praça", "quarteirão", "rua"]
+      },
+      {
+        "en": "near",
+        "id": "77a6e392-f469-4960-b662-4e0771041b84",
+        "pt": "perto",
+        "key": "near",
+        "emoji": null,
+        "exampleEn": "The bus stop is very near.",
+        "examplePt": "O ponto de ônibus é bem perto.",
+        "partOfSpeech": "adverb",
+        "crosswordClue": "Not a long way away",
+        "distractorsEn": ["far", "away", "outside"],
+        "distractorsPt": ["longe", "para longe", "lá fora"]
+      },
+      {
+        "en": "far",
+        "id": "b314885d-752d-4a8d-b815-d03ac3e7e0c3",
+        "pt": "longe",
+        "key": "far",
+        "emoji": null,
+        "exampleEn": "My school is not far.",
+        "examplePt": "Minha escola não é longe.",
+        "partOfSpeech": "adverb",
+        "crosswordClue": "A long way away",
+        "distractorsEn": ["near", "inside", "here"],
+        "distractorsPt": ["perto", "dentro", "aqui"]
+      },
+      {
+        "en": "turn",
+        "id": "35bac20e-cb42-4353-8f63-f38bcf535b64",
+        "pt": "virar",
+        "key": "turn",
+        "emoji": null,
+        "exampleEn": "You need to turn at the light.",
+        "examplePt": "Você precisa virar no semáforo.",
+        "partOfSpeech": "verb",
+        "crosswordClue": "Change direction to go left or right",
+        "distractorsEn": ["park", "walk", "wait"],
+        "distractorsPt": ["estacionar", "andar", "esperar"]
+      },
+      {
+        "en": "cross",
+        "id": "be79fcf2-f32f-41b2-b58a-5fa302a31cb2",
+        "pt": "atravessar",
+        "key": "cross",
+        "emoji": null,
+        "exampleEn": "Look both ways and cross the street.",
+        "examplePt": "Olhe para os dois lados e atravesse a rua.",
+        "partOfSpeech": "verb",
+        "crosswordClue": "Go from one side to the other side",
+        "distractorsEn": ["follow", "enter", "leave"],
+        "distractorsPt": ["seguir", "entrar", "sair"]
+      },
+      {
+        "en": "behind",
+        "id": "6cbca129-8b17-42b6-9161-dd80ac1842b1",
+        "pt": "atrás de",
+        "key": "behind",
+        "emoji": null,
+        "exampleEn": "The garden is behind the house.",
+        "examplePt": "O jardim fica atrás da casa.",
+        "partOfSpeech": "preposition",
+        "crosswordClue": "At the back of something",
+        "distractorsEn": ["under", "inside", "above"],
+        "distractorsPt": ["embaixo de", "dentro de", "acima de"]
+      },
+      {
+        "en": "traffic light",
+        "id": "82afb88e-5472-4497-abb0-f9449ba17629",
+        "pt": "semáforo",
+        "key": "traffic-light",
+        "emoji": "1f6a6",
+        "exampleEn": "Stop at the red traffic light.",
+        "examplePt": "Pare no semáforo vermelho.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Red, yellow and green lights that tell cars to go",
+        "distractorsEn": ["street sign", "crosswalk", "parking lot"],
+        "distractorsPt": ["placa de rua", "faixa de pedestre", "estacionamento"]
+      },
+      {
+        "en": "stop",
+        "id": "c09d6d60-348f-4fac-81f4-caef4a815ded",
+        "pt": "parar",
+        "key": "stop",
+        "emoji": "1f6d1",
+        "exampleEn": "Please stop the car here.",
+        "examplePt": "Por favor, pare o carro aqui.",
+        "partOfSpeech": "verb",
+        "crosswordClue": "Do not go on any more",
+        "distractorsEn": ["start", "go", "drive"],
+        "distractorsPt": ["começar", "ir", "dirigir"]
+      }
+    ],
+    "stageId": "0b0509cb-cc21-4e63-bef8-67c37dc5fe9a",
+    "crossword": {
+      "cols": 6,
+      "rows": 7,
+      "entries": [
+        {
+          "col": 0,
+          "row": 0,
+          "length": 4,
+          "number": 1,
+          "wordId": "c56342d4-e796-45c0-9d15-1ece0e52648a",
+          "direction": "across"
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "length": 6,
+          "number": 4,
+          "wordId": "a3fde28f-531c-4766-a6c6-748609d76cb7",
+          "direction": "across"
+        },
+        {
+          "col": 2,
+          "row": 4,
+          "length": 4,
+          "number": 5,
+          "wordId": "35bac20e-cb42-4353-8f63-f38bcf535b64",
+          "direction": "across"
+        },
+        {
+          "col": 0,
+          "row": 6,
+          "length": 4,
+          "number": 6,
+          "wordId": "c09d6d60-348f-4fac-81f4-caef4a815ded",
+          "direction": "across"
+        },
+        {
+          "col": 2,
+          "row": 0,
+          "length": 3,
+          "number": 2,
+          "wordId": "b314885d-752d-4a8d-b815-d03ac3e7e0c3",
+          "direction": "down"
+        },
+        {
+          "col": 4,
+          "row": 1,
+          "length": 4,
+          "number": 3,
+          "wordId": "77a6e392-f469-4960-b662-4e0771041b84",
+          "direction": "down"
+        },
+        {
+          "col": 0,
+          "row": 2,
+          "length": 5,
+          "number": 4,
+          "wordId": "be79fcf2-f32f-41b2-b58a-5fa302a31cb2",
+          "direction": "down"
+        }
+      ]
+    },
+    "sentences": [
+      {
+        "en": "Turn left at the corner.",
+        "id": "b7870bfe-c7ec-4f83-8d6c-c9f0d28a32c6",
+        "pt": "Vire à esquerda na esquina.",
+        "targetWordId": "c56342d4-e796-45c0-9d15-1ece0e52648a"
+      },
+      {
+        "en": "The bank is on the right.",
+        "id": "520b32df-1b56-4954-a63f-ddb05336a019",
+        "pt": "O banco fica à direita.",
+        "targetWordId": "02961899-b2f7-4369-956e-2418b35d2463"
+      },
+      {
+        "en": "Is the museum far?",
+        "id": "2883e98a-accf-4837-8645-19ede0070a80",
+        "pt": "O museu é longe?",
+        "targetWordId": "b314885d-752d-4a8d-b815-d03ac3e7e0c3"
+      },
+      {
+        "en": "Cross at the traffic light.",
+        "id": "15f113ca-cf16-4842-aeb2-4f09e4df51b6",
+        "pt": "Atravesse no semáforo.",
+        "targetWordId": "82afb88e-5472-4497-abb0-f9449ba17629"
+      },
+      {
+        "en": "My house is behind the school.",
+        "id": "5cb300f9-fdee-4378-8875-4445c3b30925",
+        "pt": "Minha casa fica atrás da escola.",
+        "targetWordId": "6cbca129-8b17-42b6-9161-dd80ac1842b1"
+      }
+    ]
+  },
+  "l5-s12": {
+    "words": [
+      {
+        "en": "future",
+        "id": "d2db9796-4026-44f1-bfed-5601e2dd10fd",
+        "pt": "futuro",
+        "key": "future",
+        "emoji": null,
+        "exampleEn": "Nobody knows the future.",
+        "examplePt": "Ninguém sabe o futuro.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "The time that is still to come",
+        "distractorsEn": ["past", "present", "history"],
+        "distractorsPt": ["passado", "presente", "história"]
+      },
+      {
+        "en": "plan",
+        "id": "b7f72ab1-1366-4fc6-bb6a-92eb2ff8ef57",
+        "pt": "plano",
+        "key": "plan",
+        "emoji": null,
+        "exampleEn": "What is your plan for next year?",
+        "examplePt": "Qual é o seu plano para o ano que vem?",
+        "partOfSpeech": "noun",
+        "crosswordClue": "What you decide to do later",
+        "distractorsEn": ["problem", "memory", "reason"],
+        "distractorsPt": ["problema", "lembrança", "motivo"]
+      },
+      {
+        "en": "dream",
+        "id": "e84f6e61-055c-441b-9edc-86225961e157",
+        "pt": "sonho",
+        "key": "dream",
+        "emoji": "1f4ad",
+        "exampleEn": "Her dream is to be a doctor.",
+        "examplePt": "O sonho dela é ser médica.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Something you really want to happen one day",
+        "distractorsEn": ["fear", "memory", "job"],
+        "distractorsPt": ["medo", "lembrança", "emprego"]
+      },
+      {
+        "en": "hope",
+        "id": "942c03ae-b200-4053-a34a-e076d65f0f40",
+        "pt": "esperança",
+        "key": "hope",
+        "emoji": "1f91e",
+        "exampleEn": "There is still hope.",
+        "examplePt": "Ainda há esperança.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "A feeling that good things will happen",
+        "distractorsEn": ["fear", "doubt", "anger"],
+        "distractorsPt": ["medo", "dúvida", "raiva"]
+      },
+      {
+        "en": "wish",
+        "id": "da93c023-979a-425b-ab33-76c5c9a44a06",
+        "pt": "desejo",
+        "key": "wish",
+        "emoji": "1f320",
+        "exampleEn": "My wish is to travel the world.",
+        "examplePt": "Meu desejo é viajar pelo mundo.",
+        "partOfSpeech": "noun",
+        "crosswordClue": "Something you want very much",
+        "distractorsEn": ["fear", "rule", "duty"],
+        "distractorsPt": ["medo", "regra", "dever"]
+      },
+      {
+        "en": "decide",
+        "id": "580bea44-328b-4c14-9c55-f4895d5b6862",
+        "pt": "decidir",
+        "key": "decide",
+        "emoji": null,
+        "exampleEn": "You need to decide now.",
+        "examplePt": "Você precisa decidir agora.",
+        "partOfSpeech": "verb",
+        "crosswordClue": "Make a choice",
+        "distractorsEn": ["wait", "forget", "doubt"],
+        "distractorsPt": ["esperar", "esquecer", "duvidar"]
+      },
+      {
+        "en": "change",
+        "id": "c50a073f-1ccc-4654-887b-cc53249532f2",
+        "pt": "mudar",
+        "key": "change",
+        "emoji": null,
+        "exampleEn": "I want to change my life.",
+        "examplePt": "Eu quero mudar a minha vida.",
+        "partOfSpeech": "verb",
+        "crosswordClue": "Make something different",
+        "distractorsEn": ["keep", "repeat", "wait"],
+        "distractorsPt": ["manter", "repetir", "esperar"]
+      },
+      {
+        "en": "improve",
+        "id": "dad3b8e2-bf0a-43ba-9a40-ee41bdb0d7e7",
+        "pt": "melhorar",
+        "key": "improve",
+        "emoji": null,
+        "exampleEn": "I want to improve my English.",
+        "examplePt": "Eu quero melhorar meu inglês.",
+        "partOfSpeech": "verb",
+        "crosswordClue": "Make something better",
+        "distractorsEn": ["forget", "lose", "break"],
+        "distractorsPt": ["esquecer", "perder", "quebrar"]
+      },
+      {
+        "en": "soon",
+        "id": "f805a592-a52d-4af3-85cc-4077b3d8924e",
+        "pt": "em breve",
+        "key": "soon",
+        "emoji": null,
+        "exampleEn": "See you soon!",
+        "examplePt": "Até breve!",
+        "partOfSpeech": "adverb",
+        "crosswordClue": "In a short time from now",
+        "distractorsEn": ["never", "again", "always"],
+        "distractorsPt": ["nunca", "de novo", "sempre"]
+      },
+      {
+        "en": "maybe",
+        "id": "81841be6-7c85-4d91-b409-bb107fa09228",
+        "pt": "talvez",
+        "key": "maybe",
+        "emoji": "1f937",
+        "exampleEn": "Maybe it will rain tomorrow.",
+        "examplePt": "Talvez chova amanhã.",
+        "partOfSpeech": "adverb",
+        "crosswordClue": "Perhaps; it is possible",
+        "distractorsEn": ["always", "never", "today"],
+        "distractorsPt": ["sempre", "nunca", "hoje"]
+      }
+    ],
+    "stageId": "97cd8fcd-e4fd-4b21-ba6f-dc0cf7d21f95",
+    "crossword": {
+      "cols": 6,
+      "rows": 7,
+      "entries": [
+        {
+          "col": 0,
+          "row": 0,
+          "length": 4,
+          "number": 1,
+          "wordId": "da93c023-979a-425b-ab33-76c5c9a44a06",
+          "direction": "across"
+        },
+        {
+          "col": 1,
+          "row": 2,
+          "length": 4,
+          "number": 3,
+          "wordId": "b7f72ab1-1366-4fc6-bb6a-92eb2ff8ef57",
+          "direction": "across"
+        },
+        {
+          "col": 0,
+          "row": 4,
+          "length": 4,
+          "number": 5,
+          "wordId": "f805a592-a52d-4af3-85cc-4077b3d8924e",
+          "direction": "across"
+        },
+        {
+          "col": 0,
+          "row": 6,
+          "length": 6,
+          "number": 6,
+          "wordId": "580bea44-328b-4c14-9c55-f4895d5b6862",
+          "direction": "across"
+        },
+        {
+          "col": 1,
+          "row": 0,
+          "length": 7,
+          "number": 2,
+          "wordId": "dad3b8e2-bf0a-43ba-9a40-ee41bdb0d7e7",
+          "direction": "down"
+        },
+        {
+          "col": 5,
+          "row": 3,
+          "length": 4,
+          "number": 4,
+          "wordId": "942c03ae-b200-4053-a34a-e076d65f0f40",
+          "direction": "down"
+        }
+      ]
+    },
+    "sentences": [
+      {
+        "en": "I have a new plan.",
+        "id": "ed834434-fc11-4295-8a2a-98470954142d",
+        "pt": "Eu tenho um plano novo.",
+        "targetWordId": "b7f72ab1-1366-4fc6-bb6a-92eb2ff8ef57"
+      },
+      {
+        "en": "The future looks bright.",
+        "id": "ab495ee6-68de-4074-ab65-b72dfd38f414",
+        "pt": "O futuro parece brilhante.",
+        "targetWordId": "d2db9796-4026-44f1-bfed-5601e2dd10fd"
+      },
+      {
+        "en": "Never give up on your dream.",
+        "id": "57aa3a86-9736-4bc2-a605-cb10ccf12780",
+        "pt": "Nunca desista do seu sonho.",
+        "targetWordId": "e84f6e61-055c-441b-9edc-86225961e157"
+      },
+      {
+        "en": "Things will change.",
+        "id": "ef57367c-8d8a-4c0a-a81b-7c05842dc40d",
+        "pt": "As coisas vão mudar.",
+        "targetWordId": "c50a073f-1ccc-4654-887b-cc53249532f2"
+      },
+      {
+        "en": "I have hope for the future.",
+        "id": "dc7cb66c-1d99-40ee-bfa2-7a7823989ed8",
+        "pt": "Eu tenho esperança no futuro.",
+        "targetWordId": "942c03ae-b200-4053-a34a-e076d65f0f40"
+      }
+    ]
+  }
+}

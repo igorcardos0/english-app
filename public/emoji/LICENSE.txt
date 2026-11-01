@@ -1,0 +1,7 @@
+Twemoji — Copyright 2019 Twitter, Inc and other contributors / jdecked/twemoji contributors.
+Graphics licensed under CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Source: https://github.com/jdecked/twemoji — tag v17.0.3 (assets/svg/<code>.svg)
+Files in this folder are the original SVGs, without modifications; only the subset used
+by BitEnglish content (content/levels/*.json and public.words.emoji) was copied.
+See docs/frontend/twemoji.md for the list and how to update it.

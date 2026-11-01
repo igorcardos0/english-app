@@ -1,0 +1,18 @@
+/* Tremida do GameTile "wrong" (componentes.md › GameTile). Com movimento reduzido (sistema ou data-motion)
+   --bt-duration-fast vale 0ms nos tokens, então a animação não acontece. */
+@keyframes bt-tile-shake {
+  0%,
+  100% {
+    translate: 0;
+  }
+  25% {
+    translate: calc(var(--bt-space-1) * -1) 0;
+  }
+  75% {
+    translate: var(--bt-space-1) 0;
+  }
+}
+
+.shake {
+  animation: bt-tile-shake var(--bt-duration-fast) linear 2;
+}

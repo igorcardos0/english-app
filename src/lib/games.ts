@@ -87,3 +87,27 @@ export const GAMES: readonly Game[] = Object.freeze([
 export function gameIconSrc(slug: string, onDark = false): string {
   return `/brand/icons/games/game-${slug}${onDark ? "-on-dark" : ""}.svg`;
 }
+
+// Helpers acrescentados na Onda 2 (motor de jogo). O mapa acima continua sendo a fonte única.
+const BY_SLUG = new Map(GAMES.map((game) => [game.slug, game]));
+const BY_CODE = new Map(GAMES.map((game) => [game.dbCode, game]));
+
+/** Jogo pelo slug da rota (`undefined` se não existe). */
+export function gameBySlug(slug: string): Game | undefined {
+  return BY_SLUG.get(slug);
+}
+
+/** Slug do app a partir de `game_types.code` (`scramble` → `word-scramble`); `undefined` se desconhecido. */
+export function slugFromDbCode(code: string): string | undefined {
+  return BY_CODE.get(code)?.slug;
+}
+
+/** `game_types.code` a partir do slug; `undefined` se desconhecido. */
+export function dbCodeFromSlug(slug: string): string | undefined {
+  return BY_SLUG.get(slug)?.dbCode;
+}
+
+/** Nome do jogo em PT-BR (ou o próprio slug, se desconhecido). */
+export function gameName(slug: string): string {
+  return BY_SLUG.get(slug)?.name ?? slug;
+}

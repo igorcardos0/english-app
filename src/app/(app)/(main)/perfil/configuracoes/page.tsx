@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { ReduceMotionSetting, ThemeSetting } from "@/components/settings/appearance-settings";
 import { CreditsItem } from "@/components/settings/credits-item";
+import { GameTimerSetting } from "@/components/settings/game-settings";
 import { EditAvatarItem, EditGoalItem, EditNameItem } from "@/components/settings/profile-items";
 import { SignOutEverywhereItem, SignOutItem } from "@/components/settings/session-items";
 import { Badge } from "@/components/ui/badge";
@@ -79,6 +80,12 @@ export default async function SettingsPage() {
       <SettingsSection id="cfg-acessibilidade" title="Acessibilidade">
         <li>
           <ReduceMotionSetting />
+        </li>
+      </SettingsSection>
+
+      <SettingsSection id="cfg-jogos" title="Jogos">
+        <li>
+          <GameTimerSetting />
         </li>
       </SettingsSection>
 

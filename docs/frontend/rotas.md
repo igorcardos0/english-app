@@ -3,6 +3,7 @@
 | Versão | Data | Autor | Tarefa |
 |---|---|---|---|
 | 1.0 | 2026-11-01 | frontend-performance-seo (lead-frontend) | O1-FE-01.2 |
+| 1.1 | 2026-11-01 | frontend-performance-seo (lead-frontend) | O2-FE-02.2 — rotas de estudo/jogos da Onda 2, `public/emoji/**`, chunks por jogo, Lottie sob demanda, números |
 
 Contrato do frontend para **infra** (Vercel/CDN) e **QA** (E2E, Lighthouse, ZAP). Fonte das regras: `docs/seguranca/threat-model.md` §8
 (SR-FE-04, 19, 50–63, 66, 67, 69). Código: `src/lib/security/headers.ts` (CSP e cabeçalhos), `src/proxy.ts` (nonce + sessão),
@@ -15,7 +16,7 @@ via `src/proxy.ts` · *SW* = CSP própria do service worker · *base* = só os c
 
 ## 1. Tabela de rotas
 
-Rotas existentes no build de 2026-11-01 (`pnpm build`). Rotas do plano ainda não implementadas aparecem em §1.2.
+Rotas existentes no build de 2026-11-01 (`pnpm build`, Next.js 16.4.3/Turbopack — O2-FE-02.2). Rotas do plano ainda não implementadas aparecem em §1.2.
 
 ### 1.1 Implementadas
 
@@ -36,7 +37,15 @@ Rotas existentes no build de 2026-11-01 (`pnpm build`). Rotas do plano ainda nã
 | (app) | `/onboarding` | `src/app/(app)/onboarding/**` | ƒ | `private, no-cache, no-store…` | nonce | **sim** | `requireUser` (`(app)/layout.tsx`) | idem | não |
 | (app)/(main) | `/inicio` | `src/app/(app)/(main)/inicio/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` + gate de onboarding | idem | não |
 | (app)/(main) | `/estudar` | `…/estudar/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
-| (app)/(main) | `/jogos` | `…/jogos/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
+| (app)/(main) | `/estudar/etapa/[etapaId]` | `…/(main)/estudar/etapa/[etapaId]/page.tsx` (.1) | ƒ | idem | nonce | **sim** | `requireUser` + RPC `get_stage_content` | idem | não |
+| (app)/(main) | `/revisao` | `…/(main)/revisao/**` (.1) | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
+| (app)/(main) | `/jogos` (hub) | `…/(main)/jogos/page.tsx` (+ `loading.tsx`) | ƒ | idem | nonce | **sim** | `requireUser` + `getStudyPath()` | idem | não |
+| (app)/(main) | `/jogos/[slug]` (escolher etapa) | `…/(main)/jogos/[slug]/page.tsx` | ƒ (slug inválido → `notFound()`, 404 real) | idem | nonce | **sim** | `requireUser` + `getStudyPath()` | idem | não |
+| (app)/(main) | `/perfil/conquistas` | `…/(main)/perfil/conquistas/page.tsx` (.3) | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
+| (app)/(focus) | `/estudar/etapa/[etapaId]/jogar/[slug]` | `…/(focus)/estudar/etapa/[etapaId]/jogar/[slug]/page.tsx` (.1) | ƒ | idem | nonce | **sim** | `requireUser` + `start_game_session`/`complete_game_session` (Server Actions) | idem | não |
+| (app)/(focus) | `/estudar/etapa/[etapaId]/resultado` | `…/(focus)/estudar/etapa/[etapaId]/resultado/page.tsx` (.1) | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
+| (app)/(focus) | `/jogos/[slug]/jogar?etapa=<id>` (jogo livre) | `…/(focus)/jogos/[slug]/jogar/page.tsx` (.1) | ƒ | idem | nonce | **sim** | `requireUser` + etapa desbloqueada e compatível (senão volta para `/jogos/[slug]`) | idem | não |
+| (app)/(focus) | `/revisao/jogar` | `…/(focus)/revisao/jogar/page.tsx` (.1) | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
 | (app)/(main) | `/ranking` | `…/ranking/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
 | (app)/(main) | `/chat` | `…/chat/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
 | (app)/(main) | `/perfil` | `…/perfil/page.tsx` | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
@@ -51,6 +60,8 @@ Rotas existentes no build de 2026-11-01 (`pnpm build`). Rotas do plano ainda nã
 | metadata | `/sitemap.xml` | `src/app/sitemap.ts` | ○ | `public, max-age=0, must-revalidate` | base | fora do matcher (`.xml`) | — | rede | — |
 | assets | `/_next/static/**` | build | arquivo | `public, max-age=31536000, immutable` | base | fora do matcher | — | **cache-first** (`bitenglish-static-v1`, até 150 entradas) | — |
 | assets | `/brand/**` | `public/brand/**` | arquivo | padrão do host (`public, max-age=0` local; Vercel: cache do CDN com revalidação) | base | fora do matcher | — | **cache-first** | — |
+| assets | `/emoji/<code>.svg`, `/emoji/LICENSE.txt` | `public/emoji/**` (340 SVG do Twemoji v17.0.3, CC BY 4.0 — `docs/frontend/twemoji.md`) | arquivo | padrão do host (como `/brand/**`) | base | fora do matcher (extensões `.svg`/`.txt`) | — | rede (o SW só faz cache-first de `/_next/static` e `/brand`) | — |
+| assets | `/brand/lottie/<name>.json` (8 efeitos, 570 KB) | `public/brand/lottie/**` | arquivo | idem | base | fora do matcher (`.json`) | — | **cache-first** (`/brand/`) | — |
 
 Todas as respostas (inclusive assets) levam os cabeçalhos fixos de `baseSecurityHeaders`: `Strict-Transport-Security: max-age=63072000; includeSubDomains`,
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`,
@@ -60,7 +71,7 @@ Todas as respostas (inclusive assets) levam os cabeçalhos fixos de `baseSecurit
 
 | Rota | Render. esperada | CSP | Proxy exige sessão | Indexação |
 |---|---|---|---|---|
-| `/estudar/etapa/[etapaId]/**`, `/revisao/**`, `/jogos/[slug]/**`, `/turma/**`, `/chat/**`, `/u/[perfilId]`, `/perfil/conquistas`, `/tutor` | ƒ | nonce | sim (prefixos de `PROTECTED_PREFIXES`) | não |
+| `/turma/**`, `/chat/**` (salas), `/u/[perfilId]`, `/tutor` | ƒ | nonce | sim (prefixos de `PROTECTED_PREFIXES`) | não |
 | `/t/[codigo]` (deep link de convite) | ƒ | nonce | não (redireciona para `/turma/entrar?codigo=`, que exige sessão) | não (`Disallow: /t/`) |
 | `/api/push/*`, `/api/ia/*` (Onda 3) | ƒ | nonce (irrelevante, JSON) | não redireciona: a rota responde 401/403 (`requireUser`) | não |
 | `/api/cron/streak-reminder` (Onda 3) | ƒ | — | **fora do matcher** (Bearer `CRON_SECRET`; a Vercel não segue redirect, SR-FE-19) | não |
@@ -135,6 +146,45 @@ Fontes pré-carregadas: 2 arquivos (≈ 51,6 KB; antes 4 arquivos, 93,8 KB).
 5. `/favicon.ico` → rewrite para `/brand/pwa/favicon.ico` (antes caía no 404).
 
 Medição do lead após as correções (3 execuções, mediana): `/` Perf 100 · A11y 100 · BP 100 · SEO 100 · LCP 0,79 s · CLS 0 · TBT 82 ms; `/entrar` Perf 100 · A11y 100 · BP 100 · SEO 66 (`noindex`, esperado).
+
+### 6.2 Onda 2 — estudo e jogos (O2-FE-02.2)
+
+Build de produção local de 2026-11-01 (`pnpm build` + `pnpm start --port 3100`, Supabase local). O Next 16 não imprime mais o "First Load JS" na
+tabela de rotas: o número abaixo é a **soma gzip (nível 9) dos `<script src>` do HTML inicial** de cada rota, com um aluno logado.
+
+| Rota | Scripts no HTML | JS de primeira carga (gzip) | Jogo ou Lottie no HTML inicial? |
+|---|---|---|---|
+| `/inicio` | 15 | 202,5 KB | não |
+| `/estudar` | 15 | 201,7 KB | não |
+| `/estudar/etapa/[etapaId]` | 15 | 203,2 KB | não |
+| `/jogos` | 15 | 201,0 KB | não |
+| `/jogos/[slug]` | 15 | 202,1 KB | não |
+| `/estudar/etapa/[etapaId]/jogar/[slug]` e `/jogos/[slug]/jogar` | 16 | **218,2 KB** (antes da correção do lead: 302,3 KB) | não (o jogo chega depois, por `import()`) |
+
+- **1 chunk por jogo**, baixado só quando a partida começa (`src/games/registry.ts`): forca 5,4 KB · caça-palavras 5,7 · embaralhada 5,9 · cruzadas 6,8 ·
+  digite a tradução 3,5 KB gzip (+ o chunk do jogo em si; nenhum jogo aparece no HTML de outra rota — conferido pelo marcador de cada tabuleiro nos chunks).
+- **Lottie sob demanda:** o player `lottie-web/build/player/lottie_light` (45,3 KB gzip, sem expressões ⇒ sem `eval`) não está no HTML de nenhuma rota; é
+  baixado no 1º efeito pedido (`import()` em `src/components/ui/lottie-effect.tsx`), junto com o JSON do efeito (`fetch` same-origin, cache em memória).
+- **Corrigido pelo lead (O2-FE-02):** um chunk de 88,7 KB gzip com o Zod entrava nas rotas `jogar` pelo Sheet de report. As constantes e conversões
+  puras foram para `src/lib/games/report-reasons.ts` (sem Zod, usado pelo Sheet); `report-schema.ts` (Zod) ficou só na Server Action. Medido depois:
+  218,2 KB, sem Zod no cliente das rotas de jogo. Regra: componente cliente nunca importa módulo que importe `@/lib/zod`.
+- App autenticado ≈ 200 KB gzip de base (React 19, Next, Supabase SSR e casca): sem meta própria no PADROES §7 (a de 170 KB é da landing, que segue em ≈ 155 KB).
+
+Lighthouse mobile (`lighthouse@13.6.0`, `--form-factor=mobile`, throttling simulado padrão, Chromium 156 headless, sessão por cookie, 3 execuções, mediana):
+
+| Página | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/jogos` | 100 | 100 | 100 | 66 (`noindex`, esperado) | 0,94 s | 0 | 76 ms |
+| `/jogos/hangman/jogar?etapa=…` (forca) | 99 | 100 | 100 | 66 | 0,92 s | 0 | 117 ms |
+| `/jogos/crossword/jogar?etapa=…` (cruzadas) — antes da correção | 90 | 100 | 100 | 66 | 0,93 s | 0,202 | 103 ms |
+| `/jogos/crossword/jogar?etapa=…` (cruzadas) — depois da correção do lead | **100** | 100 | 100 | — | 0,9 s | **0** | 90 ms |
+| `/jogos/word-search/jogar?etapa=…` (caça-palavras, medição do lead) | 99 | 100 | 100 | — | 0,9 s | 0 | 100 ms |
+
+- **CLS 0,202 nas cruzadas** (acima da meta 0,1): o elemento que se move é a sobreposição da Intro do motor (`div.absolute` com "Palavras cruzadas…", em
+  `src/games/engine/game-player.tsx`, frente .1), centralizada na área do tabuleiro: quando o tabuleiro alto das cruzadas monta (o chunk chega depois do
+  esqueleto), a área cresce e a Intro desce. Na forca o CLS medido é 0. Correção sugerida à .1: Intro ancorada no topo
+  (ou `position: fixed`/`sticky`) ou esqueleto com a altura do jogo. **Corrigido pelo lead:** a Intro fica ancorada no topo do tabuleiro e o tabuleiro
+  monta já com a rodada (inativo até "Começar"), sem a troca esqueleto → tabuleiro; depois: CLS 0 e Perf 99–100 (3 execuções).
 
 ## 7. Notas para a infra
 

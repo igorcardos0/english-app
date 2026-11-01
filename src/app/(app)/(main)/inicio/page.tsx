@@ -1,36 +1,71 @@
 import type { Metadata } from "next";
 
+import {
+  ChatCard,
+  ClassCard,
+  GoalCard,
+  ReviewsCard,
+  StageCard,
+  StreakRiskAlert,
+} from "@/components/home/home-cards";
+import { RetryButton } from "@/components/home/retry-button";
+import { StreakCounter } from "@/components/home/streak-counter";
 import { PageTitle } from "@/components/layout/page-title";
-import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ComingSoonBadge } from "@/components/ui/badge";
+import { ErrorState } from "@/components/ui/empty-state";
 import { getMyProfile } from "@/lib/auth/dal";
+import { getHomeSummary } from "@/lib/progress/home";
+import { homeSubtitle, isNewStudent, stageCardState, streakAlert } from "@/lib/progress/home-state";
 
 export const metadata: Metadata = { title: "Início" };
 
-/** Início (RF-04) — nesta onda só a saudação e o estado vazio da trilha (conteúdo real na Onda 2). */
+/**
+ * Início (RF-04; docs/design/ux/inicio.md): em 3 segundos, o que fazer hoje. Server Component com
+ * `get_home_summary()`. Ordem fixa: saudação → alerta de risco → Continuar → Meta + Revisões → Turma → Chat.
+ * ≥ lg: 1 coluna em `size.container-app` com os cards de resumo em 2 colunas (navegacao.md §9 — o layout (main)
+ * limita a largura a 600 px; 2/3 + 1/3 ficava espremido).
+ */
 export default async function HomePage() {
-  const profile = await getMyProfile();
-  const name = profile?.displayName ?? "";
+  const [result, profile] = await Promise.all([getHomeSummary(), getMyProfile()]);
+
+  if (!result.ok) {
+    return (
+      <>
+        <PageTitle>Olá, {profile?.displayName ?? ""}</PageTitle>
+        <ErrorState
+          title="Não deu para carregar seu resumo."
+          description="Verifique sua conexão e tente de novo."
+          action={<RetryButton />}
+        />
+      </>
+    );
+  }
+
+  const { summary } = result;
+  const stage = stageCardState(summary);
+  const playHref = stage.kind === "path-done" ? "/jogos" : stage.href;
+  const alert = streakAlert(summary, new Date());
+  const isNew = isNewStudent(summary);
 
   return (
-    <>
-      <PageTitle subtitle="Bora começar? Leva 5 minutos.">Olá, {name}</PageTitle>
-      <Card aria-labelledby="trilha-titulo">
-        <EmptyState
-          mascot="happy"
-          titleId="trilha-titulo"
-          badge={<ComingSoonBadge />}
-          title="Sua trilha está chegando"
-          description="Em breve você joga sua primeira etapa por aqui: 10 palavras e 3 mini-jogos rápidos. Enquanto isso, ajuste sua meta diária."
-          action={
-            <ButtonLink href="/perfil/configuracoes" variant="primary">
-              Ajustar minha meta
-            </ButtonLink>
-          }
-        />
-      </Card>
-    </>
+    <div className="flex flex-col gap-(--bt-space-stack-md)">
+      <div className="flex min-w-0 flex-col gap-(--bt-space-stack-md)">
+        <div className="flex items-start justify-between gap-3">
+          <PageTitle subtitle={homeSubtitle(summary)} className="min-w-0">
+            Olá, {summary.displayName}
+          </PageTitle>
+          <StreakCounter days={summary.streak.current} playedToday={summary.streak.playedToday} />
+        </div>
+        <StreakRiskAlert alert={alert} playHref={playHref} />
+        <StageCard summary={summary} />
+        <div className="grid grid-cols-2 gap-3">
+          <GoalCard summary={summary} />
+          <ReviewsCard summary={summary} isNew={isNew} />
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-col gap-(--bt-space-stack-md)">
+        <ClassCard summary={summary} />
+        <ChatCard />
+      </div>
+    </div>
   );
 }
