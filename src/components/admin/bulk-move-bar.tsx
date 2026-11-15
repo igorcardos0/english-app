@@ -35,8 +35,8 @@ export function BulkMoveBar({
 
   if (count === 0) return null;
 
-  async function apply(classId: string | null) {
-    const result = await run(() => moveUsersAction({ userIds: [...selectedIds], classId }));
+  async function apply(classId: string | null, reason: string) {
+    const result = await run(() => moveUsersAction({ userIds: [...selectedIds], classId, reason }));
     if (!result.ok) return false;
     setDialog(null);
     toast.show(
@@ -98,9 +98,9 @@ export function BulkMoveBar({
         description="Quem já está em outra turma sai dela; o XP continua."
         confirmLabel="Mover"
         confirmVariant="primary"
-        withReason={false}
+        reasonOptional
         loading={pending}
-        onConfirm={() => apply(target)}
+        onConfirm={(reason) => apply(target, reason)}
       />
       <ReasonConfirmDialog
         open={dialog === "remove"}
@@ -108,9 +108,9 @@ export function BulkMoveBar({
         title={`Remover ${count} ${noun} da turma?`}
         description="As pessoas saem do ranking e do chat da turma. O XP delas continua."
         confirmLabel="Remover"
-        withReason={false}
+        reasonOptional
         loading={pending}
-        onConfirm={() => apply(null)}
+        onConfirm={(reason) => apply(null, reason)}
       />
     </div>
   );

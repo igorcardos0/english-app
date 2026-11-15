@@ -9,6 +9,7 @@ import {
   getMyBlockedIds,
   getPublicProfiles,
   getRecentMessages,
+  getRoomUnreadCount,
 } from "@/lib/chat/queries";
 import { CHAT_TEXT, type RoomKind } from "@/lib/chat/types";
 
@@ -22,16 +23,18 @@ export type ChatRoomScreenProps = {
 };
 
 /**
- * Sala (Server Component): carrega em paralelo as últimas 50 mensagens, os bloqueios, a moderação e o contador do
- * fast-talker; depois os perfis dos autores (`get_public_profiles`). Entrega à folha cliente `ChatRoom`.
+ * Sala (Server Component): carrega em paralelo as últimas 50 mensagens, os bloqueios, a moderação, o contador do
+ * fast-talker e as não lidas da sala (`get_my_chat_rooms`, memorizado por requisição — o layout já chamou); depois os
+ * perfis dos autores (`get_public_profiles`). Entrega à folha cliente `ChatRoom`.
  */
 export async function ChatRoomScreen({ room, otherUserId, emptyText }: ChatRoomScreenProps) {
-  const [me, recent, blockedIds, moderation, fastTalker] = await Promise.all([
+  const [me, recent, blockedIds, moderation, fastTalker, unreadCount] = await Promise.all([
     getMyProfile(),
     getRecentMessages(room.id),
     getMyBlockedIds(),
     getChatModeration(),
     getFastTalkerState(),
+    getRoomUnreadCount(room.id),
   ]);
 
   if (!me || !recent) {
@@ -79,6 +82,7 @@ export async function ChatRoomScreen({ room, otherUserId, emptyText }: ChatRoomS
       blockedIds={blockedIds}
       moderation={moderation}
       fastTalker={fastTalker}
+      unreadCount={unreadCount}
       emptyText={typeof emptyText === "function" ? emptyText(title) : emptyText}
     />
   );

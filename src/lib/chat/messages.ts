@@ -22,8 +22,9 @@ function sameText(a: string, b: string): boolean {
 /**
  * Junta mensagens vindas do banco (carga, paginação, Realtime, busca após reconexão) à lista atual:
  * - mesmo `id` → a versão nova substitui a antiga (ex.: UPDATE de `deleted_at`);
- * - eco da própria mensagem (Realtime antes da resposta do `insert`) → substitui a bolha otimista "Enviando…"
- *   com o mesmo texto (a mais antiga), sem bolha duplicada.
+ * - eco da própria mensagem (Realtime antes da resposta do `insert`) → substitui a bolha otimista da mesma
+ *   mensagem: pelo `client_id` (`echoOf`, também numa bolha "Não enviada" que na verdade foi gravada) ou, sem ele,
+ *   a bolha "Enviando…" mais antiga com o mesmo texto. Nunca fica bolha duplicada.
  */
 export function mergeMessages(
   current: readonly ChatMessage[],
@@ -37,10 +38,15 @@ export function mergeMessages(
     if (byId.has(message.id)) {
       list = list.map((m) => (m.id === message.id ? message : m));
     } else {
-      const optimistic =
-        myId !== null && message.senderId === myId
-          ? list.find((m) => m.status === "sending" && sameText(m.body, message.body))
+      const byClientId =
+        message.echoOf !== undefined
+          ? list.find((m) => m.clientId !== undefined && m.clientId === message.echoOf)
           : undefined;
+      const optimistic =
+        byClientId ??
+        (myId !== null && message.senderId === myId
+          ? list.find((m) => m.status === "sending" && sameText(m.body, message.body))
+          : undefined);
       list = optimistic ? list.filter((m) => m !== optimistic) : list;
       list.push(message);
     }
@@ -53,6 +59,22 @@ export function mergeMessages(
 export function applyUpdate(current: readonly ChatMessage[], updated: ChatMessage): ChatMessage[] {
   if (!current.some((m) => m.id === updated.id)) return current as ChatMessage[];
   return current.map((m) => (m.id === updated.id ? updated : m));
+}
+
+/**
+ * `client_id` de uma bolha (uuid v4): o mesmo valor vai em todo reenvio, e o banco ignora o 2º INSERT
+ * (reenvio idempotente). `crypto.randomUUID` só existe em contexto seguro; fora dele, `getRandomValues`.
+ */
+export function newClientId(): string {
+  const c = typeof crypto !== "undefined" ? crypto : undefined;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+  const bytes = new Uint8Array(16);
+  if (c && typeof c.getRandomValues === "function") c.getRandomValues(bytes);
+  else for (let i = 0; i < 16; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+  bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x40;
+  bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 /** Bolha otimista "Enviando…" no fim da lista. */

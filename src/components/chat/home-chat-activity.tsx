@@ -1,38 +1,48 @@
 "use client";
 
 import type { RoomKind } from "@/lib/chat/types";
+import { badgeText, roomPhrase } from "@/lib/chat/unread";
 
-import { useChatUnread } from "./use-chat-unread";
+import { useChatUnread, useSeedChatUnread } from "./use-chat-unread";
 
 export type HomeChatRoom = {
   id: string;
   kind: RoomKind;
   title: string;
-  lastMessageAt: string | null;
+  /** Não lidas do servidor no render (0..100). */
+  unreadCount: number;
 };
 
-function roomPhrase(room: HomeChatRoom): string {
-  if (room.kind === "general") return "sala geral";
-  if (room.kind === "class") return "sala da turma";
-  return `conversa com ${room.title}`;
+/** "{n} novas na {sala}[ e mais {m} em outras conversas]." ou a frase padrão. */
+export function homeChatText(
+  rooms: readonly HomeChatRoom[],
+  perRoom: Readonly<Record<string, number>> | null,
+): string {
+  let best: { room: HomeChatRoom; count: number } | null = null;
+  let total = 0;
+  for (const room of rooms) {
+    const count = perRoom ? (perRoom[room.id] ?? 0) : room.unreadCount;
+    total += count;
+    if (count > 0 && (!best || count > best.count)) best = { room, count };
+  }
+  if (!best) return "Nenhuma mensagem nova. Pratique inglês conversando com outros alunos.";
+  const others = total - best.count;
+  return `${badgeText(best.count)} ${best.count === 1 ? "nova" : "novas"} na ${roomPhrase(best.room)}${
+    others > 0 ? ` e mais ${badgeText(others)} em outras conversas` : ""
+  }.`;
 }
 
 /**
- * Linha de atividade do card "Chat" do Início (inicio.md: "{n} novas na {sala}"). Não lidas são do aparelho e
- * aparecem depois da hidratação; até lá (e sem novas) a frase padrão ocupa a mesma linha (sem CLS).
+ * Linha de atividade do card "Chat" do Início (inicio.md: "{n} novas na {sala}"). As não lidas vêm do servidor no
+ * SSR (sem CLS e sem esperar a hidratação) e semeiam o estado da aba (header e trilho sem nova consulta); depois,
+ * vale o estado da aba (uma sala lida some na hora).
  */
 export function HomeChatActivity({ rooms }: { rooms: readonly HomeChatRoom[] }) {
   const unread = useChatUnread();
-  let best: { room: HomeChatRoom; count: number } | null = null;
-  for (const room of rooms) {
-    const count = unread?.perRoom[room.id] ?? 0;
-    if (count > 0 && (!best || count > best.count)) best = { room, count };
-  }
-  const total = unread?.total ?? 0;
-  const text = best
-    ? `${best.count > 9 ? "9+" : best.count} ${best.count === 1 ? "nova" : "novas"} na ${roomPhrase(best.room)}${
-        total > best.count ? ` e mais ${total - best.count} em outras conversas` : ""
-      }.`
-    : "Nenhuma mensagem nova. Pratique inglês conversando com outros alunos.";
-  return <p className="min-h-[1lh] type-body-sm text-fg-muted">{text}</p>;
+  useSeedChatUnread(rooms);
+  return (
+    <p className="min-h-[1lh] type-body-sm text-fg-muted">
+      {homeChatText(rooms, unread?.perRoom ?? null)}
+    </p>
+  );
 }

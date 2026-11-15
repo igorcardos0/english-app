@@ -61,29 +61,36 @@ async function callRpc(
   return { ok: true, data: null };
 }
 
-/** Mudar papel (`admin_set_role`; TARGET_IS_SELF, LAST_ADMIN). Sem motivo: a RPC não grava texto (contrato §5). */
+/** Mudar papel (`admin_set_role`; TARGET_IS_SELF, LAST_ADMIN). Motivo opcional → `p_reason`. */
 export async function setRoleAction(input: unknown): Promise<AdminActionResult> {
   await requireAdmin();
   const parsed = setRoleSchema.safeParse(input);
   if (!parsed.success) return failFromZod(parsed.error);
-  const { userId, role } = parsed.data;
-  return callRpc((supabase) => supabase.rpc("admin_set_role", { p_user_id: userId, p_role: role }));
+  const { userId, role, reason } = parsed.data;
+  return callRpc((supabase) =>
+    supabase.rpc("admin_set_role", {
+      p_user_id: userId,
+      p_role: role,
+      ...(reason ? { p_reason: reason } : {}),
+    }),
+  );
 }
 
-/** Mover (classId) ou remover da turma (classId null), individual ou em lote (até 200). */
+/** Mover (classId) ou remover da turma (classId null), individual ou em lote (até 200). Motivo opcional. */
 export async function moveUsersAction(
   input: unknown,
 ): Promise<AdminActionResult<{ moved: number }>> {
   await requireAdmin();
   const parsed = moveUsersSchema.safeParse(input);
   if (!parsed.success) return failFromZod(parsed.error);
-  const { userIds, classId } = parsed.data;
+  const { userIds, classId, reason } = parsed.data;
   try {
     const supabase = await createClient();
     const { data, error } = await supabase.rpc("admin_move_users", {
       p_user_ids: userIds,
       // Os tipos gerados marcam o uuid como string; a RPC aceita null (= remover da turma).
       p_class_id: classId as string,
+      ...(reason ? { p_reason: reason } : {}),
     });
     if (error) return failFromDb(error);
     revalidateAdmin();
@@ -158,13 +165,13 @@ export async function unbanUserAction(
 
 /**
  * Excluir conta (`admin_delete_user`; LAST_ADMIN). A confirmação digitada (nome de exibição) é conferida aqui
- * contra o banco, não só no cliente. Sem motivo: a RPC não grava texto (contrato §5).
+ * contra o banco, não só no cliente. Motivo opcional → `p_reason` (`details.reason` de `user.delete`).
  */
 export async function deleteUserAction(input: unknown): Promise<AdminActionResult> {
   await requireAdmin();
   const parsed = deleteUserSchema.safeParse(input);
   if (!parsed.success) return failFromZod(parsed.error);
-  const { userId, confirmName } = parsed.data;
+  const { userId, confirmName, reason } = parsed.data;
   try {
     const supabase = await createClient();
     const { data: profile, error: readError } = await supabase
@@ -181,7 +188,10 @@ export async function deleteUserAction(input: unknown): Promise<AdminActionResul
         field: "confirmName",
       };
     }
-    const { error } = await supabase.rpc("admin_delete_user", { p_user_id: userId });
+    const { error } = await supabase.rpc("admin_delete_user", {
+      p_user_id: userId,
+      ...(reason ? { p_reason: reason } : {}),
+    });
     if (error) return failFromDb(error);
   } catch {
     return UNEXPECTED_FAILURE;

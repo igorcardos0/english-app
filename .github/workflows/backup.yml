@@ -1,0 +1,49 @@
+name: Backup do banco
+
+# Dump semanal do Postgres do Supabase de produção, guardado como artefato do GitHub Actions (fora do Supabase; o
+# plano Free não tem backup restaurável pelo painel). Exige o segredo SUPABASE_DB_URL (connection string do pooler em
+# modo sessão, porta 5432, com a senha do banco). Sem o segredo o job só avisa e termina verde.
+# Repositório PRIVADO (D-A11): o artefato contém dados pessoais dos alunos (LGPD) e expira em 30 dias.
+# Restauração: docs/infra/runbook.md §5.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # segunda, 03:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Conferir segredo
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::warning::SUPABASE_DB_URL não configurado; backup pulado."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: pg_dump (formato custom)
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          mkdir -p backup
+          docker run --rm -e SUPABASE_DB_URL -v "$PWD/backup:/backup" postgres:17 \
+            sh -c 'pg_dump "$SUPABASE_DB_URL" --format=custom --no-owner --no-privileges \
+              --schema=public --schema=auth --file=/backup/bitenglish-$(date -u +%Y%m%dT%H%M%SZ).dump'
+          ls -lh backup
+      - name: Guardar artefato
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bitenglish-db-backup
+          path: backup/*.dump
+          retention-days: 30
+          if-no-files-found: error

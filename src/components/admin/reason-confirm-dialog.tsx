@@ -12,7 +12,7 @@ import { TextAreaField } from "./text-area-field";
 export type ReasonConfirmDialogProps = {
   open: boolean;
   onCancel: () => void;
-  /** Recebe o motivo (aparado; "" quando `withReason=false`). Devolva `true` para fechar. */
+  /** Recebe o motivo (aparado; "" quando `withReason=false` ou motivo opcional vazio). Devolva `true` para fechar. */
   onConfirm: (reason: string) => Promise<boolean> | boolean;
   title: string;
   description?: ReactNode;
@@ -20,6 +20,8 @@ export type ReasonConfirmDialogProps = {
   confirmVariant?: "danger" | "primary";
   /** Pede o "Motivo" (só onde a RPC grava texto — contrato §5). */
   withReason?: boolean;
+  /** Motivo opcional (RPCs com `p_reason` default null): rótulo "(opcional)", vazio vale; com texto, 5..máx. */
+  reasonOptional?: boolean;
   reasonLabel?: string;
   reasonMax?: number;
   /** Confirmação digitada (Excluir conta: o nome de exibição). */
@@ -33,7 +35,8 @@ export type ReasonConfirmDialogProps = {
 
 /**
  * ConfirmDialog do admin (componentes.md › ConfirmDialog, variantes "com motivo" e "confirmação digitada").
- * O motivo é validado aqui (5..máx.) e de novo no servidor; em erro o Dialog fica aberto com o texto mantido.
+ * O motivo é validado aqui (5..máx.; opcional com `reasonOptional`) e de novo no servidor; em erro o Dialog fica
+ * aberto com o texto mantido.
  */
 export function ReasonConfirmDialog({
   open,
@@ -44,7 +47,8 @@ export function ReasonConfirmDialog({
   confirmLabel,
   confirmVariant = "danger",
   withReason = true,
-  reasonLabel = "Motivo",
+  reasonOptional = false,
+  reasonLabel = reasonOptional ? "Motivo (opcional)" : "Motivo",
   reasonMax = REASON_MAX,
   typedConfirmation,
   children,
@@ -55,7 +59,7 @@ export function ReasonConfirmDialog({
   const [typed, setTyped] = useState("");
   const [touched, setTouched] = useState(false);
 
-  const error = withReason ? reasonError(reason, reasonMax) : null;
+  const error = withReason ? reasonError(reason, reasonMax, reasonOptional) : null;
   const typedOk = !typedConfirmation || typed.trim() === typedConfirmation.expected;
 
   function reset() {
@@ -96,9 +100,13 @@ export function ReasonConfirmDialog({
             onBlur={() => setTouched(true)}
             maxLength={reasonMax}
             showCounter
-            required
+            required={!reasonOptional}
             error={touched ? error : null}
-            help={`Entre 5 e ${reasonMax} caracteres. Vai para a auditoria.`}
+            help={
+              reasonOptional
+                ? `Até ${reasonMax} caracteres. Vai para a auditoria.`
+                : `Entre 5 e ${reasonMax} caracteres. Vai para a auditoria.`
+            }
           />
         ) : null}
         {typedConfirmation ? (

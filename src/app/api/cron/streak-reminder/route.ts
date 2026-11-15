@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getServerEnv } from "@/lib/env";
 import { isAuthorizedCronRequest } from "@/lib/push/cron-auth";
 import {
+  chunkPushResults,
   REMINDER_TTL_SECONDS,
   SEND_TIMEOUT_MS,
   sendStreakReminders,
@@ -17,8 +18,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 /**
  * GET /api/cron/streak-reminder — lembrete diário de sequência (Vercel Cron, 22:00 UTC = 19:00 de Brasília).
  * SR-FE-19: só `Authorization: Bearer <CRON_SECRET>` (SHA-256 + timingSafeEqual; 401 em qualquer outro caso).
- * SR-FE-20: `claim_streak_reminder_targets()` com a secret key (único uso permitido além do ban — contrato §2.2),
- * payload genérico, TTL ~12 h, timeout de 10 s por envio, 404/410 apaga a inscrição.
+ * SR-FE-20: `claim_streak_reminder_targets()` e `record_push_results()` com a secret key (só RPCs — contrato §2.2),
+ * payload genérico, TTL ~12 h, timeout de 10 s por envio, 404/410 apaga a inscrição (no banco, pela RPC).
  * Fora do matcher do proxy (sem redirect). Resposta só com contagens e `Cache-Control: no-store`.
  */
 export const runtime = "nodejs";
@@ -29,6 +30,13 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 function json(body: Record<string, unknown>, status: number) {
   return NextResponse.json(body, { status, headers: NO_STORE });
+}
+
+/** `{ok, failed, purged, gone}` da RPC; formato inesperado vira zeros (o log nunca leva o payload cru). */
+function recordCounts(data: unknown): { ok: number; failed: number; purged: number; gone: number } {
+  const r = data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+  const n = (value: unknown) => (typeof value === "number" && Number.isFinite(value) ? value : 0);
+  return { ok: n(r.ok), failed: n(r.failed), purged: n(r.purged), gone: n(r.gone) };
 }
 
 const EMPTY: ReminderSummary = { targets: 0, sent: 0, removed: 0, failed: 0, skipped: 0 };
@@ -57,12 +65,10 @@ export async function GET(request: NextRequest) {
   const { default: webpush } = await import("web-push");
   const admin = createAdminClient();
 
-  // Escritas de manutenção (apagar 404/410, contar falhas, marcar sucesso) não podem falhar em silêncio: o envio já
-  // aconteceu, então a resposta continua 200, mas a falha é contada e registrada (sem endpoint, chave ou id — SR-FE-27).
+  // O resultado do envio vai numa única RPC (`record_push_results`): a secret key não tem DML em tabela nenhuma
+  // de `public` (O3-DA-03 L1). Se a RPC falhar, o envio já aconteceu: a resposta continua 200, mas a falha é contada
+  // e registrada (sem endpoint, chave ou id — SR-FE-27).
   let bookkeepingFailed = 0;
-  const track = (result: { error: unknown }) => {
-    if (result.error) bookkeepingFailed += 1;
-  };
 
   const deps: ReminderDeps = {
     async claimTargets() {
@@ -92,46 +98,32 @@ export async function GET(request: NextRequest) {
         return { ok: false, statusCode: typeof statusCode === "number" ? statusCode : null };
       }
     },
-    async deleteSubscriptions(ids) {
-      track(
-        await admin
-          .from("push_subscriptions")
-          .delete()
-          .in("id", [...ids]),
-      );
-    },
-    async recordFailures(ids) {
-      const read = await admin
-        .from("push_subscriptions")
-        .select("id, failure_count")
-        .in("id", [...ids]);
-      track(read);
-      const results = await Promise.all(
-        (read.data ?? []).map((row) =>
-          admin
-            .from("push_subscriptions")
-            .update({ failure_count: Math.min(row.failure_count + 1, 1000) })
-            .eq("id", row.id),
-        ),
-      );
-      results.forEach(track);
-    },
-    async recordSuccesses(ids) {
-      track(
-        await admin
-          .from("push_subscriptions")
-          .update({ last_success_at: new Date().toISOString(), failure_count: 0 })
-          .in("id", [...ids]),
-      );
+    async recordResults(results) {
+      for (const batch of chunkPushResults(results)) {
+        let outcome: { data: unknown; error: unknown };
+        try {
+          outcome = await admin.rpc("record_push_results", {
+            p_ok: [...batch.ok],
+            p_failed: [...batch.failed],
+            p_gone: [...batch.gone],
+          });
+        } catch (thrown) {
+          outcome = { data: null, error: thrown ?? "exception" };
+        }
+        if (outcome.error) {
+          bookkeepingFailed += 1;
+          continue;
+        }
+        // Só contagens no log ({ok, failed, purged, gone} = linhas afetadas); nunca ids.
+        console.info("[cron] streak-reminder: record_push_results", recordCounts(outcome.data));
+      }
     },
   };
 
   try {
     const summary = await sendStreakReminders(deps);
     if (bookkeepingFailed > 0) {
-      console.error(
-        `[cron] streak-reminder: ${bookkeepingFailed} escrita(s) em push_subscriptions falharam`,
-      );
+      console.error(`[cron] streak-reminder: record_push_results falhou (${bookkeepingFailed}x)`);
       return json({ ...summary, bookkeepingFailed }, 200);
     }
     return json({ ...summary }, 200);

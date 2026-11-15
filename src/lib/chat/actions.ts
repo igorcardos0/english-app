@@ -13,9 +13,9 @@ import {
 import { createClient } from "@/lib/supabase/server";
 
 import { CHAT_REPORT_TEXT, toDbChatReport } from "./report-reasons";
-import { chatReportSchema, chatUnreadSchema, personIdSchema } from "./schema";
-import { MAX_ROOMS_QUERIED, isUuid } from "./types";
-import { UNREAD_CAP, othersFilter, roomsWithPossibleUnread } from "./unread";
+import { chatReportSchema, peopleSearchSchema, personIdSchema } from "./schema";
+import { isUuid } from "./types";
+import { normalizeUnread } from "./unread";
 
 export type ChatActionResult = { ok: true } | { ok: false; message: string };
 export type ChatReportResult =
@@ -141,53 +141,71 @@ export async function blockPersonAction(input: unknown): Promise<ChatActionResul
   return { ok: true };
 }
 
-export type ChatUnreadResult =
-  { ok: true; total: number; perRoom: Record<string, number> } | { ok: false };
+export type ChatUnreadResult = { ok: true; perRoom: Record<string, number> } | { ok: false };
 
 /**
- * Não lidas deste aparelho (badge do header/trilho, lista e card do Início). Roda no servidor para o cliente
- * Supabase de navegador (supabase-js + Realtime, ~68 KB gzip) só entrar nas rotas de sala. Sem sessão ou com erro
- * → `{ ok: false }` (o badge fica como está; sem redirect numa consulta de fundo).
+ * Não lidas por sala, do servidor (`get_my_chat_rooms().unread_count`, teto 100 = "99+"): badge do header/trilho,
+ * lista e card do Início. Roda no servidor para o cliente Supabase de navegador (supabase-js + Realtime, ~68 KB gzip)
+ * só entrar nas rotas de sala. Sem sessão, conta banida ou erro → `{ ok: false }` (o badge fica como está; sem
+ * redirect numa consulta de fundo). Só salas com não lidas entram no mapa.
  */
-export async function getChatUnreadAction(input: unknown): Promise<ChatUnreadResult> {
+export async function getChatUnreadAction(): Promise<ChatUnreadResult> {
   const user = await getSessionUser();
   if (!user) return { ok: false };
-  const parsed = chatUnreadSchema.safeParse(input);
-  if (!parsed.success) return { ok: false };
   try {
     const supabase = await createClient();
-    const [roomsResult, blocksResult] = await Promise.all([
-      supabase.rpc("get_my_chat_rooms"),
-      supabase.from("blocks").select("blocked_id").eq("blocker_id", user.id).limit(1000),
-    ]);
-    if (roomsResult.error || !Array.isArray(roomsResult.data)) return { ok: false };
-    const rooms = roomsResult.data
-      .filter((row) => isUuid(row.room_id))
-      .map((row) => ({ id: row.room_id, kind: row.kind, lastMessageAt: row.last_message_at }));
-    const blocked = (blocksResult.data ?? []).map((row) => row.blocked_id);
-    const candidates = roomsWithPossibleUnread(rooms, parsed.data.seen, parsed.data.baseline).slice(
-      0,
-      MAX_ROOMS_QUERIED,
-    );
-    const counts = await Promise.all(
-      candidates.map(async ({ room, since }) => {
-        let query = supabase
-          .from("messages")
-          .select("id", { count: "exact", head: true })
-          .eq("room_id", room.id)
-          .is("deleted_at", null)
-          .or(othersFilter(user.id, room.kind === "direct" ? [] : blocked));
-        if (since) query = query.gt("created_at", since);
-        const { count } = await query;
-        return [room.id, Math.min(count ?? 0, UNREAD_CAP)] as const;
-      }),
-    );
-    const perRoom = Object.fromEntries(counts.filter(([, n]) => n > 0));
-    const total = Object.values(perRoom).reduce((sum, n) => sum + n, 0);
-    return { ok: true, total, perRoom };
+    const { data, error } = await supabase.rpc("get_my_chat_rooms");
+    if (error || !Array.isArray(data)) return { ok: false };
+    const perRoom: Record<string, number> = {};
+    for (const row of data) {
+      const count = normalizeUnread(row.unread_count);
+      if (isUuid(row.room_id) && count > 0) perRoom[row.room_id] = count;
+    }
+    return { ok: true, perRoom };
   } catch {
     return { ok: false };
   }
+}
+
+export type PersonSearchHit = { id: string; displayName: string; avatarKey: string };
+export type PeopleSearchResult = { ok: true; people: PersonSearchHit[] } | { ok: false };
+
+/** Resultados por busca ("Nova mensagem privada" — chat.md: até 20). */
+const SEARCH_LIMIT = 20;
+
+/**
+ * "Nova mensagem privada" (chat.md › Iniciar DM): `search_public_profiles` (nome contém o termo, sem acento/caixa;
+ * só id, nome e avatar; sem o próprio aluno, banidos e bloqueios nos dois sentidos — O3-DA-03 L7). Termo de 2 a 40
+ * caracteres validado aqui antes da RPC. Conta banida → /conta-bloqueada.
+ */
+export async function searchPeopleAction(input: unknown): Promise<PeopleSearchResult> {
+  await requireUser();
+  const parsed = peopleSearchSchema.safeParse(input);
+  if (!parsed.success) return { ok: false };
+
+  let rows: { id: string; display_name: string; avatar_key: string }[] = [];
+  let banned = false;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("search_public_profiles", {
+      p_query: parsed.data.query,
+      p_limit: SEARCH_LIMIT,
+    });
+    if (error) {
+      banned = isAccountBanned(error);
+      if (!banned) return { ok: false };
+    }
+    rows = data ?? [];
+  } catch {
+    return { ok: false };
+  }
+  if (banned) await handleAccountBanned();
+  return {
+    ok: true,
+    people: rows
+      .filter((row) => isUuid(row.id))
+      .map((row) => ({ id: row.id, displayName: row.display_name, avatarKey: row.avatar_key })),
+  };
 }
 
 /** Desbloquear: `delete` em `blocks` (RLS do dono). Já desbloqueado = sucesso. */

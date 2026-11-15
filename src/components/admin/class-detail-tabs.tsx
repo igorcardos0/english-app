@@ -75,8 +75,8 @@ export function ClassDetailTabs({ klass, members, classes, weekRank, seasonRank 
     });
   }
 
-  async function moveOne(member: Member, classId: string | null) {
-    const result = await run(() => moveUsersAction({ userIds: [member.id], classId }));
+  async function moveOne(member: Member, classId: string | null, reason: string) {
+    const result = await run(() => moveUsersAction({ userIds: [member.id], classId, reason }));
     if (!result.ok) return false;
     setSingle(null);
     setTarget("");
@@ -261,10 +261,10 @@ export function ClassDetailTabs({ klass, members, classes, weekRank, seasonRank 
         title={single ? `Mover ${single.member.displayName} para outra turma` : "Mover"}
         confirmLabel="Mover"
         confirmVariant="primary"
-        withReason={false}
+        reasonOptional
         loading={pending}
         extraValid={target !== ""}
-        onConfirm={() => (single ? moveOne(single.member, target) : false)}
+        onConfirm={(reason) => (single ? moveOne(single.member, target, reason) : false)}
       >
         <SelectField
           label="Turma de destino"
@@ -282,9 +282,9 @@ export function ClassDetailTabs({ klass, members, classes, weekRank, seasonRank 
         title={single ? `Remover ${single.member.displayName} da ${klass.name}?` : "Remover"}
         description="A pessoa sai do ranking e do chat da turma. O XP dela continua."
         confirmLabel="Remover"
-        withReason={false}
+        reasonOptional
         loading={pending}
-        onConfirm={() => (single ? moveOne(single.member, null) : false)}
+        onConfirm={(reason) => (single ? moveOne(single.member, null, reason) : false)}
       />
     </div>
   );

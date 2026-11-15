@@ -104,7 +104,9 @@ select is((select count(*) from public.blocks), 0::bigint, 'SR-DA-38 bloqueado n
 select is(tests.rowcount($$delete from public.blocks where blocked_id = auth.uid()$$), 0, 'SR-DA-38 bloqueado não apaga o bloqueio (0 linhas)');
 select set_eq($$select id from public.chat_rooms$$, array[tests.general_room()], '§6 aluno sem turma/DM vê só a sala geral');
 select tests.clear_auth();
-select is(tests.sys_count('select count(*) from public.blocks'), 1::bigint, 'SR-DA-38 bloqueio continua existindo');
+-- filtrado pelos ids do teste: o E2E em paralelo deixa bloqueios próprios no banco local (O3-DA-03)
+select is(tests.sys_count(format('select count(*) from public.blocks where blocker_id = %L and blocked_id = %L', tests.uid('A'), tests.uid('BLK'))),
+          1::bigint, 'SR-DA-38 bloqueio continua existindo');
 select tests.authenticate_as('A');
 select is(tests.rowcount($$delete from public.blocks where blocked_id = tests.uid('BLK')$$), 1, 'SR-DA-38 dono desfaz o próprio bloqueio');
 select tests.clear_auth();

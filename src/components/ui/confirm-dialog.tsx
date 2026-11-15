@@ -49,6 +49,7 @@ export function ConfirmDialog({
       onClose={() => {
         if (!loading) onCancel();
       }}
+      role="alertdialog"
       title={title}
       description={description}
       hideCloseButton

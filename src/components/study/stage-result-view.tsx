@@ -240,6 +240,8 @@ export function StageResultView({
           onDone={({ seeAchievements }) => {
             setQueueDone(true);
             if (seeAchievements) router.push("/perfil/conquistas");
+            // Ao fim da fila o foco volta ao título da etapa (a fila abriu antes dele receber o foco).
+            else requestAnimationFrame(() => headingRef.current?.focus());
           }}
         />
       ) : null}

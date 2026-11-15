@@ -1,126 +1,45 @@
-import type { RoomKind } from "./types";
+import type { ChatMessage, RoomKind } from "./types";
 
 /**
- * Não lidas por aparelho (contrato O3-FE-03 §8 item 2: o banco não guarda leitura). Módulo puro de navegador:
- * - "bt-chat-last-seen": `{ [roomId]: ISO }` com o `created_at` da última mensagem vista em cada sala;
- * - "bt-chat-baseline": ISO do 1º uso do chat neste aparelho — salas coletivas nunca abertas contam a partir dele
- *   (não acende "9+" na sala geral no primeiro acesso); DMs nunca abertas contam desde o começo.
- * Toda leitura/escrita em try/catch: sem armazenamento, nada quebra (não lidas = 0).
+ * Não lidas do chat — a fonte é o servidor (O3-DA-03 §D): `get_my_chat_rooms().unread_count` (mensagens visíveis,
+ * não apagadas, de outras pessoas, depois do marco `chat_reads`; teto 100) e `mark_room_read(sala)` ao abrir a sala
+ * e ao ler o que chegou com ela aberta. Módulo puro (servidor e navegador), sem armazenamento local.
  */
-export const LAST_SEEN_STORAGE_KEY = "bt-chat-last-seen";
-export const BASELINE_STORAGE_KEY = "bt-chat-baseline";
-export const UNREAD_CACHE_KEY = "bt-chat-unread";
-/** Cache do total (header, trilho, Início): no mínimo 60 s entre recontagens. */
-export const UNREAD_CACHE_TTL_MS = 60_000;
-/** Evento do navegador disparado quando uma sala é marcada como lida (o badge recalcula). */
-export const UNREAD_CHANGED_EVENT = "bt-chat-unread-changed";
-/** Contagem por sala para no "9+" (consulta `count` limitada). */
-export const UNREAD_CAP = 10;
-const MAX_ROOMS_STORED = 200;
 
-export type SeenMap = Record<string, string>;
+/** Teto da contagem por sala no banco: `100` significa "100 ou mais" e aparece como "99+". */
+export const UNREAD_CAP = 100;
 
-function storage(): Storage | null {
+/** Chaves do modelo antigo (não lidas por aparelho, até a O3-FE-03). Só para limpar o localStorage de quem já usou. */
+export const LEGACY_UNREAD_STORAGE_KEYS = Object.freeze([
+  "bt-chat-last-seen",
+  "bt-chat-baseline",
+  "bt-chat-unread",
+]);
+
+/** Apaga as chaves do modelo antigo (sem armazenamento, não faz nada). */
+export function clearLegacyUnreadStorage(): void {
   try {
-    return typeof window === "undefined" ? null : window.localStorage;
+    if (typeof window === "undefined") return;
+    for (const key of LEGACY_UNREAD_STORAGE_KEYS) window.localStorage.removeItem(key);
   } catch {
-    return null;
+    // sem armazenamento: nada a limpar
   }
 }
 
-export function readSeenMap(): SeenMap {
-  try {
-    const raw = storage()?.getItem(LAST_SEEN_STORAGE_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : {};
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    const map: SeenMap = {};
-    for (const [key, value] of Object.entries(parsed)) {
-      if (typeof value === "string" && !Number.isNaN(Date.parse(value))) map[key] = value;
-    }
-    return map;
-  } catch {
-    return {};
-  }
+/** Contagem da RPC → número exibível (inteiro, 0..UNREAD_CAP). */
+export function normalizeUnread(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return 0;
+  return Math.min(Math.floor(value), UNREAD_CAP);
 }
 
-/** Base do aparelho (grava no 1º uso). */
-export function readBaseline(now: number): string {
-  const fallback = new Date(now).toISOString();
-  try {
-    const store = storage();
-    const raw = store?.getItem(BASELINE_STORAGE_KEY);
-    if (raw && !Number.isNaN(Date.parse(raw))) return raw;
-    store?.setItem(BASELINE_STORAGE_KEY, fallback);
-  } catch {
-    // sem armazenamento: base = agora
-  }
-  return fallback;
-}
-
-/** Marca a sala como lida até `iso` (só avança). Avisa o badge. */
-export function markRoomSeen(roomId: string, iso: string): void {
-  try {
-    const store = storage();
-    if (!store) return;
-    const map = readSeenMap();
-    const previous = map[roomId];
-    if (previous && Date.parse(previous) >= Date.parse(iso)) return;
-    map[roomId] = iso;
-    const entries = Object.entries(map)
-      .sort((a, b) => Date.parse(b[1]) - Date.parse(a[1]))
-      .slice(0, MAX_ROOMS_STORED);
-    store.setItem(LAST_SEEN_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
-    dropRoomFromCache(store, roomId);
-    window.dispatchEvent(new CustomEvent(UNREAD_CHANGED_EVENT, { detail: { roomId } }));
-  } catch {
-    // sem armazenamento: as não lidas deste aparelho ficam zeradas
-  }
-}
-
-/** Tira a sala do total em cache (sem mexer na idade do cache). */
-function dropRoomFromCache(store: Storage, roomId: string): void {
-  const raw = store.getItem(UNREAD_CACHE_KEY);
-  if (!raw) return;
-  const parsed = JSON.parse(raw) as Partial<UnreadSnapshot>;
-  if (!parsed.perRoom || typeof parsed.perRoom !== "object" || !(roomId in parsed.perRoom)) return;
-  const perRoom = { ...parsed.perRoom };
-  delete perRoom[roomId];
-  const total = Object.values(perRoom).reduce((sum, n) => sum + (typeof n === "number" ? n : 0), 0);
-  store.setItem(UNREAD_CACHE_KEY, JSON.stringify({ ...parsed, perRoom, total }));
-}
-
-/** A partir de quando contar não lidas na sala (`null` = desde o começo). */
-export function unreadCutoff(
-  room: { id: string; kind: RoomKind },
-  seen: SeenMap,
-  baseline: string,
-): string | null {
-  return seen[room.id] ?? (room.kind === "direct" ? null : baseline);
-}
-
-/** Salas que podem ter não lidas: a última mensagem é mais nova que o corte. */
-export function roomsWithPossibleUnread<
-  T extends { id: string; kind: RoomKind; lastMessageAt: string | null },
->(rooms: readonly T[], seen: SeenMap, baseline: string): { room: T; since: string | null }[] {
-  const result: { room: T; since: string | null }[] = [];
-  for (const room of rooms) {
-    if (!room.lastMessageAt) continue;
-    const since = unreadCutoff(room, seen, baseline);
-    if (since === null || Date.parse(room.lastMessageAt) > Date.parse(since)) {
-      result.push({ room, since });
-    }
-  }
-  return result;
-}
-
-/** "9+" acima de 9. */
+/** "99+" a partir de 100 (o teto do banco). */
 export function badgeText(count: number): string {
-  return count > 9 ? "9+" : String(count);
+  return count >= UNREAD_CAP ? "99+" : String(count);
 }
 
-/** "3 mensagens não lidas" / "1 mensagem não lida" / "9+ mensagens não lidas" (mesmo texto do Badge visível). */
+/** "3 mensagens não lidas" / "1 mensagem não lida" / "99+ mensagens não lidas" (mesmo texto do Badge visível). */
 export function unreadPhrase(count: number): string {
-  if (count > 9) return "9+ mensagens não lidas";
+  if (count >= UNREAD_CAP) return "99+ mensagens não lidas";
   return count === 1 ? "1 mensagem não lida" : `${count} mensagens não lidas`;
 }
 
@@ -131,40 +50,48 @@ export function chatButtonLabel(count: number): string {
 
 export type UnreadSnapshot = { at: number; total: number; perRoom: Record<string, number> };
 
-export function readUnreadCache(now: number): UnreadSnapshot | null {
-  try {
-    const raw = storage()?.getItem(UNREAD_CACHE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<UnreadSnapshot>;
-    if (
-      typeof parsed.at !== "number" ||
-      typeof parsed.total !== "number" ||
-      !parsed.perRoom ||
-      typeof parsed.perRoom !== "object"
-    ) {
-      return null;
-    }
-    if (now - parsed.at > UNREAD_CACHE_TTL_MS || parsed.at > now) return null;
-    return { at: parsed.at, total: parsed.total, perRoom: parsed.perRoom };
-  } catch {
-    return null;
-  }
+/** Soma das salas (cada uma já limitada a 100). */
+export function totalUnread(perRoom: Readonly<Record<string, number>>): number {
+  return Object.values(perRoom).reduce((sum, n) => sum + n, 0);
 }
 
-export function writeUnreadCache(snapshot: UnreadSnapshot): void {
-  try {
-    storage()?.setItem(UNREAD_CACHE_KEY, JSON.stringify(snapshot));
-  } catch {
-    // ignora
-  }
+/** Mapa sem a sala (aberta ou acabada de ler). Devolve o mesmo objeto quando a sala não está nele. */
+export function withoutRoom(
+  perRoom: Readonly<Record<string, number>>,
+  roomId: string | null,
+): Record<string, number> {
+  if (!roomId || !(roomId in perRoom)) return perRoom as Record<string, number>;
+  const next = { ...perRoom };
+  delete next[roomId];
+  return next;
 }
 
 /**
- * Filtro PostgREST dos remetentes que contam/aparecem para o aluno: não é ele mesmo e não está bloqueado por ele
- * (SR-FE-32). `sender_id` nulo ("usuário removido") conta. Ids passam pela checagem de uuid antes.
+ * Separador "Novas mensagens" na abertura da sala: as `unreadCount` mensagens mais recentes que contam como não
+ * lidas (de outras pessoas, não apagadas, remetente não bloqueado — o mesmo critério da RPC) entre as carregadas.
+ * `count` é o valor do servidor (decide o salto para a 1ª não lida quando passa de 10).
  */
-export function othersFilter(myId: string, blockedIds: readonly string[]): string {
-  const blocked = blockedIds.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
-  const notBlocked = blocked.length > 0 ? `,sender_id.not.in.(${blocked.join(",")})` : "";
-  return `sender_id.is.null,and(sender_id.neq.${myId}${notBlocked})`;
+export function initialUnreadMarker(
+  messages: readonly ChatMessage[],
+  input: { unreadCount: number; myId: string; blockedIds: readonly string[] },
+): { firstId: string; count: number } | null {
+  if (input.unreadCount <= 0) return null;
+  const blocked = new Set(input.blockedIds);
+  const counted = messages.filter(
+    (m) =>
+      m.clientId === undefined &&
+      m.deletedAt === null &&
+      m.senderId !== input.myId &&
+      !(m.senderId !== null && blocked.has(m.senderId)),
+  );
+  const unread = counted.slice(-Math.min(input.unreadCount, counted.length));
+  const first = unread[0];
+  return first ? { firstId: first.id, count: input.unreadCount } : null;
+}
+
+/** Sala no card do Início ("sala geral", "sala da turma", "conversa com Ana"). */
+export function roomPhrase(room: { kind: RoomKind; title: string }): string {
+  if (room.kind === "general") return "sala geral";
+  if (room.kind === "class") return "sala da turma";
+  return `conversa com ${room.title}`;
 }

@@ -30,14 +30,19 @@ grant execute on function tests.audit_n(text, text, text) to authenticated;
 
 -- ================================================================ SR-DA-17: toda admin_* como aluno → FORBIDDEN, sem efeito
 select is((select count(*) from pg_proc where pronamespace = 'public'::regnamespace and proname like 'admin\_%'), 19::bigint, '§8 19 RPCs admin_*');
-select tests.set('audit_total', tests.sys_count('select count(*) from public.audit_log')::text);
+-- auditoria contada só dos atores deste arquivo: o E2E em paralelo grava auditoria no mesmo banco local
+create function tests.audit_mine() returns bigint language sql stable security definer set search_path = '' as $$
+  select count(*) from public.audit_log a where a.actor_id in (select u.id from tests.users u);
+$$;
+grant execute on function tests.audit_mine() to authenticated;
+select tests.set('audit_total', tests.audit_mine()::text);
 select tests.authenticate_as('A');
 select throws_ok(format('select %s(%s)', p.oid::regproc,
                         (select string_agg('null::' || format_type(t, null), ', ' order by o) from unnest(p.proargtypes::oid[]) with ordinality u(t, o))),
                  'P0001', 'FORBIDDEN', 'SR-DA-17 ' || p.proname || ' como aluno → FORBIDDEN')
   from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'admin\_%' order by p.proname;
 select tests.clear_auth();
-select is(tests.sys_count('select count(*) from public.audit_log')::text, tests.get('audit_total'), 'SR-DA-17 nenhuma linha de auditoria/efeito após as recusas');
+select is(tests.audit_mine()::text, tests.get('audit_total'), 'SR-DA-17 nenhuma linha de auditoria/efeito após as recusas');
 select tests.authenticate_anon();
 select throws_ok(format('select %s(%s)', p.oid::regproc,
                         (select string_agg('null::' || format_type(t, null), ', ' order by o) from unnest(p.proargtypes::oid[]) with ordinality u(t, o))),
@@ -126,7 +131,7 @@ select tests.clear_auth();
 select tests.authenticate_as('ADM');
 
 -- ================================================================ admin_list_users (leitura, sem auditoria)
-select tests.set('audit_before_reads', tests.sys_count('select count(*) from public.audit_log')::text);
+select tests.set('audit_before_reads', tests.audit_mine()::text);
 select is((select count(*) from public.admin_list_users(null, 100, 0)), least(100, tests.sys_count('select count(*) from public.profiles')), 'admin_list_users lista pessoas');
 select results_eq($$select id, email, banned from public.admin_list_users('Teste OK', 10, 0)$$, $$select tests.uid('OK'), tests.email('OK'), false$$,
                   'admin_list_users busca por nome e devolve e-mail de auth.users');
@@ -154,7 +159,7 @@ select results_eq($$select reason, completed_games, median_time_ratio from publi
 select throws_ok($$select * from public.admin_list_xp_anomalies(0)$$, 'P0001', 'INVALID_ARGUMENT', 'admin_list_xp_anomalies(0) → INVALID_ARGUMENT');
 select throws_ok($$select * from public.admin_list_xp_anomalies(91)$$, 'P0001', 'INVALID_ARGUMENT', 'admin_list_xp_anomalies(91) → INVALID_ARGUMENT');
 select tests.clear_auth();
-select is(tests.sys_count('select count(*) from public.audit_log')::text, tests.get('audit_before_reads'), '§8 leituras admin (list_users/classes/xp_anomalies) não auditam');
+select is(tests.audit_mine()::text, tests.get('audit_before_reads'), '§8 leituras admin (list_users/classes/xp_anomalies) não auditam');
 select tests.authenticate_as('ADM');
 
 -- ================================================================ mensagens (SR-DA-18/39; item B)

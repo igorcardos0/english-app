@@ -35,15 +35,19 @@ export function PersonActions({ person, classes, rules }: Props) {
   const [role, setRole] = useState<"student" | "admin">(person.role);
   const destinations = classes.filter((c) => c.id !== person.classId);
 
-  async function move(classId: string | null, fromUndo = false): Promise<boolean> {
-    const result = await run(() => moveUsersAction({ userIds: [person.id], classId }));
+  /** `reason` só nas ações do Dialog; o "Desfazer" do Toast vai sem motivo. */
+  async function move(classId: string | null, reason?: string): Promise<boolean> {
+    const fromUndo = reason === undefined;
+    const result = await run(() =>
+      moveUsersAction({ userIds: [person.id], classId, ...(reason ? { reason } : {}) }),
+    );
     if (!result.ok) return false;
     if (fromUndo) {
       toast.show("Ação desfeita.");
       return true;
     }
     const previous = person.classId;
-    const undo = { label: "Desfazer", onClick: () => void move(previous, true) };
+    const undo = { label: "Desfazer", onClick: () => void move(previous) };
     if (classId) {
       const name = classes.find((c) => c.id === classId)?.name ?? "turma";
       toast.show(`${person.name} agora está na ${name}.`, { action: undo });
@@ -96,11 +100,11 @@ export function PersonActions({ person, classes, rules }: Props) {
         title={`Mover ${person.name} para outra turma`}
         confirmLabel="Mover"
         confirmVariant="primary"
-        withReason={false}
+        reasonOptional
         loading={pending}
         extraValid={target !== ""}
-        onConfirm={async () => {
-          const ok = await move(target);
+        onConfirm={async (reason) => {
+          const ok = await move(target, reason);
           if (ok) {
             setDialog(null);
             setTarget("");
@@ -128,10 +132,10 @@ export function PersonActions({ person, classes, rules }: Props) {
         title={`Remover ${person.name} da ${person.className ?? "turma"}?`}
         description="A pessoa sai do ranking e do chat da turma. O XP dela continua."
         confirmLabel="Remover"
-        withReason={false}
+        reasonOptional
         loading={pending}
-        onConfirm={async () => {
-          const ok = await move(null);
+        onConfirm={async (reason) => {
+          const ok = await move(null, reason);
           if (ok) setDialog(null);
           return ok;
         }}
@@ -146,11 +150,11 @@ export function PersonActions({ person, classes, rules }: Props) {
         title={`Mudar o papel de ${person.name}?`}
         confirmLabel="Salvar papel"
         confirmVariant="primary"
-        withReason={false}
+        reasonOptional
         loading={pending}
         extraValid={role !== person.role}
-        onConfirm={async () => {
-          const result = await run(() => setRoleAction({ userId: person.id, role }));
+        onConfirm={async (reason) => {
+          const result = await run(() => setRoleAction({ userId: person.id, role, reason }));
           if (!result.ok) return false;
           setDialog(null);
           toast.show(
@@ -183,12 +187,12 @@ export function PersonActions({ person, classes, rules }: Props) {
         title={`Excluir a conta de ${person.name}?`}
         description='O perfil e o progresso são apagados e as mensagens aparecem como "usuário removido". Não dá para desfazer.'
         confirmLabel="Excluir conta"
-        withReason={false}
+        reasonOptional
         typedConfirmation={{ label: `Digite ${person.name} para confirmar`, expected: person.name }}
         loading={pending}
-        onConfirm={async () => {
+        onConfirm={async (reason) => {
           const result = await run(() =>
-            deleteUserAction({ userId: person.id, confirmName: person.name }),
+            deleteUserAction({ userId: person.id, confirmName: person.name, reason }),
           );
           if (!result.ok) return false;
           setDialog(null);

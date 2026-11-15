@@ -36,6 +36,7 @@ function invalidKey(details: string | null | undefined): string | null {
 /**
  * Salva um Card de Admin › Configurações (`admin_update_settings`, patch parcial; uma seção por vez para que uma
  * mudança não carregue outras). O tutor só liga com `AI_TUTOR_ENABLED` e a chave no servidor (contrato §2.3).
+ * Motivo opcional → `p_reason` (só quando o admin escreve).
  */
 export async function updateSettingsAction(input: unknown): Promise<AdminActionResult> {
   await requireAdmin();
@@ -70,7 +71,10 @@ export async function updateSettingsAction(input: unknown): Promise<AdminActionR
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.rpc("admin_update_settings", { p_patch: patch });
+    const { error } = await supabase.rpc("admin_update_settings", {
+      p_patch: patch,
+      ...(data.reason ? { p_reason: data.reason } : {}),
+    });
     if (error) {
       const failure = failFromDb(error);
       const key = failure.code === "SETTINGS_INVALID" ? invalidKey(error.details) : null;

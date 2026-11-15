@@ -15,7 +15,7 @@ Um aviso por dia, às **19:00 de Brasília**, para quem tem sequência ≥ 1, jo
 | Telas | Configurações › Notificações (`src/components/push/reminder-setting.tsx`), onboarding passo 6 (`src/components/onboarding/onboarding-flow.tsx`) | Switch "Lembrete diário"; prompt "Ativar lembrete" / "Agora não" |
 | Sair | `src/components/settings/session-items.tsx` | "Sair" e "Sair de todos os dispositivos" desinscrevem **este aparelho** e apagam a linha antes do `signOut` (teto de 2,5 s; o logout nunca trava) |
 | Service worker | `public/sw.js` | `push`: JSON com try/catch → `showNotification` (ícone `/brand/pwa/icon-192.png`, `tag: "streak-reminder"`, `data.url`); `notificationclick`: só caminho interno, foca a janela do app ou abre `/inicio` |
-| Envio diário | `src/app/api/cron/streak-reminder/route.ts` + `src/lib/push/reminder.ts`, `cron-auth.ts` | Bearer `CRON_SECRET` em tempo constante → `claim_streak_reminder_targets()` → `web-push` (TTL 12 h, timeout 10 s, 10 em paralelo) → 404/410 apaga, outra falha `failure_count + 1`, sucesso zera |
+| Envio diário | `src/app/api/cron/streak-reminder/route.ts` + `src/lib/push/reminder.ts`, `cron-auth.ts` | Bearer `CRON_SECRET` em tempo constante → `claim_streak_reminder_targets()` → `web-push` (TTL 12 h, timeout 10 s, 10 em paralelo) → **uma** chamada `record_push_results(p_ok, p_failed, p_gone)` no fim (404/410 apaga, outra falha `failure_count + 1` e expurgo com ≥ 5, sucesso zera; O3-FE-04) |
 | Agenda | `vercel.json` › `crons` | `"0 22 * * *"` (22:00 UTC = 19:00 de Brasília; Brasília não tem horário de verão) |
 
 Allow-list de endpoints (igual ao CHECK do banco): `https://fcm.googleapis.com/…`, `https://updates.push.services.mozilla.com/…`,
@@ -66,16 +66,15 @@ Push na web do iOS só funciona com o **app instalado na Tela de Início** (iOS 
 
    Só entra quem tem `streaks.current ≥ 1`, `last_active_date = ontem` (Brasília) e inscrição com `failure_count < 5`; uma 2ª chamada no mesmo dia
    devolve 0 alvos (`streak_reminders`).
-4. Testes automatizados: `pnpm exec vitest run src/app/api/cron src/lib/push` (inscrição fake + `web-push` simulado: 401, 200, 410 → apaga,
-   falha → `failure_count + 1`, payload sem dado pessoal, `timingSafeEqual`) e `tests/e2e/social.spec.ts` › "lembrete diário" (Chromium com o
+4. Testes automatizados: `pnpm exec vitest run src/app/api/cron src/lib/push` (cliente admin fake só com RPC + `web-push` simulado: 401, 200,
+   410/404 → `p_gone`, outra falha → `p_failed`, sucesso → `p_ok`, **uma** chamada a `record_push_results`, nenhum `from()` em tabela,
+   `bookkeepingFailed` só com erro da RPC, payload sem dado pessoal, `timingSafeEqual`) e `tests/e2e/push.spec.ts` (lead-qa; Chromium com o
    serviço de push simulado no navegador: abrir não pede permissão; ativar grava 1 linha; desativar e "Sair" apagam).
 
-## 5. Limitação conhecida (pendência do banco)
+## 5. Manutenção das inscrições (resolvido na O3-FE-04)
 
-No Supabase local de 2026-11-01 a `service_role` **não tem** SELECT/UPDATE/DELETE em `public.push_subscriptions` (nem em nenhuma tabela de
-`public`; `information_schema.role_table_grants` só lista REFERENCES/TRIGGER/TRUNCATE). O `claim_streak_reminder_targets()` funciona
-(`SECURITY DEFINER`), então o envio acontece; mas as escritas de manutenção (apagar 404/410, `failure_count + 1`, `last_success_at`) são
-recusadas com `42501`. A rota **não esconde** isso: responde `200` com `bookkeepingFailed: <n>` e registra uma linha de log sem endpoint, chave
-ou id. Correção pedida ao lead-dados: uma RPC `SECURITY DEFINER` executável só por `service_role` (ex.: `record_push_results(p_ok uuid[],
-p_failed uuid[], p_gone uuid[])`) — ou, no mínimo, `GRANT SELECT (id, failure_count), UPDATE (failure_count, last_success_at), DELETE ON
-public.push_subscriptions TO service_role`. Até lá, inscrições mortas continuam recebendo tentativa diária (sem custo, mas sem limpeza).
+A `service_role` não tem (de propósito, O3-DA-03 L1) nenhum privilégio de tabela em `public`: a rota só chama RPCs. O resultado do envio vai numa
+única chamada `record_push_results(p_ok uuid[], p_failed uuid[], p_gone uuid[])` (`SECURITY DEFINER`, só `service_role`; precedência
+`gone > failed > ok`; teto de 10.000 ids somados — com o teto de 5.000 alvos por execução sempre cabe numa chamada, e `chunkPushResults` divide
+se o teto mudar). O log registra só as contagens `{ok, failed, purged, gone}`. `bookkeepingFailed` aparece na resposta (`200`) **só** quando a RPC
+falha (erro ou exceção de rede), com uma linha de log sem endpoint, chave ou id.

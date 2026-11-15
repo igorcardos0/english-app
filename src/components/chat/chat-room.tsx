@@ -8,7 +8,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -29,7 +28,7 @@ import {
   catchUpSince,
   confirmOptimistic,
   mergeMessages,
-  newestPersisted,
+  newClientId,
   oldestPersisted,
   olderPageResult,
   removeLocal,
@@ -42,6 +41,7 @@ import {
   secondsUntil,
   SEND_ERROR_TEXT,
 } from "@/lib/chat/send-errors";
+import { deliverMessage } from "@/lib/chat/send";
 import { buildTimeline } from "@/lib/chat/timeline";
 import {
   CHAT_TEXT,
@@ -53,7 +53,7 @@ import {
   type PublicProfile,
   type RoomKind,
 } from "@/lib/chat/types";
-import { markRoomSeen, readSeenMap } from "@/lib/chat/unread";
+import { initialUnreadMarker } from "@/lib/chat/unread";
 import { chatSuspendedMessage } from "@/lib/errors";
 import { markCelebrated, wasCelebrated } from "@/lib/progress/celebrated";
 import { createClient } from "@/lib/supabase/client";
@@ -63,6 +63,7 @@ import { ChatBubble, type BubbleAuthor } from "./chat-bubble";
 import { ChatComposer, type ChatComposerHandle } from "./chat-composer";
 import { EnglishOnlyNotice } from "./english-only-notice";
 import { ReportSheet, type ReportTarget } from "./report-sheet";
+import { useMarkRoomRead } from "./use-mark-room-read";
 import { useRoomChannel } from "./use-room-channel";
 
 export type ChatRoomProps = {
@@ -76,6 +77,8 @@ export type ChatRoomProps = {
   blockedIds: string[];
   moderation: { suspendedUntil: string | null; reason: string | null };
   fastTalker: { messagesSent: number; unlocked: boolean };
+  /** Não lidas da sala no servidor ao abrir (0..100): separador "Novas mensagens" e salto para a 1ª não lida. */
+  unreadCount: number;
   /** Texto do vazio (chat.md › Estados). */
   emptyText: string;
 };
@@ -95,27 +98,6 @@ const ANNOUNCE_EVERY_MS = 5000;
 const NEAR_BOTTOM_PX = 96;
 const JUMP_TO_UNREAD_FROM = 10;
 
-const noopSubscribe = () => () => {};
-
-/** Marcador de não lidas por sala, calculado uma vez por abertura (antes de a sala ser marcada como lida). */
-const unreadMarkers = new Map<string, { firstId: string; count: number } | null>();
-
-function unreadMarkerFor(
-  roomId: string,
-  initial: readonly ChatMessage[],
-  myId: string,
-): { firstId: string; count: number } | null {
-  if (!unreadMarkers.has(roomId)) {
-    const seenAt = readSeenMap()[roomId];
-    const unread = seenAt
-      ? initial.filter((m) => m.senderId !== myId && Date.parse(m.createdAt) > Date.parse(seenAt))
-      : [];
-    const first = unread[0];
-    unreadMarkers.set(roomId, first ? { firstId: first.id, count: unread.length } : null);
-  }
-  return unreadMarkers.get(roomId) ?? null;
-}
-
 function suspendedText(until: string | null, reason: string | null): string {
   const base = chatSuspendedMessage(until);
   return reason ? `${base} Motivo: ${reason}` : base;
@@ -124,12 +106,6 @@ function suspendedText(until: string | null, reason: string | null): string {
 function names(list: readonly string[]): string {
   if (list.length <= 1) return list[0] ?? "";
   return `${list.slice(0, -1).join(", ")} e ${list.at(-1)}`;
-}
-
-function newId(): string {
-  return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 /**
@@ -147,6 +123,7 @@ export function ChatRoom({
   blockedIds: initialBlocked,
   moderation,
   fastTalker,
+  unreadCount,
   emptyText,
 }: ChatRoomProps) {
   const router = useRouter();
@@ -250,15 +227,9 @@ export function ChatRoom({
   );
 
   // ---------------------------------------------------------------------------------------------
-  // Leitura (não lidas por aparelho) e anúncios
+  // Leitura (servidor: `mark_room_read` ao abrir e ao ler o que chega) e anúncios
   // ---------------------------------------------------------------------------------------------
-  const markSeen = useCallback(
-    (list: readonly ChatMessage[]) => {
-      const newest = newestPersisted(list);
-      if (newest) markRoomSeen(room.id, newest.createdAt);
-    },
-    [room.id],
-  );
+  const markRead = useMarkRoomRead(supabase, room.id);
 
   const flushAnnouncements = useCallback(() => {
     announceTimer.current = null;
@@ -310,18 +281,16 @@ export function ChatRoom({
     else el.scrollTop = el.scrollHeight - action.height + action.top;
   }, [messages, scrollToBottom]);
 
-  // Separador "Novas mensagens": lido do aparelho na abertura (fixo enquanto a sala está aberta).
-  const marker = useSyncExternalStore(
-    noopSubscribe,
-    () => unreadMarkerFor(room.id, initialMessages, me.id),
-    () => null,
+  // Separador "Novas mensagens": não lidas do servidor na abertura (fixo enquanto a sala está aberta; mesmo valor no
+  // SSR e na hidratação, porque vem das props).
+  const [marker] = useState(() =>
+    initialUnreadMarker(initialMessages, { unreadCount, myId: me.id, blockedIds: initialBlocked }),
   );
   const unreadFromId = marker?.firstId ?? null;
-  useEffect(() => () => void unreadMarkers.delete(room.id), [room.id]);
 
-  // Abertura: fim da conversa, ou a 1ª não lida quando há mais de 10.
+  // Abertura: fim da conversa, ou a 1ª não lida quando há mais de 10. (A leitura no servidor é do `useMarkRoomRead`.)
   useLayoutEffect(() => {
-    const opening = unreadMarkerFor(room.id, initialMessages, me.id);
+    const opening = marker;
     const el = scrollerRef.current;
     if (el) {
       const target =
@@ -335,7 +304,6 @@ export function ChatRoom({
         el.scrollTop = el.scrollHeight;
       }
     }
-    markSeen(initialMessages);
     // Foco inicial no h1 (não no composer: não abre o teclado sozinho no mobile).
     headingRef.current?.focus({ preventScroll: true });
     // Só na abertura da sala.
@@ -348,7 +316,7 @@ export function ChatRoom({
     nearBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
     if (nearBottom.current && pendingBelow > 0) {
       setPendingBelow(0);
-      markSeen(messages);
+      markRead();
     }
   }
 
@@ -375,12 +343,9 @@ export function ChatRoom({
         (m) => m.senderId !== me.id && !(m.senderId && blocked.has(m.senderId) && !isDirect),
       );
       if (fromOthers.length === 0) return;
-      const newest = fromOthers.reduce((a, b) =>
-        Date.parse(b.createdAt) > Date.parse(a.createdAt) ? b : a,
-      );
       if (nearBottom.current) {
         pendingScroll.current = { type: "bottom" };
-        markRoomSeen(room.id, newest.createdAt);
+        markRead();
       } else {
         setPendingBelow((n) => n + fromOthers.length);
       }
@@ -391,7 +356,7 @@ export function ChatRoom({
         }
       }
     },
-    [announce, blocked, ensureProfiles, isDirect, me.id, profiles, room.id],
+    [announce, blocked, ensureProfiles, isDirect, markRead, me.id, profiles],
   );
 
   const catchUp = useCallback(async () => {
@@ -513,26 +478,23 @@ export function ChatRoom({
 
   const deliver = useCallback(
     async (clientId: string, body: string) => {
-      let result: { data: unknown; error: { code?: string; message?: string } | null };
-      try {
-        result = await supabase
-          .from("messages")
-          .insert({ room_id: room.id, body })
-          .select(MESSAGE_COLUMNS)
-          .single();
-      } catch (thrown) {
-        result = { data: null, error: { code: "", message: String(thrown) } };
-      }
-      const { data, error } = result;
-      if (!error && data) {
-        const saved = fromRow(data as MessageRow);
+      // `client_id` repetido em todo reenvio: o banco ignora o INSERT de uma mensagem já gravada (reenvio idempotente).
+      const result = await deliverMessage(supabase, {
+        roomId: room.id,
+        body,
+        clientId,
+        senderId: me.id,
+      });
+      if (result.ok) {
+        const saved = result.message;
         knownIds.current.add(saved.id);
         setMessages((current) => confirmOptimistic(current, clientId, saved));
-        markRoomSeen(room.id, saved.createdAt);
+        // Cada bolha confirma uma vez só (no reenvio, a 1ª tentativa gravou mas a resposta se perdeu): conta 1.
         sentCount.current += 1;
         void checkFastTalker();
         return;
       }
+      const { error } = result;
       const failure = classifySendError(error, Date.now());
       if (failure.kind === "network") {
         setMessages((current) => setLocalStatus(current, clientId, "failed"));
@@ -573,13 +535,13 @@ export function ChatRoom({
           break;
       }
     },
-    [checkFastTalker, loadSuspension, room.id, router, supabase],
+    [checkFastTalker, loadSuspension, me.id, room.id, router, supabase],
   );
 
   const send = useCallback(
     (body: string) => {
       setAlert(null);
-      const clientId = newId();
+      const clientId = newClientId();
       pendingScroll.current = { type: "bottom" };
       setMessages((current) =>
         addOptimistic(current, {
@@ -951,7 +913,7 @@ export function ChatRoom({
             className="absolute bottom-3 left-1/2 z-(--bt-z-raised) -translate-x-1/2"
             onClick={() => {
               scrollToBottom();
-              markSeen(messages);
+              markRead();
             }}
           >
             {`${pendingBelow} ${pendingBelow === 1 ? "nova" : "novas"}`}

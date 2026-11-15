@@ -7,8 +7,12 @@ const {
   countWholeWord,
   createClassSchema,
   deleteMessageSchema,
+  deleteUserSchema,
   moveUsersSchema,
+  optionalReasonSchema,
+  regenerateInviteCodeSchema,
   resolveReportsSchema,
+  setPublishedSchema,
   setRoleSchema,
   settingsPatchSchema,
   suspendUserSchema,
@@ -41,11 +45,53 @@ describe("reason (5..300)", () => {
   });
 });
 
+describe("optional reason (p_reason default null)", () => {
+  it("treats missing, empty and blank as no reason", () => {
+    expect(optionalReasonSchema.parse(undefined)).toBeUndefined();
+    expect(optionalReasonSchema.parse("")).toBeUndefined();
+    expect(optionalReasonSchema.parse("   ")).toBeUndefined();
+    expect(optionalReasonSchema.parse("  Troca de turno ")).toBe("Troca de turno");
+  });
+  it("refuses 1..4 and > 300 characters with the PT messages", () => {
+    for (const text of ["a", "abcd", "  ab  "]) {
+      expect(optionalReasonSchema.safeParse(text).error?.issues[0]?.message).toBe(
+        "Use pelo menos 5 caracteres.",
+      );
+    }
+    expect(optionalReasonSchema.safeParse("x".repeat(300)).success).toBe(true);
+    expect(optionalReasonSchema.safeParse("x".repeat(301)).error?.issues[0]?.message).toBe(
+      "Use no máximo 300 caracteres.",
+    );
+  });
+  it.each([
+    ["setRole", setRoleSchema, { userId: ID, role: "admin" }],
+    ["moveUsers", moveUsersSchema, { userIds: [ID], classId: null }],
+    ["regenerateInviteCode", regenerateInviteCodeSchema, { classId: ID }],
+    ["setPublished", setPublishedSchema, { entity: "word", id: ID, published: true }],
+    ["deleteUser", deleteUserSchema, { userId: ID, confirmName: "Ana" }],
+    [
+      "settings.season",
+      settingsPatchSchema,
+      { section: "season", seasonStart: "2026-10-01", seasonEnd: "2026-12-31" },
+    ],
+    ["settings.goal", settingsPatchSchema, { section: "goal", defaultDailyGoal: 5 }],
+    ["settings.chat", settingsPatchSchema, { section: "chat", perMinute: 10, perDay: 100 }],
+    ["settings.tutor", settingsPatchSchema, { section: "tutor", enabled: false }],
+  ])("%s accepts an optional reason", (_name, schema, input) => {
+    expect(schema.safeParse(input).success).toBe(true);
+    expect(schema.safeParse({ ...input, reason: "" }).success).toBe(true);
+    const parsed = schema.safeParse({ ...input, reason: " Motivo válido " });
+    expect((parsed.data as { reason?: string } | undefined)?.reason).toBe("Motivo válido");
+    expect(schema.safeParse({ ...input, reason: "abc" }).success).toBe(false);
+    expect(schema.safeParse({ ...input, reason: "x".repeat(301) }).success).toBe(false);
+  });
+});
+
 describe(".strict(): unknown keys are refused", () => {
   it.each([
     ["setRole", setRoleSchema, { userId: ID, role: "admin", extra: 1 }],
     ["ban", banUserSchema, { userId: ID, reason: "motivo ok", role: "admin" }],
-    ["moveUsers", moveUsersSchema, { userIds: [ID], classId: null, reason: "x" }],
+    ["moveUsers", moveUsersSchema, { userIds: [ID], classId: null, extra: "x" }],
     [
       "createClass",
       createClassSchema,

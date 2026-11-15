@@ -352,6 +352,8 @@ export function ResultPanel({
           onDone={({ seeAchievements }) => {
             setCelebrationsDone(true);
             if (seeAchievements) go("/perfil/conquistas");
+            // O Dialog abriu antes do foco ir para o título; ao fim da fila o foco volta ao painel.
+            else requestAnimationFrame(() => headingRef.current?.focus());
           }}
         />
       ) : null}

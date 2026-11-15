@@ -4,15 +4,20 @@ import { createClient } from "@/lib/supabase/server";
 
 import { currentWeekBounds } from "../format";
 import {
-  matchesPeopleFilters,
-  paginate,
-  PEOPLE_RPC_PAGE,
-  PEOPLE_SCAN_LIMIT,
-  sortByLastAccess,
+  activePeopleFilterCount,
+  PEOPLE_PAGE_SIZE,
   type PeopleFilters,
+  type PeopleOrder,
   type PersonRow,
 } from "../people-query";
 import { loadXpByUser, type Supabase } from "./shared";
+
+/** `ordem` da URL → `p_order` de `admin_list_users`. */
+const RPC_ORDER: Record<PeopleOrder, "last_sign_in" | "display_name" | "created_at"> = {
+  last_access: "last_sign_in",
+  name: "display_name",
+  created: "created_at",
+};
 
 function toPersonRow(row: {
   id: string;
@@ -48,24 +53,45 @@ function toPersonRow(row: {
   };
 }
 
-/** Varre `admin_list_users` (páginas de 100) até o teto. `truncated` = havia mais que o teto. */
-async function scanPeople(
+/**
+ * Argumentos de `admin_list_users` para a lista: busca só quando há termo; turma OU "sem turma" (nunca os dois —
+ * a RPC recusa com INVALID_ARGUMENT); filtros e ordem aplicados no banco.
+ */
+function listArgs(filters: PeopleFilters, limit: number, offset: number) {
+  const { classFilter } = filters;
+  return {
+    ...(filters.q ? { p_search: filters.q } : {}),
+    p_limit: limit,
+    p_offset: offset,
+    ...(filters.role ? { p_role: filters.role } : {}),
+    ...(filters.status ? { p_status: filters.status } : {}),
+    ...(classFilter.kind === "class"
+      ? { p_class_id: classFilter.id }
+      : classFilter.kind === "none"
+        ? { p_no_class: true }
+        : {}),
+    p_order: RPC_ORDER[filters.order ?? "last_access"],
+  };
+}
+
+/**
+ * Uma chamada de `admin_list_users`: linhas + `total_count` da 1ª linha (bigint → number; 0 linhas = sem total).
+ * Sem `total_count` legível, o total mínimo conhecido (offset + linhas) evita NaN na paginação.
+ */
+async function fetchPeople(
   supabase: Supabase,
-  search: string,
-): Promise<{ rows: PersonRow[]; truncated: boolean } | { error: true }> {
-  const rows: PersonRow[] = [];
-  for (let offset = 0; offset < PEOPLE_SCAN_LIMIT; offset += PEOPLE_RPC_PAGE) {
-    const { data, error } = await supabase.rpc("admin_list_users", {
-      ...(search ? { p_search: search } : {}),
-      p_limit: PEOPLE_RPC_PAGE,
-      p_offset: offset,
-    });
-    if (error) return { error: true };
-    const page = (data ?? []).map(toPersonRow);
-    rows.push(...page);
-    if (page.length < PEOPLE_RPC_PAGE) return { rows, truncated: false };
-  }
-  return { rows, truncated: true };
+  args: ReturnType<typeof listArgs>,
+): Promise<{ rows: PersonRow[]; total: number | null } | null> {
+  const { data, error } = await supabase.rpc("admin_list_users", args);
+  if (error) return null;
+  const raw = data ?? [];
+  const first = raw[0];
+  if (!first) return { rows: [], total: null };
+  const total = Number(first.total_count);
+  return {
+    rows: raw.map(toPersonRow),
+    total: Number.isFinite(total) && total >= 0 ? total : args.p_offset + raw.length,
+  };
 }
 
 export type PeoplePage = {
@@ -73,31 +99,54 @@ export type PeoplePage = {
   page: number;
   pageCount: number;
   total: number;
-  truncated: boolean;
-  /** Banco sem nenhuma pessoa (vazio "real", não de filtro). */
+  /** Banco sem nenhuma pessoa (vazio "real", não de busca/filtro). */
   emptyDatabase: boolean;
 };
 
+/**
+ * Uma página de Admin › Pessoas: 1 chamada a `admin_list_users`. Página além do fim (0 linhas e página > 1): 1
+ * chamada para descobrir o total e 1 para a última página — no máximo 3 no total, sem laço.
+ */
 export async function listPeople(filters: PeopleFilters): Promise<PeoplePage | null> {
   const supabase = await createClient();
-  const scanned = await scanPeople(supabase, filters.q);
-  if ("error" in scanned) return null;
-  const filtered = sortByLastAccess(
-    scanned.rows.filter((row) => matchesPeopleFilters(row, filters)),
+  let page = filters.page;
+  let result = await fetchPeople(
+    supabase,
+    listArgs(filters, PEOPLE_PAGE_SIZE, (page - 1) * PEOPLE_PAGE_SIZE),
   );
-  const page = paginate(filtered, filters.page);
+  if (!result) return null;
+  let total = result.total ?? 0;
+
+  if (result.rows.length === 0 && page > 1) {
+    const probe = await fetchPeople(supabase, listArgs(filters, 1, 0));
+    if (!probe) return null;
+    total = probe.total ?? 0;
+    page = Math.max(1, Math.ceil(total / PEOPLE_PAGE_SIZE));
+    if (total > 0) {
+      result = await fetchPeople(
+        supabase,
+        listArgs(filters, PEOPLE_PAGE_SIZE, (page - 1) * PEOPLE_PAGE_SIZE),
+      );
+      if (!result) return null;
+      if (result.total !== null) total = result.total;
+    } else {
+      result = { rows: [], total: 0 };
+    }
+  }
+
   const week = currentWeekBounds();
   const xp = await loadXpByUser(
     supabase,
-    page.items.map((row) => row.id),
+    result.rows.map((row) => row.id),
     week.start,
     week.end,
   );
   return {
-    ...page,
-    items: page.items.map((row) => ({ ...row, weekXp: xp.get(row.id) ?? 0 })),
-    truncated: scanned.truncated,
-    emptyDatabase: scanned.rows.length === 0 && filters.q === "",
+    items: result.rows.map((row) => ({ ...row, weekXp: xp.get(row.id) ?? 0 })),
+    page,
+    pageCount: Math.max(1, Math.ceil(total / PEOPLE_PAGE_SIZE)),
+    total,
+    emptyDatabase: total === 0 && filters.q === "" && activePeopleFilterCount(filters) === 0,
   };
 }
 
@@ -122,22 +171,15 @@ export function levelForXp(xp: number): number {
   return level;
 }
 
-/** Linha de `admin_list_users` de uma pessoa: busca pelo nome (1 chamada) e, sem achar, varre. */
+/**
+ * Linha de `admin_list_users` de uma pessoa: 1 chamada com o UUID completo como busca (igualdade no banco).
+ * Confere o id devolvido antes de usar.
+ */
 async function findPersonRow(supabase: Supabase, id: string): Promise<PersonRow | null | "error"> {
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select("display_name")
-    .eq("id", id)
-    .maybeSingle();
+  const { data, error } = await supabase.rpc("admin_list_users", { p_search: id, p_limit: 1 });
   if (error) return "error";
-  if (!profile) return null;
-  const byName = await scanPeople(supabase, profile.display_name);
-  if ("error" in byName) return "error";
-  const hit = byName.rows.find((row) => row.id === id);
-  if (hit) return hit;
-  const all = await scanPeople(supabase, "");
-  if ("error" in all) return "error";
-  return all.rows.find((row) => row.id === id) ?? null;
+  const row = data?.[0];
+  return row && row.id.toLowerCase() === id.toLowerCase() ? toPersonRow(row) : null;
 }
 
 export async function getPersonDetail(id: string): Promise<PersonDetail | null | "error"> {

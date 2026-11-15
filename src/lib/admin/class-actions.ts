@@ -10,7 +10,7 @@ import {
   UNEXPECTED_FAILURE,
   type AdminActionResult,
 } from "./action-core";
-import { classIdSchema, createClassSchema, updateClassSchema } from "./schemas";
+import { createClassSchema, regenerateInviteCodeSchema, updateClassSchema } from "./schemas";
 
 export type AdminClassDto = { id: string; name: string; inviteCode: string };
 
@@ -80,17 +80,19 @@ export async function updateClassAction(input: unknown): Promise<AdminActionResu
   }
 }
 
-/** Gerar novo código (`admin_regenerate_invite_code`; o antigo para de valer). Sem motivo (contrato §5). */
+/** Gerar novo código (`admin_regenerate_invite_code`; o antigo para de valer). Motivo opcional → `p_reason`. */
 export async function regenerateInviteCodeAction(
   input: unknown,
 ): Promise<AdminActionResult<{ inviteCode: string }>> {
   await requireAdmin();
-  const parsed = classIdSchema.safeParse(input);
+  const parsed = regenerateInviteCodeSchema.safeParse(input);
   if (!parsed.success) return failFromZod(parsed.error);
+  const { classId, reason } = parsed.data;
   try {
     const supabase = await createClient();
     const { data, error } = await supabase.rpc("admin_regenerate_invite_code", {
-      p_class_id: parsed.data.classId,
+      p_class_id: classId,
+      ...(reason ? { p_reason: reason } : {}),
     });
     if (error) return failFromDb(error);
     if (typeof data !== "string") return UNEXPECTED_FAILURE;

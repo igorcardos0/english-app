@@ -23,6 +23,13 @@ describe("reasonError (5..300)", () => {
     expect(reasonError("x".repeat(301))).toBe("Use no máximo 300 caracteres.");
     expect(reasonError("x".repeat(201), 200)).toBe("Use no máximo 200 caracteres.");
   });
+  it("optional: empty is valid, text keeps the 5..max range", () => {
+    expect(reasonError("", 300, true)).toBeNull();
+    expect(reasonError("   ", 300, true)).toBeNull();
+    expect(reasonError("abcd", 300, true)).toBe("Use pelo menos 5 caracteres.");
+    expect(reasonError("abcde", 300, true)).toBeNull();
+    expect(reasonError("x".repeat(301), 300, true)).toBe("Use no máximo 300 caracteres.");
+  });
 });
 
 describe("ReasonConfirmDialog", () => {
@@ -37,7 +44,7 @@ describe("ReasonConfirmDialog", () => {
         confirmLabel="Banir"
       />,
     );
-    expect(screen.getByRole("dialog", { name: "Banir Ana?" })).toBeInTheDocument();
+    expect(screen.getByRole("alertdialog", { name: "Banir Ana?" })).toBeInTheDocument();
     const field = screen.getByRole("textbox", { name: "Motivo" });
     fireEvent.change(field, { target: { value: "abc" } });
     fireEvent.click(screen.getByRole("button", { name: "Banir" }));
@@ -83,6 +90,36 @@ describe("ReasonConfirmDialog", () => {
     expect(screen.queryByRole("textbox", { name: "Motivo" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Mover" }));
     await waitFor(() => expect(onConfirm).toHaveBeenCalledWith(""));
+  });
+
+  it("optional reason: confirms empty, validates when filled and sends it trimmed", async () => {
+    const onConfirm = vi.fn(async () => false);
+    render(
+      <ReasonConfirmDialog
+        open
+        reasonOptional
+        onCancel={() => {}}
+        onConfirm={onConfirm}
+        title="Mover Ana para outra turma"
+        confirmLabel="Mover"
+        confirmVariant="primary"
+      />,
+    );
+    const field = screen.getByRole("textbox", { name: "Motivo (opcional)" });
+    expect(field).not.toBeRequired();
+    expect(screen.getByText("Até 300 caracteres. Vai para a auditoria.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Mover" }));
+    await waitFor(() => expect(onConfirm).toHaveBeenLastCalledWith(""));
+
+    fireEvent.change(field, { target: { value: "abc" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mover" }));
+    expect(await screen.findByText("Use pelo menos 5 caracteres.")).toBeInTheDocument();
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(field, { target: { value: "  Trocou de turno " } });
+    fireEvent.click(screen.getByRole("button", { name: "Mover" }));
+    await waitFor(() => expect(onConfirm).toHaveBeenLastCalledWith("Trocou de turno"));
   });
 
   it("requires the typed confirmation to match exactly", () => {

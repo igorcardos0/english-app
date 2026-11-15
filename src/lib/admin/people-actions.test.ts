@@ -185,3 +185,41 @@ describe("other people actions", () => {
     });
   });
 });
+
+describe("optional reason (p_reason) — admin_set_role, admin_move_users, admin_delete_user", () => {
+  it("sends p_reason (trimmed) only when the admin writes a reason", async () => {
+    await actions.setRoleAction({ userId: USER, role: "admin", reason: "  Nova monitora  " });
+    await actions.moveUsersAction({ userIds: [USER], classId: null, reason: "Trocou de turno" });
+    await actions.deleteUserAction({
+      userId: USER,
+      confirmName: "Ana Clara",
+      reason: "Pedido da família",
+    });
+    expect(mocks.rpc.mock.calls).toEqual([
+      ["admin_set_role", { p_user_id: USER, p_role: "admin", p_reason: "Nova monitora" }],
+      ["admin_move_users", { p_user_ids: [USER], p_class_id: null, p_reason: "Trocou de turno" }],
+      ["admin_delete_user", { p_user_id: USER, p_reason: "Pedido da família" }],
+    ]);
+  });
+
+  it("omits the key when the reason is missing, empty or blank", async () => {
+    await actions.setRoleAction({ userId: USER, role: "student" });
+    await actions.moveUsersAction({ userIds: [USER], classId: USER, reason: "" });
+    await actions.deleteUserAction({ userId: USER, confirmName: "Ana Clara", reason: "   " });
+    expect(mocks.rpc.mock.calls).toEqual([
+      ["admin_set_role", { p_user_id: USER, p_role: "student" }],
+      ["admin_move_users", { p_user_ids: [USER], p_class_id: USER }],
+      ["admin_delete_user", { p_user_id: USER }],
+    ]);
+  });
+
+  it("refuses a 1–4 character reason before any effect", async () => {
+    const result = await actions.setRoleAction({ userId: USER, role: "admin", reason: "abc" });
+    expect(result).toMatchObject({
+      ok: false,
+      message: "Use pelo menos 5 caracteres.",
+      field: "reason",
+    });
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+});

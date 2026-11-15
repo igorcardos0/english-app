@@ -17,8 +17,11 @@ Plano: `docs/techlead/PLANO.md` v1.2 — aprovado em 2026-10-29; **execução au
 | — | techlead | 1 | Verificação na raiz: `pnpm verify` 0, pgTAP 1388 PASS. Commit local `5fad1a8` | — |
 | O2-FE-02 | lead-frontend | 2 | Aprovado com ressalvas (749 testes, 12 jogos × 3 etapas ok, axe 0, Lighthouse cruzadas 100) | relatorios/O2-FE-02-lead-frontend.md |
 | — | techlead | 2 | Verificação: verify 0 (749), pgTAP 1388. Commit `94b2770` | — |
-| O3-FE-03 | lead-frontend | 3 | Em andamento | — |
-| O4-QA-01 | lead-qa | 4 | Pendente | — |
+| O3-FE-03 | lead-frontend | 3 | Aprovado com ressalvas (955 testes, E2E social 11, chat 165–533 ms, axe 0) | relatorios/O3-FE-03-lead-frontend.md |
+| — | techlead | 3 | Verificação: verify 0 (955), pgTAP 1388 (após reset; teste #42 frágil → O3-DA-03). Commit `6402099` | — |
+| O3-DA-03 | lead-dados | 3 | Aprovado com ressalvas (1601 pgTAP, 2× sem reset; service_role mínimo privilégio) | relatorios/O3-DA-03-lead-dados.md |
+| O3-FE-04 | lead-frontend | 3 | Aprovado com ressalvas (8/8; 14 testes do QA a reescrever) | relatorios/O3-FE-04-lead-frontend.md |
+| O4-QA-01 | lead-qa | 4 | Em andamento | — |
 | O4-SE-02 | lead-seguranca | 4 | Pendente | — |
 | O5-IN-02 | lead-infra | 5 | Pendente (sem contas: preparar, não aplicar) | — |
 | O5-QA-02 | lead-qa | 5 | Pendente | — |

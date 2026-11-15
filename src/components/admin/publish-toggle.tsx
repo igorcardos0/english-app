@@ -21,7 +21,7 @@ const UNPUBLISH_TEXT: Record<Entity, string> = {
 
 /**
  * Publicar / Despublicar (conteudo.md): ConfirmDialog com a consequência; `admin_set_published` (auditado pelo
- * trigger). Sem "Motivo": a RPC não grava texto (contrato §5). O nome do item completa o rótulo só para leitor
+ * trigger), com "Motivo (opcional)" → `p_reason`. O nome do item completa o rótulo só para leitor
  * de tela (o texto visível vem primeiro — sem label-content-name-mismatch).
  */
 export function PublishToggle({
@@ -58,10 +58,12 @@ export function PublishToggle({
         description={published ? UNPUBLISH_TEXT[entity] : "Os alunos passam a ver este conteúdo."}
         confirmLabel={verb}
         confirmVariant={published ? "danger" : "primary"}
-        withReason={false}
+        reasonOptional
         loading={pending}
-        onConfirm={async () => {
-          const result = await run(() => setPublishedAction({ entity, id, published: !published }));
+        onConfirm={async (reason) => {
+          const result = await run(() =>
+            setPublishedAction({ entity, id, published: !published, reason }),
+          );
           if (!result.ok) return false;
           setOpen(false);
           toast.show(published ? `${itemName} despublicado.` : `${itemName} publicado.`);

@@ -13,6 +13,8 @@ export type ChatMessage = {
   deletedAt: string | null;
   status?: "sending" | "failed";
   clientId?: string;
+  /** `client_id` gravado com a mensagem (só no eco do Realtime): casa o eco com a bolha otimista da mesma mensagem. */
+  echoOf?: string;
 };
 
 /** Linha de `public.messages` (colunas de `MESSAGE_COLUMNS`). */
@@ -23,6 +25,8 @@ export type MessageRow = {
   body: string;
   created_at: string;
   deleted_at: string | null;
+  /** Só vem no payload do Realtime (fora de `MESSAGE_COLUMNS`). */
+  client_id?: string | null;
 };
 
 export type PublicProfile = { id: string; displayName: string; avatarKey: string };
@@ -37,8 +41,9 @@ export const PAGE_SIZE = 50;
 export const MESSAGE_MAX_LENGTH = 500;
 export const COUNTER_FROM = 400;
 
-/** Máximo de salas consultadas em paralelo (prévias e não lidas). */
-export const MAX_ROOMS_QUERIED = 20;
+/** Busca de pessoas ("Nova mensagem privada"): termo de 2 a 40 caracteres (`search_public_profiles`). */
+export const PEOPLE_SEARCH_MIN = 2;
+export const PEOPLE_SEARCH_MAX = 40;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -54,6 +59,7 @@ export function fromRow(row: MessageRow): ChatMessage {
     body: row.body,
     createdAt: row.created_at,
     deletedAt: row.deleted_at,
+    ...(row.client_id ? { echoOf: row.client_id } : {}),
   };
 }
 
@@ -78,6 +84,7 @@ export function toMessageRow(value: unknown): MessageRow | null {
     body: v.body,
     created_at: v.created_at,
     deleted_at: (v.deleted_at as string | null | undefined) ?? null,
+    ...(isUuid(v.client_id) ? { client_id: v.client_id } : {}),
   };
 }
 

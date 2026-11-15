@@ -114,7 +114,8 @@ select throws_ok($$select public.consume_ai_quota()$$, 'P0001', 'ACCOUNT_BANNED'
 select tests.clear_auth();
 
 -- ================================================================ service_role e postgres: audit_log append-only (SR-DA-15)
-select tests.set('audit_before', tests.sys_count('select count(*) from public.audit_log')::text);
+-- ids existentes antes (e não count(*) global: o E2E em paralelo grava auditoria no mesmo banco local — O3-DA-03)
+create temp table audit_before on commit drop as select id from public.audit_log;
 select tests.authenticate_service();
 select throws_ok($$update public.audit_log set action = 'x.y'$$, '42501', null, 'SR-DA-15 service_role: UPDATE audit_log → 42501');
 select throws_ok($$delete from public.audit_log$$, '42501', null, 'SR-DA-15 service_role: DELETE audit_log → 42501');
@@ -122,7 +123,8 @@ select throws_ok($$truncate public.audit_log$$, '42501', null, 'SR-DA-15 service
 select throws_ok($$insert into public.audit_log (action, target_type) values ('x.y', 'x')$$, '42501', null, 'SR-DA-15 service_role: INSERT audit_log → 42501');
 select tests.clear_auth();
 select throws_ok($$update public.audit_log set action = 'x.y'$$, 'P0001', 'AUDIT_LOG_IMMUTABLE', 'SR-DA-15 trigger recusa UPDATE até para o dono');
-select is(tests.sys_count('select count(*) from public.audit_log')::text, tests.get('audit_before'), 'SR-DA-15 count(*) antes = depois');
+select is_empty($$select id from audit_before except select id from public.audit_log$$, 'SR-DA-15 nenhuma linha apagada (ids de antes continuam)');
+select is_empty($$select id from public.audit_log where action = 'x.y'$$, 'SR-DA-15 nenhuma linha alterada ou inserida (x.y)');
 
 select * from finish();
 rollback;

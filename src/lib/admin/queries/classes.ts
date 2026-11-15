@@ -70,7 +70,8 @@ async function rankOf(
     p_limit: 100,
     p_my_class_only: false,
   });
-  const row = (data ?? []).find((entry) => entry.entity_id === classId && !entry.is_me);
+  // `is_me` marca a própria linha da turma do chamador; a linha extra fora do ranking vem com `rank` nulo.
+  const row = (data ?? []).find((entry) => entry.entity_id === classId && entry.rank !== null);
   return row?.rank ?? null;
 }
 

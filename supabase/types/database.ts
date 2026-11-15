@@ -137,6 +137,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"chat_reads": {
+                  Row: {
+                    "last_read_at": string,"room_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "last_read_at"?: string,"room_id": string,"user_id": string
+                  }
+                  Update: {
+                    "last_read_at"?: string,"room_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "chat_reads_room_id_fkey"
+      columns: ["room_id"]
+isOneToOne: false
+      referencedRelation: "chat_rooms"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "chat_reads_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"chat_rooms": {
                   Row: {
                     "class_id": string | null,"created_at": string,"created_by": string | null,"direct_key": string | null,"id": string,"kind": Database["public"]['Enums']["room_kind"]
@@ -361,14 +387,14 @@ isOneToOne: false
                   ]
                 },"messages": {
                   Row: {
-                    "body": string,"created_at": string,"deleted_at": string | null,"deleted_by": string | null,"id": string,"room_id": string,"sender_id": string | null
+                    "body": string,"client_id": string | null,"created_at": string,"deleted_at": string | null,"deleted_by": string | null,"id": string,"room_id": string,"sender_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "body": string,"created_at"?: string,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"room_id": string,"sender_id"?: string | null
+                    "body": string,"client_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"room_id": string,"sender_id"?: string | null
                   }
                   Update: {
-                    "body"?: string,"created_at"?: string,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"room_id"?: string,"sender_id"?: string | null
+                    "body"?: string,"client_id"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"deleted_by"?: string | null,"id"?: string,"room_id"?: string,"sender_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -783,7 +809,7 @@ isOneToOne: false
 { Args: { "p_message_id": string,"p_reason"?: string }; Returns: undefined
                            },
 "admin_delete_user":
-{ Args: { "p_user_id": string }; Returns: undefined
+{ Args: { "p_reason"?: string,"p_user_id": string }; Returns: undefined
                            },
 "admin_lift_suspension":
 { Args: { "p_user_id": string }; Returns: undefined
@@ -794,8 +820,8 @@ isOneToOne: false
             }[]
                            },
 "admin_list_users":
-{ Args: { "p_limit"?: number,"p_offset"?: number,"p_search"?: string }; Returns: {
-              "avatar_key": string,"banned": boolean,"class_id": string,"class_name": string,"created_at": string,"current_streak": number,"display_name": string,"email": string,"id": string,"last_active_date": string,"last_sign_in_at": string,"role": Database["public"]['Enums']["app_role"],"suspended_until": string,"xp_total": number
+{ Args: { "p_class_id"?: string,"p_limit"?: number,"p_no_class"?: boolean,"p_offset"?: number,"p_order"?: string,"p_role"?: Database["public"]['Enums']["app_role"],"p_search"?: string,"p_status"?: string }; Returns: {
+              "avatar_key": string,"banned": boolean,"class_id": string,"class_name": string,"created_at": string,"current_streak": number,"display_name": string,"email": string,"id": string,"last_active_date": string,"last_sign_in_at": string,"role": Database["public"]['Enums']["app_role"],"suspended_until": string,"total_count": number,"xp_total": number
             }[]
                            },
 "admin_list_xp_anomalies":
@@ -804,10 +830,10 @@ isOneToOne: false
             }[]
                            },
 "admin_move_users":
-{ Args: { "p_class_id": string,"p_user_ids": (string)[] }; Returns: number
+{ Args: { "p_class_id": string,"p_reason"?: string,"p_user_ids": (string)[] }; Returns: number
                            },
 "admin_regenerate_invite_code":
-{ Args: { "p_class_id": string }; Returns: string
+{ Args: { "p_class_id": string,"p_reason"?: string }; Returns: string
                            },
 "admin_resolve_content_report":
 { Args: { "p_id": string,"p_note"?: string,"p_status": Database["public"]['Enums']["report_status"] }; Returns: undefined
@@ -819,10 +845,10 @@ isOneToOne: false
 { Args: { "p_message_id": string }; Returns: undefined
                            },
 "admin_set_published":
-{ Args: { "p_entity": string,"p_id": string,"p_published": boolean }; Returns: undefined
+{ Args: { "p_entity": string,"p_id": string,"p_published": boolean,"p_reason"?: string }; Returns: undefined
                            },
 "admin_set_role":
-{ Args: { "p_role": Database["public"]['Enums']["app_role"],"p_user_id": string }; Returns: undefined
+{ Args: { "p_reason"?: string,"p_role": Database["public"]['Enums']["app_role"],"p_user_id": string }; Returns: undefined
                            },
 "admin_suspend_user":
 { Args: { "p_reason": string,"p_until": string,"p_user_id": string }; Returns: undefined
@@ -834,7 +860,7 @@ isOneToOne: false
 { Args: { "p_class_id": string,"p_emblem_color": string,"p_emblem_symbol": string,"p_name": string }; Returns: Json
                            },
 "admin_update_settings":
-{ Args: { "p_patch": Json }; Returns: Json
+{ Args: { "p_patch": Json,"p_reason"?: string }; Returns: Json
                            },
 "app_period_bounds":
 { Args: { "p_period": string }; Returns: {
@@ -889,7 +915,7 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "delete_user_cascade":
-{ Args: { "p_action": string,"p_user_id": string }; Returns: undefined
+{ Args: { "p_action": string,"p_details"?: Json,"p_user_id": string }; Returns: undefined
                            },
 "display_name_error":
 { Args: { "p_name": string }; Returns: string
@@ -907,11 +933,16 @@ isOneToOne: false
                            },
 "get_my_chat_rooms":
 { Args: Record<PropertyKey, never>; Returns: {
-              "class_id": string,"kind": Database["public"]['Enums']["room_kind"],"last_message_at": string,"other_avatar_key": string,"other_display_name": string,"other_user_id": string,"room_id": string,"title": string
+              "class_id": string,"kind": Database["public"]['Enums']["room_kind"],"last_message_at": string,"last_message_preview": string,"last_message_sender_id": string,"other_avatar_key": string,"other_display_name": string,"other_user_id": string,"room_id": string,"title": string,"unread_count": number
             }[]
                            },
 "get_or_create_direct_room":
 { Args: { "p_other": string }; Returns: string
+                           },
+"get_public_profile":
+{ Args: { "p_profile_id": string }; Returns: {
+              "achievements": (string)[],"avatar_key": string,"blocked_by_me": boolean,"class_emblem_color": string,"class_emblem_symbol": string,"class_id": string,"class_name": string,"display_name": string,"id": string,"level": number
+            }[]
                            },
 "get_public_profiles":
 { Args: { "p_ids": (string)[] }; Returns: {
@@ -947,14 +978,23 @@ isOneToOne: false
 "level_for_xp":
 { Args: { "p_xp": number }; Returns: number
                            },
+"mark_room_read":
+{ Args: { "p_room_id": string }; Returns: string
+                           },
 "my_class_id":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"normalize_audit_reason":
+{ Args: { "p_reason": string }; Returns: string
                            },
 "normalize_chat_text":
 { Args: { "p_text": string }; Returns: string
                            },
 "purge_expired_data":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"record_push_results":
+{ Args: { "p_failed"?: (string)[],"p_gone"?: (string)[],"p_ok"?: (string)[] }; Returns: Json
                            },
 "report_content":
 { Args: { "p_details"?: string,"p_game_type": string,"p_reason": Database["public"]['Enums']["content_report_reason"],"p_sentence_id": string,"p_stage_id": string,"p_word_id": string }; Returns: string
@@ -970,6 +1010,11 @@ isOneToOne: false
                            },
 "save_push_subscription":
 { Args: { "p_auth_key": string,"p_endpoint": string,"p_p256dh": string,"p_user_agent"?: string }; Returns: string
+                           },
+"search_public_profiles":
+{ Args: { "p_limit"?: number,"p_query": string }; Returns: {
+              "avatar_key": string,"display_name": string,"id": string
+            }[]
                            },
 "stage_crossword_layout":
 { Args: { "p_stage_id": string }; Returns: Json

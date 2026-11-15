@@ -157,14 +157,17 @@ select results_eq($$select (tests.get('cc1')::jsonb ->> 'week_start')::date, (te
                           tests.get('cc1')::jsonb -> 'champion_class_ids', (tests.get('cc1')::jsonb ->> 'awarded')::int$$,
                   $$select tests.get('ws')::date, tests.get('ws')::date + 6, jsonb_build_array(tests.class_id('Turma A')), 2$$,
                   'C-04 semana anterior seg..dom; turma A (500 sem banido) vence B (300; XP fora da semana ignorado); 2 concedidas');
-select set_eq($$select user_id from public.user_achievements where achievement_code = 'class-champion'$$, array[tests.uid('MA1'), tests.uid('MA2')],
+-- filtrado pelos usuários do arquivo: o E2E/cron pode ter concedido class-champion a outras contas do banco local (O3-DA-03)
+select set_eq($$select user_id from public.user_achievements where achievement_code = 'class-champion' and user_id in (select id from tests.users)$$,
+              array[tests.uid('MA1'), tests.uid('MA2')],
               'C-04 só membros de A com XP > 0 na semana (MA3 sem XP na semana e MA4 banido não recebem)');
 select is(tests.sys_value(format($$select context ->> 'week_start' from public.user_achievements where user_id = %L and achievement_code = 'class-champion'$$, tests.uid('MA1'))),
           tests.get('ws'), 'C-04 context.week_start gravado');
 select is(tests.sys_value(format($$select context ->> 'class_id' from public.user_achievements where user_id = %L and achievement_code = 'class-champion'$$, tests.uid('MA1'))),
           tests.class_id('Turma A')::text, 'C-04 context.class_id gravado');
 select is((tests.get('cc2')::jsonb ->> 'awarded')::int, 0, 'C-04 2ª execução não duplica');
-select is(tests.sys_count($$select count(*) from public.user_achievements where achievement_code = 'class-champion'$$), 2::bigint, 'C-04 continua 2 conquistas');
+select is(tests.sys_count($$select count(*) from public.user_achievements where achievement_code = 'class-champion'
+                                and user_id in (select u.id from tests.users u)$$), 2::bigint, 'C-04 continua 2 conquistas');
 
 select * from finish();
 rollback;

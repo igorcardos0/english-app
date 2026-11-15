@@ -2,36 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import { currentWeekBounds, formatLastAccess } from "./format";
 import {
-  matchesPeopleFilters,
-  paginate,
+  activePeopleFilterCount,
   parsePeopleFilters,
   peopleSearch,
-  sortByLastAccess,
-  type PersonRow,
+  PEOPLE_PAGE_SIZE,
 } from "./people-query";
 import { personActionRules } from "./rules";
 
 const CLASS = "c0000000-0000-4000-8000-000000000001";
-
-function row(overrides: Partial<PersonRow>): PersonRow {
-  return {
-    id: "u1",
-    email: "a@b.test",
-    display_name: "Ana",
-    avatar_key: "avatar-01",
-    role: "student",
-    class_id: null,
-    class_name: null,
-    created_at: "2026-10-01T00:00:00Z",
-    last_sign_in_at: null,
-    suspended_until: null,
-    banned: false,
-    xp_total: 0,
-    current_streak: 0,
-    last_active_date: null,
-    ...overrides,
-  };
-}
 
 describe("people filters", () => {
   it("parses the URL and ignores invalid values", () => {
@@ -41,6 +19,7 @@ describe("people filters", () => {
         turma: CLASS,
         status: "banida",
         papel: "admin",
+        ordem: "nome",
         pagina: "3",
       }),
     ).toEqual({
@@ -48,24 +27,35 @@ describe("people filters", () => {
       classFilter: { kind: "class", id: CLASS },
       status: "banned",
       role: "admin",
+      order: "name",
       page: 3,
     });
     expect(
-      parsePeopleFilters({ turma: "x", status: "?", papel: "root", pagina: "-1" }),
+      parsePeopleFilters({ turma: "x", status: "?", papel: "root", ordem: "xp", pagina: "-1" }),
     ).toMatchObject({
       classFilter: { kind: "all" },
       status: null,
       role: null,
+      order: "last_access",
       page: 1,
     });
     expect(parsePeopleFilters({ q: "x".repeat(150) }).q).toHaveLength(100);
   });
+
+  it("parses the order (ordem): acesso is the default, nome and cadastro", () => {
+    expect(parsePeopleFilters({}).order).toBe("last_access");
+    expect(parsePeopleFilters({ ordem: "acesso" }).order).toBe("last_access");
+    expect(parsePeopleFilters({ ordem: "nome" }).order).toBe("name");
+    expect(parsePeopleFilters({ ordem: ["cadastro", "nome"] }).order).toBe("created");
+  });
+
   it("round-trips through the URL", () => {
     const filters = parsePeopleFilters({
       q: "ana",
       turma: "sem",
       status: "suspensa",
       papel: "aluno",
+      ordem: "cadastro",
     });
     expect(
       parsePeopleFilters(Object.fromEntries(new URLSearchParams(peopleSearch(filters, 2)))),
@@ -74,34 +64,27 @@ describe("people filters", () => {
       page: 2,
     });
   });
-  it("applies Turma/Status/Papel in memory", () => {
-    const rows = [
-      row({ id: "a", class_id: CLASS }),
-      row({ id: "b", banned: true }),
-      row({ id: "c", role: "admin" }),
-    ];
-    const pick = (params: Record<string, string>) =>
-      rows.filter((r) => matchesPeopleFilters(r, parsePeopleFilters(params))).map((r) => r.id);
-    expect(pick({ turma: CLASS })).toEqual(["a"]);
-    expect(pick({ turma: "sem" })).toEqual(["b", "c"]);
-    expect(pick({ status: "banida" })).toEqual(["b"]);
-    expect(pick({ status: "ativa" })).toEqual(["a", "c"]);
-    expect(pick({ papel: "admin" })).toEqual(["c"]);
-  });
-  it("sorts by last access desc and paginates by 25", () => {
-    const sorted = sortByLastAccess([
-      row({ id: "old", last_sign_in_at: "2026-10-01T00:00:00Z" }),
-      row({ id: "never" }),
-      row({ id: "new", last_sign_in_at: "2026-10-30T00:00:00Z" }),
-    ]);
-    expect(sorted.map((r) => r.id)).toEqual(["new", "old", "never"]);
-    const page = paginate(
-      Array.from({ length: 60 }, (_, i) => i),
-      3,
+
+  it("keeps the default order and page 1 out of the URL", () => {
+    expect(peopleSearch(parsePeopleFilters({}))).toBe("");
+    expect(peopleSearch(parsePeopleFilters({ ordem: "acesso", pagina: "1" }))).toBe("");
+    expect(peopleSearch(parsePeopleFilters({ ordem: "nome" }))).toBe("?ordem=nome");
+    expect(peopleSearch(parsePeopleFilters({ q: "ana", ordem: "cadastro" }), 3)).toBe(
+      "?q=ana&ordem=cadastro&pagina=3",
     );
-    expect(page).toMatchObject({ page: 3, pageCount: 3, total: 60 });
-    expect(page.items).toHaveLength(10);
-    expect(paginate([], 5)).toMatchObject({ page: 1, pageCount: 1, total: 0 });
+  });
+
+  it("does not count the order as an active filter", () => {
+    expect(activePeopleFilterCount(parsePeopleFilters({ ordem: "nome" }))).toBe(0);
+    expect(
+      activePeopleFilterCount(
+        parsePeopleFilters({ turma: "sem", status: "ativa", papel: "admin", ordem: "cadastro" }),
+      ),
+    ).toBe(3);
+  });
+
+  it("pages by 25", () => {
+    expect(PEOPLE_PAGE_SIZE).toBe(25);
   });
 });
 
