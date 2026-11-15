@@ -4,7 +4,6 @@ import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { InlineAlert } from "@/components/ui/inline-alert";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
@@ -13,6 +12,7 @@ import type { AdminActionResult } from "@/lib/admin/action-result";
 import { daysBetween, formatDate, isoDayInSaoPaulo } from "@/lib/admin/format";
 import { updateSettingsAction } from "@/lib/admin/settings-actions";
 
+import { ReasonConfirmDialog } from "./reason-confirm-dialog";
 import { useAdminAction } from "./use-admin-action";
 import { useUnsavedGuard } from "./use-unsaved-guard";
 
@@ -322,34 +322,38 @@ export function SettingsForm({
         </a>
       </nav>
 
-      <ConfirmDialog
+      <ReasonConfirmDialog
         open={confirm === "season"}
         onCancel={() => setConfirm(null)}
         title="Salvar a temporada?"
         description={`Mudar as datas recalcula o ranking da temporada para todos. De ${formatDate(saved.seasonStart)}–${formatDate(saved.seasonEnd)} para ${formatDate(seasonStart)}–${formatDate(seasonEnd)}.`}
         confirmLabel="Salvar"
         confirmVariant="primary"
+        reasonOptional
         loading={pending}
-        onConfirm={async () => {
-          if (await save("season", { seasonStart, seasonEnd }, "Temporada salva.")) {
+        onConfirm={async (reason) => {
+          if (await save("season", { seasonStart, seasonEnd, reason }, "Temporada salva.")) {
             setSaved((s) => ({ ...s, seasonStart, seasonEnd }));
           }
           setConfirm(null);
+          return true;
         }}
       />
-      <ConfirmDialog
+      <ReasonConfirmDialog
         open={confirm === "tutor"}
         onCancel={() => setConfirm(null)}
         title="Ligar o tutor de IA?"
         description="Cada conversa tem custo na API de IA, com limite diário por aluno."
         confirmLabel="Ligar tutor"
         confirmVariant="primary"
+        reasonOptional
         loading={pending}
-        onConfirm={async () => {
-          if (await save("tutor", { enabled: true }, "Tutor de IA ligado.")) {
+        onConfirm={async (reason) => {
+          if (await save("tutor", { enabled: true, reason }, "Tutor de IA ligado.")) {
             setSaved((s) => ({ ...s, tutorEnabled: true }));
           }
           setConfirm(null);
+          return true;
         }}
       />
       {guard}

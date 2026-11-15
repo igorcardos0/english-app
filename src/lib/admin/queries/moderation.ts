@@ -307,24 +307,21 @@ export async function getReportDetail(reportId: string): Promise<ReportDetail | 
   let author: ReportDetail["author"] = null;
   const history = { suspensions: 0, bans: 0, reports: 0 };
   if (authorId) {
-    const [names, profile, bans, againstPerson, againstMessages] = await Promise.all([
+    const [names, profile, bans, against] = await Promise.all([
       loadProfileNames(supabase, [authorId]),
       supabase.from("profiles").select("suspended_until").eq("id", authorId).maybeSingle(),
       supabase.from("bans").select("kind, revoked_at, expires_at").eq("user_id", authorId),
+      // `report_message` já grava `reported_user_id = sender_id`: uma só contagem cobre denúncias de pessoa e de mensagem.
       supabase
         .from("reports")
         .select("id", { count: "exact", head: true })
         .eq("reported_user_id", authorId),
-      supabase
-        .from("reports")
-        .select("id, messages!inner(sender_id)", { count: "exact", head: true })
-        .eq("messages.sender_id", authorId),
     ]);
     const name = names.get(authorId);
     const banRows = bans.data ?? [];
     history.suspensions = banRows.filter((b) => b.kind === "suspension").length;
     history.bans = banRows.filter((b) => b.kind === "ban").length;
-    history.reports = (againstPerson.count ?? 0) + (againstMessages.count ?? 0);
+    history.reports = against.count ?? 0;
     if (name) {
       const suspendedUntil = profile.data?.suspended_until ?? null;
       author = {

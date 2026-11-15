@@ -31,12 +31,24 @@ export type ReminderTarget = {
 
 export type SendResult = { ok: true } | { ok: false; statusCode: number | null };
 
+/** Resultado do envio por inscrição: vai inteiro para `record_push_results` numa única chamada. */
+export type PushResults = {
+  /** Enviadas com sucesso → `last_success_at = now()` e `failure_count = 0`. */
+  ok: readonly string[];
+  /** Falha transitória (rede, 5xx, fora da allow-list) → `failure_count + 1`; ≥ 5 é expurgada no banco. */
+  failed: readonly string[];
+  /** 404/410 do serviço de push → a inscrição é apagada. */
+  gone: readonly string[];
+};
+
+/** Teto de ids somados por chamada de `record_push_results` (acima disso a RPC responde INVALID_ARGUMENT). */
+export const RECORD_RESULTS_MAX_IDS = 10_000;
+
 export type ReminderDeps = {
   claimTargets(): Promise<ReminderTarget[]>;
   send(target: ReminderTarget, payload: string): Promise<SendResult>;
-  deleteSubscriptions(ids: readonly string[]): Promise<void>;
-  recordFailures(ids: readonly string[]): Promise<void>;
-  recordSuccesses(ids: readonly string[]): Promise<void>;
+  /** Grava o resultado do envio (a rota chama `record_push_results`; a secret key não escreve em tabela). */
+  recordResults(results: PushResults): Promise<void>;
 };
 
 export type ReminderSummary = {
@@ -80,9 +92,37 @@ export async function mapWithConcurrency<T>(
 }
 
 /**
+ * Divide o resultado em lotes de no máximo `max` ids somados, na ordem gone → failed → ok. Com o teto de alvos por
+ * execução (5.000) sempre sai um lote só; a divisão só protege contra uma mudança futura do teto.
+ */
+export function chunkPushResults(
+  results: PushResults,
+  max: number = RECORD_RESULTS_MAX_IDS,
+): PushResults[] {
+  const total = results.ok.length + results.failed.length + results.gone.length;
+  if (total <= max) return [results];
+  const tagged = [
+    ...results.gone.map((id) => ["gone", id] as const),
+    ...results.failed.map((id) => ["failed", id] as const),
+    ...results.ok.map((id) => ["ok", id] as const),
+  ];
+  const batches: PushResults[] = [];
+  for (let start = 0; start < tagged.length; start += max) {
+    const slice = tagged.slice(start, start + max);
+    batches.push({
+      ok: slice.filter(([kind]) => kind === "ok").map(([, id]) => id),
+      failed: slice.filter(([kind]) => kind === "failed").map(([, id]) => id),
+      gone: slice.filter(([kind]) => kind === "gone").map(([, id]) => id),
+    });
+  }
+  return batches;
+}
+
+/**
  * Reivindica os alvos do dia (atômico no banco: uma 2ª execução no mesmo dia não devolve ninguém), revalida cada
- * endpoint com a allow-list antes do POST, envia com concorrência limitada e aplica o resultado:
- * 404/410 → apaga a inscrição; outra falha → `failure_count + 1`; sucesso → `last_success_at` e `failure_count = 0`.
+ * endpoint com a allow-list antes do POST, envia com concorrência limitada e grava o resultado de uma vez
+ * (`recordResults` → `record_push_results`): 404/410 → apaga a inscrição; outra falha → `failure_count + 1`
+ * (expurgo com ≥ 5); sucesso → `last_success_at` e `failure_count = 0`.
  */
 export async function sendStreakReminders(deps: ReminderDeps): Promise<ReminderSummary> {
   const targets = (await deps.claimTargets()).slice(0, MAX_TARGETS_PER_RUN);
@@ -115,9 +155,9 @@ export async function sendStreakReminders(deps: ReminderDeps): Promise<ReminderS
     else failed.push(target.subscriptionId);
   });
 
-  if (gone.length > 0) await deps.deleteSubscriptions(gone);
-  if (failed.length > 0) await deps.recordFailures(failed);
-  if (succeeded.length > 0) await deps.recordSuccesses(succeeded);
+  if (succeeded.length + failed.length + gone.length > 0) {
+    await deps.recordResults({ ok: succeeded, failed, gone });
+  }
 
   return {
     targets: targets.length,

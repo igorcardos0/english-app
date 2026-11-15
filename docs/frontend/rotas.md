@@ -60,7 +60,7 @@ Rotas existentes no build de 2026-11-01 (`pnpm build`, Next.js 16.4.3/Turbopack 
 | (app)/(main) | `/tutor` | `…/(main)/tutor/page.tsx` (.2) | ƒ ("Em breve" com qualquer valor das flags) | idem | nonce | **sim** | `requireUser` (lê só `profiles.suspended_until`) | idem | não |
 | (app)/(main) | `/chat` (lista) | `…/(main)/chat/**` (.1) | ƒ | idem | nonce | **sim** | `requireUser` | idem | não |
 | (app) | `/chat/geral`, `/chat/turma`, `/chat/dm/[conversaId]` | `src/app/(app)/**/chat/**` (.1) | ƒ | idem | nonce (Realtime por `ws(s)` do Supabase em `connect-src`) | **sim** | `requireUser` + RLS `can_access_room`; Realtime só da sala aberta | idem | não |
-| (app)/(main) | `/u/[perfilId]` | `…/(main)/u/**` (.1) | ƒ (o próprio id → `/perfil`; inexistente → `notFound()`) | idem | nonce | **sim** | `requireUser` + `get_public_profiles` | idem | não |
+| (app)/(main) | `/u/[perfilId]` (+ `loading.tsx`) | `…/(main)/u/**` (.1; O3-FE-04) | ƒ (o próprio id → `/perfil`; inexistente ou banido → `notFound()`; erro → ErrorState) | idem | nonce | **sim** | `requireUser` + `get_public_profile` (nível, turma com emblema, conquistas, `blocked_by_me`; sem XP, datas ou e-mail) | idem | não |
 | (app)/(main) | `/perfil/configuracoes/bloqueados` | `…/perfil/configuracoes/bloqueados/**` (.1) | ƒ | idem | nonce | **sim** | `requireUser` + RLS de `blocks` | idem | não |
 | admin | `/admin` e `/admin/{pessoas,turmas,conteudo,moderacao,configuracoes,auditoria}` + `/admin/pessoas/[id]`, `/admin/turmas/[id]`, `/admin/moderacao/[id]`, `/admin/conteudo/erros`, `/admin/conteudo/palavra/[id]` | `src/app/admin/**` (.3) | ƒ | idem | nonce | **sim** (sem sessão → `/entrar`) | `requireAdmin` no layout, em cada página e em cada Server Action (não admin → 404; aal1 → MFA) | idem | não |
 | api | `POST /api/ai/tutor` | `src/app/api/ai/tutor/route.ts` + `src/lib/ai/tutor.ts` (.2) | ƒ (`runtime = "nodejs"`, `force-dynamic`) | `private, no-store` (toda resposta) | nonce (irrelevante, JSON) | não redireciona (o proxy só renova a sessão) | ver §1.3 | rede (o SW não toca em `/api/*`) | não (`Disallow: /api/`) |
@@ -113,7 +113,7 @@ Saída: `stop_reason = "refusal"` ou palavrão na resposta → resposta neutra f
 | Configuração | Sem `NEXT_PUBLIC_VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`/`VAPID_SUBJECT` → `503` com contagens 0 (nenhum alvo é reivindicado) |
 | Alvos | `createAdminClient()` (secret key — contrato §2.2) → `rpc('claim_streak_reminder_targets')` (reivindicação atômica: 2ª execução no dia não devolve ninguém) |
 | Envio | `web-push` sob demanda (`import()`), payload genérico `{title, body, url: "/inicio", tag: "streak-reminder"}` sem dado pessoal, `TTL` 12 h, `timeout` 10 s por envio, até 10 em paralelo, endpoint **revalidado** pela allow-list antes do POST |
-| Resultado | 404/410 → apaga a inscrição; outra falha → `failure_count + 1` (a retenção apaga com ≥ 5); sucesso → `last_success_at` e `failure_count = 0` |
+| Resultado | **Uma** chamada `record_push_results(p_ok, p_failed, p_gone)` no fim (a secret key não tem DML em tabela): 404/410 → apaga a inscrição; outra falha → `failure_count + 1` (expurgo com ≥ 5); sucesso → `last_success_at` e `failure_count = 0`. Erro da RPC → `bookkeepingFailed` na resposta |
 | Resposta | JSON só com contagens (`targets, sent, removed, failed, skipped`) e `Cache-Control: no-store`; logs sem endpoint, chave ou id |
 
 ## 2. `STATIC_PATHS` e a regra de inclusão (SR-FE-53)
@@ -264,7 +264,15 @@ modernos não o baixam) e sem os chunks pedidos depois da hidratação (`import(
 
 - **Realtime só nas salas:** as não lidas do header, do trilho, da lista e do card do Início passaram a vir da Server Action
   `getChatUnreadAction` (`src/lib/chat/actions.ts`); `src/lib/supabase/client.ts` (supabase-js + Realtime) só é importado pelas salas
-  (`chat-room.tsx`, `use-room-channel.ts`). A base do app autenticado voltou para ≈ 165–170 KB.
+  (`chat-room.tsx`, `use-room-channel.ts`, `use-mark-room-read.ts`). A base do app autenticado voltou para ≈ 165–170 KB.
+- **Não lidas no servidor (O3-FE-04):** a fonte é `get_my_chat_rooms().unread_count` (teto 100 → "99+"). A lista e o card do Início já
+  renderizam a contagem no SSR (sem CLS) e semeiam o estado da aba (`useSeedChatUnread`); o header e o trilho leem esse estado, com recontagem
+  pela Server Action no máximo a cada 30 s (e ao voltar para a aba). A sala aberta chama `mark_room_read` ao abrir e ao ler o que chega
+  (no máximo 1 chamada em voo; com a aba escondida, espera ela voltar) e conta 0 enquanto aberta. Não há mais localStorage de não lidas
+  (as chaves antigas `bt-chat-*` são apagadas na 1ª carga) nem consultas `limit 1`/`count` por sala.
+- **Nova mensagem privada (O3-FE-04):** busca no servidor (`searchPeopleAction` → `search_public_profiles`, Zod 2..40, 300 ms de espera,
+  até 20 resultados); tocar numa pessoa abre a DM (`startDirectMessageAction`). Pessoas bloqueadas, nos dois sentidos, não aparecem
+  (O3-DA-03 L7).
 - **Zod fora do cliente:** nome de exibição e código de turma validam no cliente por módulos puros (`src/lib/profile/display-name.ts`,
   `validateClassCode` em `src/lib/classes/code.ts`); os schemas Zod do servidor são montados a partir deles (testes de paridade).
   Vale também para o onboarding. Regra para as próximas ondas: componente cliente nunca importa `**/schema.ts`.

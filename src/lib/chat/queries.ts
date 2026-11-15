@@ -7,7 +7,6 @@ import { requireUser } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 
 import {
-  MAX_ROOMS_QUERIED,
   MESSAGE_COLUMNS,
   PAGE_SIZE,
   fromRow,
@@ -17,7 +16,7 @@ import {
   type PublicProfile,
   type RoomKind,
 } from "./types";
-import { othersFilter } from "./unread";
+import { normalizeUnread } from "./unread";
 
 /**
  * Leituras do chat no servidor (RSC). RLS vale sempre (chave publishable + sessão dos cookies).
@@ -31,14 +30,13 @@ export type RoomSummary = {
   otherUserId: string | null;
   otherDisplayName: string | null;
   otherAvatarKey: string | null;
+  /** Última mensagem visível (remetente não bloqueado por mim); `null` = sala sem mensagem. */
   lastMessageAt: string | null;
-};
-
-export type RoomPreview = {
-  senderId: string | null;
-  body: string;
-  deleted: boolean;
-  createdAt: string;
+  /** Até 120 caracteres; `null` com `lastMessageAt` = a última foi apagada pela moderação. */
+  lastMessagePreview: string | null;
+  lastMessageSenderId: string | null;
+  /** Não lidas (0..100; 100 = "99+"). */
+  unreadCount: number;
 };
 
 export type ChatModeration = { suspendedUntil: string | null; reason: string | null };
@@ -56,7 +54,10 @@ function isRoomKind(value: unknown): value is RoomKind {
   return value === "general" || value === "class" || value === "direct";
 }
 
-/** `get_my_chat_rooms()` — geral, turma e DMs (ordem do banco). `null` = erro de leitura. */
+/**
+ * `get_my_chat_rooms()` — geral, turma e DMs (ordem do banco) com a última mensagem visível e as não lidas
+ * (O3-DA-03 §D). `null` = erro de leitura.
+ */
 export const getMyChatRooms = cache(async (): Promise<RoomSummary[] | null> => {
   await requireUser();
   let rows: unknown[] = [];
@@ -87,6 +88,10 @@ export const getMyChatRooms = cache(async (): Promise<RoomSummary[] | null> => {
       otherDisplayName: typeof r.other_display_name === "string" ? r.other_display_name : null,
       otherAvatarKey: typeof r.other_avatar_key === "string" ? r.other_avatar_key : null,
       lastMessageAt: typeof r.last_message_at === "string" ? r.last_message_at : null,
+      lastMessagePreview:
+        typeof r.last_message_preview === "string" ? r.last_message_preview : null,
+      lastMessageSenderId: isUuid(r.last_message_sender_id) ? r.last_message_sender_id : null,
+      unreadCount: normalizeUnread(r.unread_count),
     });
   }
   return rooms;
@@ -283,46 +288,6 @@ export async function getRecentMessages(
   }
 }
 
-/** Prévia da última mensagem de cada sala (`limit 1`, até 20 salas em paralelo), sem as de pessoas bloqueadas. */
-export async function getRoomPreviews(
-  rooms: readonly RoomSummary[],
-  blockedIds: readonly string[],
-): Promise<Record<string, RoomPreview>> {
-  const user = await requireUser();
-  const supabase = await createClient();
-  const targets = rooms.filter((r) => r.lastMessageAt).slice(0, MAX_ROOMS_QUERIED);
-  const filter = othersFilter(user.id, blockedIds);
-  const results = await Promise.all(
-    targets.map(async (room) => {
-      try {
-        let query = supabase
-          .from("messages")
-          .select("sender_id, body, created_at, deleted_at")
-          .eq("room_id", room.id);
-        // Próprias mensagens contam como prévia ("Você: …"); de bloqueados não (SR-FE-32), fora da DM.
-        if (room.kind !== "direct" && blockedIds.length > 0) {
-          query = query.or(`sender_id.eq.${user.id},${filter}`);
-        }
-        const { data } = await query
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
-        if (!data) return null;
-        const preview: RoomPreview = {
-          senderId: data.sender_id,
-          body: data.body,
-          deleted: data.deleted_at !== null,
-          createdAt: data.created_at,
-        };
-        return [room.id, preview] as const;
-      } catch {
-        return null;
-      }
-    }),
-  );
-  return Object.fromEntries(results.filter((r) => r !== null));
-}
-
 /** fast-talker: mensagens enviadas (`user_stats`) e se a conquista já existe (`user_achievements`). */
 export async function getFastTalkerState(): Promise<{ messagesSent: number; unlocked: boolean }> {
   const user = await requireUser();
@@ -354,10 +319,10 @@ export type ChatListRoom = {
   emblem: { symbol: string; color: string } | null;
   /** "Ana: Hi everyone!" · "Você: Thanks!" · "Mensagem removida" · null (sem mensagens). */
   preview: string | null;
-  /** Hora da prévia. */
+  /** Hora da prévia (última mensagem visível). */
   previewAt: string | null;
-  /** Última mensagem da sala (de qualquer pessoa): base das não lidas. */
-  lastMessageAt: string | null;
+  /** Não lidas do servidor (0..100; 100 = "99+"). */
+  unreadCount: number;
 };
 
 export type ChatListData = {
@@ -372,34 +337,37 @@ function truncate(text: string): string {
 }
 
 /**
- * Lista de salas (chat.md › Lista): Geral, Minha turma, Privadas por última atividade. Prévia `limit 1` por sala
- * (até 20 em paralelo) com o nome do autor. `null` = erro de leitura (ErrorState).
+ * Lista de salas (chat.md › Lista): Geral, Minha turma, Privadas por última atividade. Prévia, autor e não lidas
+ * vêm de `get_my_chat_rooms` (uma RPC); os nomes dos autores das salas coletivas, de um `get_public_profiles`
+ * (uma chamada para todas). `null` = erro de leitura (ErrorState).
  */
 export const getChatListData = cache(async (): Promise<ChatListData | null> => {
   const user = await requireUser();
-  const [rooms, blockedIds, myClass] = await Promise.all([
-    getMyChatRooms(),
-    getMyBlockedIds(),
-    getMyClass(),
-  ]);
+  const [rooms, myClass] = await Promise.all([getMyChatRooms(), getMyClass()]);
   if (!rooms) return null;
-  const previews = await getRoomPreviews(rooms, blockedIds);
-  const senderIds = Object.values(previews)
-    .map((p) => p.senderId)
+  // Na DM o autor é o aluno ou a outra pessoa (nome já na linha): só as salas coletivas precisam de nomes.
+  const senderIds = rooms
+    .filter((room) => room.kind !== "direct")
+    .map((room) => room.lastMessageSenderId)
     .filter((id): id is string => id !== null && id !== user.id);
   const names = (await getPublicProfiles(senderIds)) ?? new Map<string, PublicProfile>();
 
   const list: ChatListRoom[] = rooms.map((room) => {
-    const p = previews[room.id];
     let preview: string | null = null;
-    if (p) {
+    if (room.lastMessageAt) {
+      const senderId = room.lastMessageSenderId;
       const who =
-        p.senderId === user.id
+        senderId === user.id
           ? "Você"
-          : p.senderId
-            ? (names.get(p.senderId)?.displayName ?? "Usuário removido")
-            : "Usuário removido";
-      preview = p.deleted ? "Mensagem removida" : `${who}: ${truncate(p.body)}`;
+          : senderId === null
+            ? "Usuário removido"
+            : room.kind === "direct" && senderId === room.otherUserId
+              ? (room.otherDisplayName ?? "Usuário removido")
+              : (names.get(senderId)?.displayName ?? "Usuário removido");
+      preview =
+        room.lastMessagePreview === null
+          ? "Mensagem removida"
+          : `${who}: ${truncate(room.lastMessagePreview)}`;
     }
     const isClass = room.kind === "class";
     return {
@@ -413,9 +381,75 @@ export const getChatListData = cache(async (): Promise<ChatListData | null> => {
       emblem:
         isClass && myClass ? { symbol: myClass.emblemSymbol, color: myClass.emblemColor } : null,
       preview,
-      previewAt: p?.createdAt ?? null,
-      lastMessageAt: room.lastMessageAt,
+      previewAt: room.lastMessageAt,
+      unreadCount: room.unreadCount,
     };
   });
   return { rooms: list };
 });
+
+/** Não lidas de uma sala (página da sala: separador "Novas mensagens"). Erro ou sala ausente = 0. */
+export async function getRoomUnreadCount(roomId: string): Promise<number> {
+  const rooms = await getMyChatRooms();
+  return rooms?.find((room) => room.id === roomId)?.unreadCount ?? 0;
+}
+
+/** Perfil público (`/u/[id]`, perfil-configuracoes.md › Perfil público). Sem XP, datas ou e-mail (O3-DA-03 L6). */
+export type PublicProfilePage = {
+  id: string;
+  displayName: string;
+  avatarKey: string;
+  level: number;
+  group: { id: string; name: string; emblemSymbol: string; emblemColor: string } | null;
+  /** Códigos das conquistas desbloqueadas, na ordem do catálogo. */
+  achievements: string[];
+  blockedByMe: boolean;
+};
+
+/**
+ * `get_public_profile(id)`: 0 linhas = inexistente ou banido (`null` → 404). Erro de leitura = `"error"`
+ * (ErrorState). Conta banida do próprio aluno → /conta-bloqueada.
+ */
+export async function getPublicProfilePage(
+  profileId: string,
+): Promise<PublicProfilePage | null | "error"> {
+  await requireUser();
+  if (!isUuid(profileId)) return null;
+  let row: Record<string, unknown> | null = null;
+  let banned = false;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .rpc("get_public_profile", { p_profile_id: profileId })
+      .maybeSingle();
+    if (error) {
+      banned = isAccountBanned(error);
+      if (!banned) return "error";
+    }
+    row = (data as Record<string, unknown> | null) ?? null;
+  } catch {
+    return "error";
+  }
+  if (banned) await handleAccountBanned();
+  if (!row || !isUuid(row.id) || typeof row.display_name !== "string") return null;
+  const group =
+    isUuid(row.class_id) && typeof row.class_name === "string"
+      ? {
+          id: row.class_id,
+          name: row.class_name,
+          emblemSymbol: typeof row.class_emblem_symbol === "string" ? row.class_emblem_symbol : "",
+          emblemColor: typeof row.class_emblem_color === "string" ? row.class_emblem_color : "",
+        }
+      : null;
+  return {
+    id: row.id,
+    displayName: row.display_name,
+    avatarKey: typeof row.avatar_key === "string" ? row.avatar_key : "",
+    level: typeof row.level === "number" && row.level >= 1 ? Math.floor(row.level) : 1,
+    group,
+    achievements: Array.isArray(row.achievements)
+      ? row.achievements.filter((code): code is string => typeof code === "string")
+      : [],
+    blockedByMe: row.blocked_by_me === true,
+  };
+}

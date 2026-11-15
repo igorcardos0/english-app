@@ -14,8 +14,8 @@ import {
 
 /**
  * Schemas das Server Actions admin (SR-FE-06): `.strict()` em tudo (chave desconhecida = recusa), ids `guid`,
- * tamanhos máximos e "Motivo" 5..300 só onde a RPC grava texto (contrato §5). Só o servidor importa (Zod fora do
- * bundle do cliente — contrato §4); as constantes que o cliente usa vêm de `./labels`.
+ * tamanhos máximos e "Motivo" 5..300 (obrigatório onde a RPC exige; opcional nas RPCs com `p_reason` default null).
+ * Só o servidor importa (Zod fora do bundle do cliente — contrato §4); as constantes do cliente vêm de `./labels`.
  */
 export const REASON_MESSAGES = Object.freeze({
   required: "Escreva o motivo.",
@@ -32,6 +32,23 @@ export const reasonSchema = z
   .min(REASON_MIN, { error: REASON_MESSAGES.tooShort })
   .max(REASON_MAX, { error: REASON_MESSAGES.tooLong });
 
+/**
+ * "Motivo (opcional)" das RPCs com `p_reason text default null` (contrato §16): ausente ou só espaços = sem motivo
+ * (`undefined`); com texto, 5..300 aparado (a RPC aceita até 500).
+ */
+export const optionalReasonSchema = z
+  .string()
+  .trim()
+  .optional()
+  .transform((value) => (value ? value : undefined))
+  .pipe(
+    z
+      .string()
+      .min(REASON_MIN, { error: REASON_MESSAGES.tooShort })
+      .max(REASON_MAX, { error: REASON_MESSAGES.tooLong })
+      .optional(),
+  );
+
 const messageReason = z
   .string({ error: REASON_MESSAGES.required })
   .trim()
@@ -39,11 +56,16 @@ const messageReason = z
   .max(MESSAGE_REASON_MAX, { error: REASON_MESSAGES.messageTooLong });
 
 // --------------------------------------------------------------------------------- Pessoas
-export const setRoleSchema = z.strictObject({ userId: id, role: z.enum(["student", "admin"]) });
+export const setRoleSchema = z.strictObject({
+  userId: id,
+  role: z.enum(["student", "admin"]),
+  reason: optionalReasonSchema,
+});
 
 export const moveUsersSchema = z.strictObject({
   userIds: z.array(id).min(1).max(200),
   classId: id.nullable(),
+  reason: optionalReasonSchema,
 });
 
 export const suspendUserSchema = z
@@ -68,6 +90,7 @@ export const banUserSchema = z.strictObject({ userId: id, reason: reasonSchema }
 export const deleteUserSchema = z.strictObject({
   userId: id,
   confirmName: z.string().trim().min(1).max(40),
+  reason: optionalReasonSchema,
 });
 
 // --------------------------------------------------------------------------------- Turmas
@@ -96,13 +119,17 @@ export const updateClassSchema = z.strictObject({
   color: z.enum(EMBLEM_COLORS),
 });
 
-export const classIdSchema = z.strictObject({ classId: id });
+export const regenerateInviteCodeSchema = z.strictObject({
+  classId: id,
+  reason: optionalReasonSchema,
+});
 
 // --------------------------------------------------------------------------------- Conteúdo
 export const setPublishedSchema = z.strictObject({
   entity: z.enum(["level", "stage", "word", "sentence"]),
   id,
   published: z.boolean(),
+  reason: optionalReasonSchema,
 });
 
 export const WORD_MESSAGES = Object.freeze({
@@ -231,7 +258,12 @@ const day = z.iso.date({ error: SETTINGS_MESSAGES.seasonDates });
 
 export const settingsPatchSchema = z.discriminatedUnion("section", [
   z
-    .strictObject({ section: z.literal("season"), seasonStart: day, seasonEnd: day })
+    .strictObject({
+      section: z.literal("season"),
+      seasonStart: day,
+      seasonEnd: day,
+      reason: optionalReasonSchema,
+    })
     .superRefine((input, ctx) => {
       const length = daysBetween(input.seasonStart, input.seasonEnd);
       if (length <= 0) {
@@ -251,6 +283,7 @@ export const settingsPatchSchema = z.discriminatedUnion("section", [
   z.strictObject({
     section: z.literal("goal"),
     defaultDailyGoal: z.union([z.literal(5), z.literal(10), z.literal(15)]),
+    reason: optionalReasonSchema,
   }),
   z
     .strictObject({
@@ -263,12 +296,17 @@ export const settingsPatchSchema = z.discriminatedUnion("section", [
         .int({ error: SETTINGS_MESSAGES.perDay })
         .min(10, { error: SETTINGS_MESSAGES.perDay })
         .max(2000, { error: SETTINGS_MESSAGES.perDay }),
+      reason: optionalReasonSchema,
     })
     .refine((input) => input.perDay > input.perMinute, {
       error: SETTINGS_MESSAGES.perDayGreater,
       path: ["perDay"],
     }),
-  z.strictObject({ section: z.literal("tutor"), enabled: z.boolean() }),
+  z.strictObject({
+    section: z.literal("tutor"),
+    enabled: z.boolean(),
+    reason: optionalReasonSchema,
+  }),
 ]);
 
 export type SettingsPatchInput = z.input<typeof settingsPatchSchema>;

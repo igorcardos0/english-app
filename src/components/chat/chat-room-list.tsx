@@ -7,8 +7,7 @@ import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactN
 import { Avatar } from "@/components/ui/avatar";
 import { ComingSoonBadge } from "@/components/ui/badge";
 import { IllustratedIcon } from "@/components/ui/brand-image";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { Emblem } from "@/components/ui/emblem";
 import { Icon } from "@/components/ui/icon";
 import { InlineAlert } from "@/components/ui/inline-alert";
@@ -17,7 +16,8 @@ import { formatPreviewTime } from "@/lib/chat/timeline";
 import { badgeText, unreadPhrase } from "@/lib/chat/unread";
 import { cn } from "@/lib/utils/cn";
 
-import { useChatUnread } from "./use-chat-unread";
+import { NewDirectMessageDialog } from "./new-dm-dialog";
+import { useChatUnread, useSeedChatUnread } from "./use-chat-unread";
 
 export type ChatRoomListProps = {
   rooms: readonly ChatListRoom[];
@@ -42,7 +42,8 @@ function GroupTitle({ id, children }: { id: string; children: ReactNode }) {
 /**
  * Lista de salas (chat.md › Lista): grupos Salas · Privadas · Outros, cada item é um único link (nome acessível
  * vindo do conteúdo: título, não lidas, prévia, hora). ↑/↓ movem entre os itens (roving tabindex); Tab sai.
- * Não lidas são do aparelho, calculadas depois da hidratação (badge em posição reservada à direita).
+ * Não lidas vêm do servidor (`unread_count`, já no SSR); depois da hidratação valem as do estado da aba, que a sala
+ * aberta zera ao marcar a leitura (`mark_room_read`).
  */
 const noopSubscribe = () => () => {};
 
@@ -57,6 +58,8 @@ function clientMinute(): number {
 export function ChatRoomList({ rooms, suspendedText, idPrefix }: ChatRoomListProps) {
   const pathname = usePathname();
   const unread = useChatUnread();
+  // A contagem do RSC é a mais nova que a aba tem: vira o estado (header, trilho) sem nova consulta.
+  useSeedChatUnread(rooms);
   // Horas relativas ("ontem") só no cliente, com o relógio do aparelho (evita divergência de hidratação).
   const now = useSyncExternalStore(noopSubscribe, clientMinute, () => null);
   const [active, setActive] = useState(0);
@@ -98,7 +101,7 @@ export function ChatRoomList({ rooms, suspendedText, idPrefix }: ChatRoomListPro
   }
 
   function item(room: ChatListRoom, index: number) {
-    const count = unread?.perRoom[room.id] ?? 0;
+    const count = unread ? (unread.perRoom[room.id] ?? 0) : room.unreadCount;
     const current = pathname === room.href;
     const leading =
       room.kind === "general" ? (
@@ -214,25 +217,7 @@ export function ChatRoomList({ rooms, suspendedText, idPrefix }: ChatRoomListPro
         </ul>
       </section>
 
-      <Dialog
-        open={newOpen}
-        onClose={() => setNewOpen(false)}
-        title="Nova mensagem privada"
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setNewOpen(false)}>
-              Fechar
-            </Button>
-            <ButtonLink href="/ranking" onClick={() => setNewOpen(false)}>
-              Ir para o ranking
-            </ButtonLink>
-          </>
-        }
-      >
-        <p className="type-body text-fg">
-          Você também pode abrir o perfil de alguém no ranking e tocar em Enviar mensagem.
-        </p>
-      </Dialog>
+      <NewDirectMessageDialog open={newOpen} onClose={() => setNewOpen(false)} />
     </div>
   );
 }

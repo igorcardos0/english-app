@@ -3,11 +3,12 @@
  */
 
 /**
- * Recuperação de senha por e-mail. Fica `false` enquanto o projeto usa o SMTP embutido do Supabase, que só entrega
+ * Recuperação de senha por e-mail. Desligada enquanto o projeto usa o SMTP embutido do Supabase, que só entrega
  * para a equipe (o aluno não recebe nada): a tela mostra uma mensagem honesta em vez de prometer um e-mail.
- * Ligue (`true`) só depois de configurar o SMTP próprio — ver docs/infra/smtp.md §6.
+ * Ligue com `NEXT_PUBLIC_PASSWORD_RECOVERY_ENABLED=true` só depois de configurar o SMTP próprio — docs/infra/smtp.md §6.
  */
-export const PASSWORD_RECOVERY_EMAIL_ENABLED: boolean = false;
+export const PASSWORD_RECOVERY_EMAIL_ENABLED: boolean =
+  process.env.NEXT_PUBLIC_PASSWORD_RECOVERY_ENABLED === "true";
 
 /** Política de senha (D-A8, SR-FE-12): mínimo 8, sem regra de composição; 72 é o limite do bcrypt no Auth. */
 export const PASSWORD_MIN_LENGTH = 8;

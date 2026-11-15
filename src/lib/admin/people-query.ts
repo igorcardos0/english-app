@@ -1,24 +1,24 @@
 /**
- * Busca, filtros e paginação de Admin › Pessoas (pessoas.md; README › AdminToolbar/AdminTable). Módulo puro.
- *
- * `admin_list_users` só busca por texto (≤ 100 por chamada). Turma/Status/Papel são aplicados aqui, sobre as
- * páginas lidas (até PEOPLE_SCAN_LIMIT pessoas) — limitação registrada como pendência para o lead-dados.
+ * Busca, filtros, ordenação e paginação de Admin › Pessoas (pessoas.md; README › AdminToolbar/AdminTable). Módulo
+ * puro: lê e escreve os parâmetros da URL. Tudo é aplicado no banco por `admin_list_users` (`queries/people.ts`).
  */
-import { personStatus, type PersonStatus } from "./labels";
+import type { PersonStatus } from "./labels";
 
 export const PEOPLE_PAGE_SIZE = 25;
-export const PEOPLE_RPC_PAGE = 100;
-/** Teto da varredura em memória (~volume do PLANO: 1.000 alunos). */
-export const PEOPLE_SCAN_LIMIT = 2000;
 export const SEARCH_MAX = 100;
 
 export type PeopleClassFilter = { kind: "all" } | { kind: "none" } | { kind: "class"; id: string };
+
+/** `ordem` da URL: `acesso` (padrão, último acesso desc) | `nome` | `cadastro` (mais recentes primeiro). */
+export type PeopleOrder = "last_access" | "name" | "created";
 
 export type PeopleFilters = {
   q: string;
   classFilter: PeopleClassFilter;
   status: PersonStatus | null;
   role: "student" | "admin" | null;
+  /** Ausente = padrão da spec (Último acesso). `parsePeopleFilters` sempre preenche. */
+  order?: PeopleOrder;
   page: number;
 };
 
@@ -43,6 +43,12 @@ type RawParams = Record<string, string | string[] | undefined>;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const ORDER_PARAM: Record<PeopleOrder, string> = {
+  last_access: "acesso",
+  name: "nome",
+  created: "cadastro",
+};
+
 function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
@@ -52,6 +58,7 @@ export function parsePeopleFilters(params: RawParams): PeopleFilters {
   const turma = first(params.turma);
   const status = first(params.status);
   const papel = first(params.papel);
+  const ordem = first(params.ordem);
   const page = Number.parseInt(first(params.pagina) ?? "1", 10);
   return {
     q,
@@ -70,6 +77,7 @@ export function parsePeopleFilters(params: RawParams): PeopleFilters {
             ? "banned"
             : null,
     role: papel === "aluno" ? "student" : papel === "admin" ? "admin" : null,
+    order: ordem === "nome" ? "name" : ordem === "cadastro" ? "created" : "last_access",
     page: Number.isFinite(page) && page >= 1 && page <= 1000 ? page : 1,
   };
 }
@@ -80,6 +88,7 @@ const STATUS_PARAM: Record<PersonStatus, string> = {
   banned: "banida",
 };
 
+/** Query string da lista (com `?`, ou "" sem parâmetros). A ordem padrão e a página 1 não vão para a URL. */
 export function peopleSearch(filters: PeopleFilters, page = filters.page): string {
   const search = new URLSearchParams();
   if (filters.q) search.set("q", filters.q);
@@ -87,49 +96,18 @@ export function peopleSearch(filters: PeopleFilters, page = filters.page): strin
   if (filters.classFilter.kind === "class") search.set("turma", filters.classFilter.id);
   if (filters.status) search.set("status", STATUS_PARAM[filters.status]);
   if (filters.role) search.set("papel", filters.role === "student" ? "aluno" : "admin");
+  const order = filters.order ?? "last_access";
+  if (order !== "last_access") search.set("ordem", ORDER_PARAM[order]);
   if (page > 1) search.set("pagina", String(page));
   const text = search.toString();
   return text ? `?${text}` : "";
 }
 
+/** Filtros ativos (Turma, Status, Papel). A ordenação não conta. */
 export function activePeopleFilterCount(filters: PeopleFilters): number {
   return [
     filters.classFilter.kind !== "all",
     filters.status !== null,
     filters.role !== null,
   ].filter(Boolean).length;
-}
-
-export function matchesPeopleFilters(row: PersonRow, filters: PeopleFilters): boolean {
-  if (filters.classFilter.kind === "none" && row.class_id !== null) return false;
-  if (filters.classFilter.kind === "class" && row.class_id !== filters.classFilter.id) return false;
-  if (filters.status && personStatus(row) !== filters.status) return false;
-  if (filters.role && row.role !== filters.role) return false;
-  return true;
-}
-
-/** Ordenação padrão da spec: último acesso (desc); nunca acessou vai para o fim. */
-export function sortByLastAccess(rows: readonly PersonRow[]): PersonRow[] {
-  return [...rows].sort((a, b) => {
-    const ta = a.last_sign_in_at ? Date.parse(a.last_sign_in_at) : -Infinity;
-    const tb = b.last_sign_in_at ? Date.parse(b.last_sign_in_at) : -Infinity;
-    if (ta !== tb) return tb - ta;
-    return a.display_name.localeCompare(b.display_name, "pt-BR");
-  });
-}
-
-export function paginate<T>(
-  rows: readonly T[],
-  page: number,
-  size = PEOPLE_PAGE_SIZE,
-): { items: T[]; page: number; pageCount: number; total: number } {
-  const total = rows.length;
-  const pageCount = Math.max(1, Math.ceil(total / size));
-  const current = Math.min(Math.max(1, page), pageCount);
-  return {
-    items: rows.slice((current - 1) * size, current * size),
-    page: current,
-    pageCount,
-    total,
-  };
 }

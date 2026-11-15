@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { formatLastAccess, formatNumber } from "@/lib/admin/format";
+import type { PeopleOrder } from "@/lib/admin/people-query";
 import { cn } from "@/lib/utils/cn";
 
 import { BulkMoveBar } from "./bulk-move-bar";
@@ -57,9 +58,12 @@ function SelectBox({
 export function PeopleTable({
   rows,
   classes,
+  order = "last_access",
 }: {
   rows: readonly PeopleTableRow[];
   classes: readonly { id: string; name: string }[];
+  /** Ordem atual da lista (reflete no `aria-sort` dos cabeçalhos; "cadastro" não tem coluna). */
+  order?: PeopleOrder;
 }) {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const allChecked = rows.length > 0 && rows.every((row) => selected.has(row.id));
@@ -92,7 +96,11 @@ export function PeopleTable({
                   label="Selecionar todas as pessoas desta página"
                 />
               </th>
-              <th scope="col" className="px-3 py-2 type-label text-fg">
+              <th
+                scope="col"
+                aria-sort={order === "name" ? "ascending" : undefined}
+                className="px-3 py-2 type-label text-fg"
+              >
                 Nome
               </th>
               <th scope="col" className="px-3 py-2 type-label text-fg">
@@ -101,7 +109,11 @@ export function PeopleTable({
               <th scope="col" className="px-3 py-2 text-right type-label text-fg">
                 XP na semana
               </th>
-              <th scope="col" aria-sort="descending" className="px-3 py-2 type-label text-fg">
+              <th
+                scope="col"
+                aria-sort={order === "last_access" ? "descending" : undefined}
+                className="px-3 py-2 type-label text-fg"
+              >
                 Último acesso
               </th>
               <th scope="col" className="px-3 py-2 type-label text-fg">

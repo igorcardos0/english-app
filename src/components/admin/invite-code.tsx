@@ -107,10 +107,10 @@ export function InviteCodePanel({
         title={`Gerar um novo código para ${className}?`}
         description={`O código ${code} vai parar de funcionar na hora. Quem já está na turma continua nela.`}
         confirmLabel="Gerar novo código"
-        withReason={false}
+        reasonOptional
         loading={pending}
-        onConfirm={async () => {
-          const result = await run(() => regenerateInviteCodeAction({ classId }), {
+        onConfirm={async (reason) => {
+          const result = await run(() => regenerateInviteCodeAction({ classId, reason }), {
             errorPrefix: "Não deu para gerar o código; o antigo continua valendo.",
           });
           if (!result.ok) return false;

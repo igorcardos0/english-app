@@ -20,6 +20,8 @@ export type DialogProps = {
   hideCloseButton?: boolean;
   /** Fechar pelo scrim (padrão: sim). Desligue durante envio. */
   dismissible?: boolean;
+  /** `alertdialog` para confirmações de ação destrutiva (ConfirmDialog). */
+  role?: "dialog" | "alertdialog";
   className?: string;
 };
 
@@ -40,6 +42,7 @@ export function Dialog({
   footer,
   hideCloseButton = false,
   dismissible = true,
+  role,
   className,
 }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -75,9 +78,18 @@ export function Dialog({
     }
   }, [open]);
 
+  // Desmontado ainda aberto (ex.: fim da fila de celebrações): devolve o foco ao gatilho do mesmo jeito.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    return () => {
+      if (dialog?.open) returnFocusRef.current?.focus();
+    };
+  }, []);
+
   return (
     <dialog
       ref={dialogRef}
+      role={role === "alertdialog" ? "alertdialog" : undefined}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {

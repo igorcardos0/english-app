@@ -4,10 +4,10 @@ begin;
 select * from no_plan();
 
 -- ---------------------------------------------------------------- Inventário
-select is((select count(*) from pg_tables where schemaname = 'public'), 33::bigint, 'modelo §changelog: 33 tabelas em public');
+select is((select count(*) from pg_tables where schemaname = 'public'), 34::bigint, 'modelo §changelog: 34 tabelas em public');
 select is((select count(*) from pg_proc p where p.pronamespace = 'public'::regnamespace
-            and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')), 78::bigint,
-          'modelo §8: 78 funções em public');
+            and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')), 83::bigint,
+          'modelo §8: 83 funções em public');
 
 -- ---------------------------------------------------------------- SR-DA-01 RLS em 100 %
 select is_empty($$select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -42,18 +42,18 @@ select is_empty($$select a::text from pg_default_acl d, unnest(d.defaclacl) a
 select set_eq($$select p.proname::text from pg_proc p where p.pronamespace = 'public'::regnamespace
                  and has_function_privilege('authenticated', p.oid, 'EXECUTE')$$,
   array['can_access_room','complete_game_session','consume_ai_quota','delete_my_account','due_reviews','get_home_summary',
-        'get_my_chat_rooms','get_or_create_direct_room','get_public_profiles','get_ranking','get_stage_content','get_study_path',
-        'is_admin','join_class_by_code','leave_class','my_class_id','report_content','report_message','report_user',
-        'save_push_subscription','start_game_session',
+        'get_my_chat_rooms','get_or_create_direct_room','get_public_profile','get_public_profiles','get_ranking','get_stage_content',
+        'get_study_path','is_admin','join_class_by_code','leave_class','mark_room_read','my_class_id','report_content','report_message',
+        'report_user','save_push_subscription','search_public_profiles','start_game_session',
         'admin_ban_user','admin_create_class','admin_delete_message','admin_delete_user','admin_lift_suspension','admin_list_classes',
         'admin_list_users','admin_list_xp_anomalies','admin_move_users','admin_regenerate_invite_code','admin_resolve_content_report',
         'admin_resolve_report','admin_restore_message','admin_set_published','admin_set_role','admin_suspend_user','admin_unban_user',
         'admin_update_class','admin_update_settings'],
-  'SR-DA-04 authenticated executa exatamente as 40 funções "authenticated" do §8');
+  'SR-DA-04 authenticated executa exatamente as 43 funções "authenticated" do §8');
 select set_eq($$select p.proname::text from pg_proc p where p.pronamespace = 'public'::regnamespace
                  and has_function_privilege('service_role', p.oid, 'EXECUTE')$$,
-  array['award_weekly_class_champions','claim_streak_reminder_targets','purge_expired_data'],
-  'SR-DA-04 service_role executa exatamente as 3 funções de serviço');
+  array['award_weekly_class_champions','claim_streak_reminder_targets','purge_expired_data','record_push_results'],
+  'SR-DA-04 service_role executa exatamente as 4 funções de serviço');
 select is_empty($$select p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace
                    and has_function_privilege('authenticated', p.oid, 'EXECUTE')
                    and p.proname in ('write_audit','award_achievement','calc_game_xp','generate_invite_code','delete_user_cascade',
@@ -61,7 +61,7 @@ select is_empty($$select p.proname from pg_proc p where p.pronamespace = 'public
                      'display_name_error','report_rate_limited','class_to_jsonb','purge_expired_data','award_weekly_class_champions',
                      'assert_active_user',
                      'claim_streak_reminder_targets','handle_new_user','messages_before_insert','profiles_before_write','app_today',
-                     'stage_crossword_layout','stage_game_compat')$$,
+                     'stage_crossword_layout','stage_game_compat','normalize_audit_reason','record_push_results')$$,
                 'SR-DA-06 helpers internos e funções de serviço sem EXECUTE para authenticated');
 select function_privs_are('public', 'delete_my_account', array[]::text[], 'authenticated', array['EXECUTE'], 'SR-DA-50(b) delete_my_account executável por authenticated');
 select function_privs_are('public', 'delete_my_account', array[]::text[], 'anon', array[]::text[], 'SR-DA-04 delete_my_account sem EXECUTE para anon');
@@ -134,6 +134,7 @@ select table_privs_are('public', 'audit_log',           'authenticated', array['
 select table_privs_are('public', 'push_subscriptions',  'authenticated', array['SELECT','DELETE'], 'SR-DA-43 push_subscriptions: SELECT/DELETE');
 select table_privs_are('public', 'streak_reminders',    'authenticated', array[]::text[], '§7 streak_reminders: nada');
 select table_privs_are('public', 'ai_usage',            'authenticated', array['SELECT'], 'SR-DA-48 ai_usage: só SELECT');
+select table_privs_are('public', 'chat_reads',          'authenticated', array[]::text[], '§7 chat_reads: nada (só mark_room_read/get_my_chat_rooms)');
 
 -- privilégios por coluna
 select set_eq($$select a.attname::text from pg_attribute a where a.attrelid = 'public.profiles'::regclass and a.attnum > 0 and not a.attisdropped
@@ -148,10 +149,24 @@ select set_eq($$select a.attname::text from pg_attribute a where a.attrelid = 'p
               'SR-DA-41 SELECT em classes só nas colunas sem invite_code');
 select set_eq($$select a.attname::text from pg_attribute a where a.attrelid = 'public.messages'::regclass and a.attnum > 0 and not a.attisdropped
                  and has_column_privilege('authenticated', 'public.messages', a.attname, 'INSERT')$$,
-              array['room_id','body'], 'SR-DA-29 INSERT em messages só em room_id, body (sender_id é forçado)');
+              array['room_id','body','client_id'], 'SR-DA-29 INSERT em messages só em room_id, body, client_id (sender_id é forçado)');
 select set_eq($$select a.attname::text from pg_attribute a where a.attrelid = 'public.blocks'::regclass and a.attnum > 0 and not a.attisdropped
                  and has_column_privilege('authenticated', 'public.blocks', a.attname, 'INSERT')$$,
               array['blocker_id','blocked_id'], '§7 INSERT em blocks só em blocker_id, blocked_id');
+
+-- service_role: nenhum privilégio de tabela/sequência em public (O3-DA-03.1 item A; a secret key só usa RPCs)
+select is_empty($$select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','p','v','m','f')
+                   and (has_table_privilege('service_role', c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER,MAINTAIN')
+                        or has_any_column_privilege('service_role', c.oid, 'SELECT,INSERT,UPDATE,REFERENCES'))$$,
+                '§7.4 service_role sem privilégio em tabela/coluna de public');
+select is_empty($$select c.relname from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'S'
+                   and case when c.relkind = 'S' then has_sequence_privilege('service_role', c.oid, 'USAGE,SELECT,UPDATE') else false end$$,
+                '§7.4 service_role sem privilégio em sequência de public');
+select is_empty($$select table_name from information_schema.role_table_grants where grantee = 'service_role' and table_schema = 'public'$$,
+                '§7.4 information_schema: nenhuma tabela de public concedida a service_role');
+select is_empty($$select a::text from pg_default_acl d, unnest(d.defaclacl) a
+                   where d.defaclrole = 'postgres'::regrole and d.defaclnamespace = 'public'::regnamespace and a::text like 'service_role=%'$$,
+                '§7.4 default ACL de postgres em public sem service_role');
 
 -- service_role: audit_log append-only
 select ok(not has_table_privilege('service_role', 'public.audit_log', 'INSERT'),   'SR-DA-15 service_role sem INSERT em audit_log');
@@ -195,10 +210,15 @@ select set_eq($$select code from public.game_types where review_allowed$$, array
 select is((select count(*) from public.achievements), 10::bigint, '§5.6 10 conquistas');
 select ok((select count(*) from public.profanity_terms) >= 40, '§5.15 lista inicial de palavrões (≥ 40)');
 select is((select count(*) from public.chat_rooms where kind = 'general'), 1::bigint, '§5.12 exatamente uma sala geral');
-select results_eq($$select xp_game_base::int, xp_per_correct::int, xp_game_cap::int, xp_perfect_bonus::int, xp_daily_cap::int,
-                          default_daily_goal_minutes::int, ai_daily_limit::int, chat_max_per_minute::int, chat_max_per_day::int, chat_max_length::int
-                     from public.settings where id = 1$$,
-                  $$values (10, 1, 20, 5, 600, 10, 20, 20, 300, 500)$$, 'gamificacao §1 constantes padrão em settings');
+-- DEFAULT das colunas (catálogo), não a linha atual: o admin (inclusive o do E2E no banco local) pode ter mudado os valores.
+select results_eq($$select (select pg_get_expr(d.adbin, d.adrelid)
+                              from pg_attrdef d join pg_attribute a on a.attrelid = d.adrelid and a.attnum = d.adnum
+                             where d.adrelid = 'public.settings'::regclass and a.attname = u.c)::int
+                      from unnest(array['xp_game_base', 'xp_per_correct', 'xp_game_cap', 'xp_perfect_bonus', 'xp_daily_cap',
+                                        'default_daily_goal_minutes', 'ai_daily_limit', 'chat_max_per_minute', 'chat_max_per_day',
+                                        'chat_max_length']) with ordinality u(c, o)
+                     order by u.o$$,
+                  $$values (10), (1), (20), (5), (600), (10), (20), (20), (300), (500)$$, 'gamificacao §1 constantes padrão em settings (DEFAULT das colunas)');
 
 select * from finish();
 rollback;

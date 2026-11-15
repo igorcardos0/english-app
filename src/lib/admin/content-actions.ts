@@ -13,18 +13,22 @@ import {
 } from "./action-core";
 import { resolveContentReportsSchema, setPublishedSchema, updateWordSchema } from "./schemas";
 
-/** (Des)publicar nível/etapa/palavra/frase (`admin_set_published`; auditado pelo trigger `content_audit`). */
+/**
+ * (Des)publicar nível/etapa/palavra/frase (`admin_set_published`; auditado pelo trigger `content_audit`). Motivo
+ * opcional → `p_reason` (vai para `details.reason`).
+ */
 export async function setPublishedAction(input: unknown): Promise<AdminActionResult> {
   await requireAdmin();
   const parsed = setPublishedSchema.safeParse(input);
   if (!parsed.success) return failFromZod(parsed.error);
-  const { entity, id, published } = parsed.data;
+  const { entity, id, published, reason } = parsed.data;
   try {
     const supabase = await createClient();
     const { error } = await supabase.rpc("admin_set_published", {
       p_entity: entity,
       p_id: id,
       p_published: published,
+      ...(reason ? { p_reason: reason } : {}),
     });
     if (error) return failFromDb(error);
   } catch {

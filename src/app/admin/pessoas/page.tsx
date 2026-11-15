@@ -11,13 +11,11 @@ import { PageTitle } from "@/components/layout/page-title";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { InlineAlert } from "@/components/ui/inline-alert";
 import { formatNumber } from "@/lib/admin/format";
 import {
   activePeopleFilterCount,
   parsePeopleFilters,
   peopleSearch,
-  PEOPLE_SCAN_LIMIT,
 } from "@/lib/admin/people-query";
 import { listClassOptions, listPeople } from "@/lib/admin/queries/people";
 import type { SearchParams } from "@/lib/admin/queries/shared";
@@ -66,6 +64,15 @@ export default async function AdminPeoplePage({ searchParams }: { searchParams: 
             { value: "admin", label: "Admin" },
           ]}
         />
+        <AdminFilterSelect
+          label="Ordenar por"
+          param="ordem"
+          allLabel="Último acesso"
+          options={[
+            { value: "nome", label: "Nome" },
+            { value: "cadastro", label: "Data de cadastro" },
+          ]}
+        />
         {activeFilters > 0 ? <ClearFiltersButton params={["turma", "status", "papel"]} /> : null}
       </div>
 
@@ -107,12 +114,6 @@ export default async function AdminPeoplePage({ searchParams }: { searchParams: 
           <p className="type-body-sm text-fg-muted">
             {formatNumber(page.total)} {page.total === 1 ? "pessoa" : "pessoas"}
           </p>
-          {page.truncated ? (
-            <InlineAlert variant="warning">
-              Mostrando as primeiras {formatNumber(PEOPLE_SCAN_LIMIT)} pessoas. Refine a busca para
-              encontrar as demais.
-            </InlineAlert>
-          ) : null}
           <PeopleTable
             rows={page.items.map((row) => ({
               id: row.id,
@@ -126,6 +127,7 @@ export default async function AdminPeoplePage({ searchParams }: { searchParams: 
               suspendedUntil: row.suspended_until,
             }))}
             classes={classes}
+            order={filters.order ?? "last_access"}
           />
           <AdminPagination
             page={page.page}

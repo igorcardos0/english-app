@@ -45,9 +45,13 @@ begin
 end;
 $$;
 
+-- sys_count/sys_value são STABLE de propósito: usam o snapshot da consulta que as chama. Em
+-- `select is((select count(*) from x), tests.sys_count('select count(*) from x'))` os dois lados veem o
+-- mesmo estado, mesmo com o E2E gravando no banco local em paralelo (O3-DA-03). Só para leitura.
 create function tests.sys_count(p_sql text)
 returns bigint
 language plpgsql
+stable
 security definer
 set search_path = ''
 as $$
@@ -65,6 +69,7 @@ $$;
 create function tests.sys_value(p_sql text)
 returns text
 language plpgsql
+stable
 security definer
 set search_path = ''
 as $$
@@ -467,3 +472,20 @@ returns date language sql stable security definer set search_path = '' as $$
   select public.app_today();
 $$;
 grant execute on function tests.today() to anon, authenticated, service_role;
+
+-- -------------------------------------------------------------------------------------
+-- Isolamento de estado global (O3-DA-03): o banco local é compartilhado com o E2E, que pode deixar
+-- `settings` alterado pelo admin. Todo arquivo começa com a linha única nos DEFAULTs das colunas e
+-- a temporada da migration; o arquivo que precisa de outro valor muda depois do \ir.
+-- Regra para testes novos: nunca contar linhas globais — filtrar pelos ids de tests.users.
+-- -------------------------------------------------------------------------------------
+create function tests.reset_settings()
+returns void language sql security definer set search_path = '' as $$
+  update public.settings
+     set season_name = 'Temporada 1', season_start = date '2026-10-01', season_end = date '2026-12-31',
+         default_daily_goal_minutes = default, chat_max_per_minute = default, chat_max_per_day = default,
+         chat_max_length = default, ai_tutor_enabled = default, ai_daily_limit = default, xp_game_base = default,
+         xp_per_correct = default, xp_game_cap = default, xp_perfect_bonus = default, xp_daily_cap = default
+   where id = 1;
+$$;
+do $$ begin perform tests.reset_settings(); end $$;

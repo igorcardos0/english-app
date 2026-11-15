@@ -6,6 +6,7 @@ import {
   CHAT_REPORT_TEXT,
   type ChatReportReason,
 } from "./report-reasons";
+import { PEOPLE_SEARCH_MAX, PEOPLE_SEARCH_MIN } from "./types";
 
 /** Schemas das Server Actions do chat. Só o servidor importa este arquivo (ele traz o Zod). */
 const REASON_VALUES = CHAT_REPORT_REASONS.map((r) => r.value) as [
@@ -29,16 +30,11 @@ export const chatReportSchema = z.strictObject({
 
 export type ChatReportInput = z.input<typeof chatReportSchema>;
 
-/** Data ISO vinda do próprio banco (`created_at`/`last_message_at`) e guardada no aparelho. */
-const isoInstant = z
-  .string()
-  .max(40)
-  .refine((value) => !Number.isNaN(Date.parse(value)));
-
-/** Não lidas: o mapa "visto até" e a linha de base vivem no localStorage do aparelho (`lib/chat/unread.ts`). */
-export const chatUnreadSchema = z.strictObject({
-  seen: z
-    .record(z.guid(), isoInstant)
-    .refine((map) => Object.keys(map).length <= 200, { error: "seen grande demais" }),
-  baseline: isoInstant,
+/** Busca de pessoas: 2..40 caracteres depois de aparar e juntar espaços (o mesmo critério da RPC). */
+export const peopleSearchSchema = z.strictObject({
+  query: z
+    .string()
+    .max(200)
+    .transform((value) => value.replace(/\s+/g, " ").trim())
+    .pipe(z.string().min(PEOPLE_SEARCH_MIN).max(PEOPLE_SEARCH_MAX)),
 });
